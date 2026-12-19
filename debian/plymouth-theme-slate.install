@@ -1,0 +1,5 @@
+plymouth/slate usr/share/plymouth/themes
+initramfs/slate-plymouth usr/share/initramfs-tools/hooks
+plymouth/systemd/plymouth-quit.service.d usr/lib/systemd/system
+initramfs/scripts/init-premount/slate-plymouth-tpm usr/share/initramfs-tools/scripts/init-premount
+initramfs/scripts/init-bottom/slate-plymouth usr/share/initramfs-tools/scripts/init-bottom

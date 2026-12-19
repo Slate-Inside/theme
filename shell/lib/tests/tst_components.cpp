@@ -1,4 +1,4 @@
-// The QML side of org.raye.shell: every component loads without a
+// The QML side of org.slate.shell: every component loads without a
 // warning, the tokens have the shell's sizes, the curves are Windows' and
 // the small helpers (Settings pages, shortcuts, blur shape) check what
 // they are given.
@@ -72,8 +72,8 @@ private:
 
     void engineSetup(QQmlEngine &engine)
     {
-        engine.addImportPath(QStringLiteral(RAYE_SHELL_QML_DIR));
-        engine.addImportPath(QStringLiteral(RAYE_THEME_QML_DIR));
+        engine.addImportPath(QStringLiteral(SLATE_SHELL_QML_DIR));
+        engine.addImportPath(QStringLiteral(SLATE_THEME_QML_DIR));
     }
 
     // WCAG relative luminance and contrast, with alpha laid over `below`
@@ -98,7 +98,7 @@ private:
     // background of the colour scheme of that mode (ColorScheme-Background).
     static QColor panelColour(const QString &mode)
     {
-        QFile f(QStringLiteral(RAYE_THEME_QML_DIR "/../colors/Raye") + (mode == u"day"_s ? u"Day"_s : u"Night"_s) + u".colors"_s);
+        QFile f(QStringLiteral(SLATE_THEME_QML_DIR "/../colors/Slate") + (mode == u"day"_s ? u"Day"_s : u"Night"_s) + u".colors"_s);
         if (!f.open(QIODevice::ReadOnly))
             return {};
         const QString text = QString::fromUtf8(f.readAll());
@@ -116,14 +116,14 @@ private Q_SLOTS:
     {
         QTest::addColumn<QByteArray>("qml");
         QTest::newRow("AcrylicSurface") << QByteArray("AcrylicSurface { width: 300; height: 200; focused: true }");
-        QTest::newRow("PanelButton") << QByteArray("PanelButton { icon.name: \"raye-eye\"; toolTipText: \"Start\" }");
-        QTest::newRow("RayeMenu") << QByteArray("RayeMenu { RayeMenuItem { text: \"Open\"; shortcutText: \"Ctrl+O\" } RayeMenuSeparator {} "
-                                                 "RayeMenuItem { text: \"Pinned\"; checkable: true; checked: true } }");
-        QTest::newRow("PanelMenu") << QByteArray("PanelMenu { RayeMenuItem { text: \"Task Manager\" } RayeMenuSeparator {} "
-                                                  "RayeMenuItem { text: \"Taskbar settings\" } }");
-        QTest::newRow("RayeSlider") << QByteArray("RayeSlider { from: 0; to: 100; value: 40 }");
-        QTest::newRow("RayeToggleTile") << QByteArray("RayeToggleTile { text: \"Wi-Fi\"; iconName: \"network-wireless\"; split: true; checked: true }");
-        QTest::newRow("RayeTooltip") << QByteArray("RayeTooltip { text: \"Search\" }");
+        QTest::newRow("PanelButton") << QByteArray("PanelButton { icon.name: \"slate-eye\"; toolTipText: \"Start\" }");
+        QTest::newRow("SlateMenu") << QByteArray("SlateMenu { SlateMenuItem { text: \"Open\"; shortcutText: \"Ctrl+O\" } SlateMenuSeparator {} "
+                                                 "SlateMenuItem { text: \"Pinned\"; checkable: true; checked: true } }");
+        QTest::newRow("PanelMenu") << QByteArray("PanelMenu { SlateMenuItem { text: \"Task Manager\" } SlateMenuSeparator {} "
+                                                  "SlateMenuItem { text: \"Taskbar settings\" } }");
+        QTest::newRow("SlateSlider") << QByteArray("SlateSlider { from: 0; to: 100; value: 40 }");
+        QTest::newRow("SlateToggleTile") << QByteArray("SlateToggleTile { text: \"Wi-Fi\"; iconName: \"network-wireless\"; split: true; checked: true }");
+        QTest::newRow("SlateTooltip") << QByteArray("SlateTooltip { text: \"Search\" }");
     }
 
     void components()
@@ -133,7 +133,7 @@ private Q_SLOTS:
         engineSetup(engine);
         m_warnings.clear();
         const auto old = qInstallMessageHandler(collect);
-        auto o = load(engine, "import QtQuick\nimport org.raye.shell\nItem { width: 400; height: 300; " + qml + " }");
+        auto o = load(engine, "import QtQuick\nimport org.slate.shell\nItem { width: 400; height: 300; " + qml + " }");
         QCoreApplication::processEvents();
         qInstallMessageHandler(old);
         QVERIFY(o);
@@ -147,15 +147,15 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.raye.shell\nimport org.raye.ui\n"
+        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.slate.shell\nimport org.slate.ui\n"
                               "Window {\n"
                               "  width: 400; height: 300; visible: true\n"
                               "  property alias menu: m\n"
                               "  Item { id: anchor; y: 250; width: 40; height: 40 }\n"
                               "  function show() { m.open(anchor, 20) }\n"
                               "  PanelMenu { id: m }\n"
-                              "  Component { id: row; RayeMenuItem {} }\n"
-                              "  Component { id: line; RayeMenuSeparator {} }\n"
+                              "  Component { id: row; SlateMenuItem {} }\n"
+                              "  Component { id: line; SlateMenuSeparator {} }\n"
                               "  function fill(n) {\n"
                               "    m.clear()\n"
                               "    for (let i = 0; i < n; ++i) {\n"
@@ -208,14 +208,14 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.raye.shell\nimport org.raye.ui\n"
+        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.slate.shell\nimport org.slate.ui\n"
                               "Window {\n"
                               "  width: 400; height: 300; visible: true\n"
                               "  property alias menu: m\n"
                               "  property alias row: r\n"
                               "  Item { id: anchor; y: 250; width: 40; height: 40 }\n"
                               "  function show() { m.open(anchor, 20) }\n"
-                              "  PanelMenu { id: m; RayeMenuItem { id: r; text: 'A' } }\n"
+                              "  PanelMenu { id: m; SlateMenuItem { id: r; text: 'A' } }\n"
                               "}");
         QVERIFY(o);
         auto *menu = o->property("menu").value<QObject *>();
@@ -241,13 +241,13 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.raye.shell\nimport org.raye.ui\n"
+        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.slate.shell\nimport org.slate.ui\n"
                               "Window {\n"
                               "  width: 400; height: 300; visible: true\n"
                               "  property alias menu: m\n"
                               "  Item { id: anchor; y: 250; width: 40; height: 40 }\n"
                               "  function show() { m.open(anchor, 20) }\n"
-                              "  PanelMenu { id: m; RayeMenuItem { text: 'Task Manager' } }\n"
+                              "  PanelMenu { id: m; SlateMenuItem { text: 'Task Manager' } }\n"
                               "}");
         QVERIFY(o);
         auto *menu = o->property("menu").value<QObject *>();
@@ -276,7 +276,7 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.raye.shell\nimport org.raye.ui\n"
+        auto o = load(engine, "import QtQuick\nimport QtQuick.Window\nimport org.slate.shell\nimport org.slate.ui\n"
                               "Window {\n"
                               "  id: win\n"
                               "  x: 0; y: 0; width: Screen.width; height: Screen.height; visible: true\n"
@@ -290,7 +290,7 @@ private Q_SLOTS:
                               "  function openRight() { m.open(rightEdge) }\n"
                               "  function openTop() { m.open(topEdge) }\n"
                               "  function midCentreX() { return mid.mapToGlobal(mid.width / 2, 0).x }\n"
-                              "  PanelMenu { id: m; RayeMenuItem { text: 'Adjust date and time' } RayeMenuItem { text: 'Taskbar settings' } }\n"
+                              "  PanelMenu { id: m; SlateMenuItem { text: 'Adjust date and time' } SlateMenuItem { text: 'Taskbar settings' } }\n"
                               "}");
         QVERIFY(o);
         auto *win = qobject_cast<QQuickWindow *>(o.get());
@@ -331,7 +331,7 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport org.raye.shell\nQtObject {"
+        auto o = load(engine, "import QtQuick\nimport org.slate.shell\nQtObject {"
                               " property int b: ShellTokens.buttonSize; property int p: ShellTokens.buttonPitch;"
                               " property int t: ShellTokens.taskbarHeight; property int i: ShellTokens.iconSize;"
                               " property int ps: ShellTokens.pillShort; property int pl: ShellTokens.pillLong;"
@@ -358,14 +358,14 @@ private Q_SLOTS:
     {
         const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
         QDir().mkpath(dir);
-        QFile f(dir + u"/rayeshellrc"_s);
+        QFile f(dir + u"/slateshellrc"_s);
         QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
         f.write("[Appearance]\nLook=windows10\n");
         f.close();
         auto removeFile = qScopeGuard([&] { QFile::remove(f.fileName()); });
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport org.raye.shell\nQtObject {"
+        auto o = load(engine, "import QtQuick\nimport org.slate.shell\nQtObject {"
                               " property real r: ShellTokens.radiusButton; property real f: ShellTokens.radiusFlyout;"
                               " property real t: ShellTokens.radiusTooltip; property bool w: ShellTokens.windows10 }");
         QVERIFY(o);
@@ -383,14 +383,14 @@ private Q_SLOTS:
     }
 
     // Every text of the shell reads at 4.5:1 or better on what it sits
-    // on, in Raye Night and in Raye Day: the clock, the search box and the
+    // on, in Slate Night and in Slate Day: the clock, the search box and the
     // labels on the taskbar, and the words in the flyouts and toasts.
     void textContrast()
     {
         QFETCH(QString, mode);
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport org.raye.ui\nimport org.raye.shell\nQtObject {"
+        auto o = load(engine, "import QtQuick\nimport org.slate.ui\nimport org.slate.shell\nQtObject {"
                               " function colours(mode) { Tokens.forceMode = mode; return {"
                               " taskbarSolid: ShellTokens.taskbarSolid, taskbarText: ShellTokens.taskbarText,"
                               " text: ShellTokens.text, textSecondary: ShellTokens.textSecondary,"
@@ -432,8 +432,8 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport org.raye.shell\nItem { property alias b: btn; property alias t: tip;"
-                              " PanelButton { id: btn } RayeTooltip { id: tip } }");
+        auto o = load(engine, "import QtQuick\nimport org.slate.shell\nItem { property alias b: btn; property alias t: tip;"
+                              " PanelButton { id: btn } SlateTooltip { id: tip } }");
         QVERIFY(o);
         auto *b = o->property("b").value<QQuickItem *>();
         QVERIFY(b);
@@ -457,7 +457,7 @@ private Q_SLOTS:
         // and QML can put them on an animation as they are
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport org.raye.shell\nNumberAnimation { easing: Motion.entrance }");
+        auto o = load(engine, "import QtQuick\nimport org.slate.shell\nNumberAnimation { easing: Motion.entrance }");
         QVERIFY(o);
         QCOMPARE(o->property("easing").value<QEasingCurve>().type(), QEasingCurve::BezierSpline);
     }
@@ -496,7 +496,7 @@ private Q_SLOTS:
     {
         Launcher l;
         qputenv("QT_WAYLAND_SHELL_INTEGRATION", "layer-shell");
-        l.launch(u"no.such.app.raye-test.desktop"_s);
+        l.launch(u"no.such.app.slate-test.desktop"_s);
         QVERIFY(!qEnvironmentVariableIsSet("QT_WAYLAND_SHELL_INTEGRATION"));
 
         qputenv("QT_WAYLAND_SHELL_INTEGRATION", "layer-shell");
@@ -505,7 +505,7 @@ private Q_SLOTS:
 
         // someone's own choice stays
         qputenv("QT_WAYLAND_SHELL_INTEGRATION", "xdg-shell");
-        l.launch(u"no.such.app.raye-test.desktop"_s);
+        l.launch(u"no.such.app.slate-test.desktop"_s);
         QCOMPARE(qgetenv("QT_WAYLAND_SHELL_INTEGRATION"), QByteArray("xdg-shell"));
         qunsetenv("QT_WAYLAND_SHELL_INTEGRATION");
     }
@@ -527,7 +527,7 @@ private Q_SLOTS:
         QSignalSpy failed(&l, &Launcher::failed);
         QVERIFY(!l.openSettings(u"-x"_s));
         QCOMPARE(failed.count(), 1);
-        QVERIFY(!l.launch(u"no.such.app.raye-test.desktop"_s));
+        QVERIFY(!l.launch(u"no.such.app.slate-test.desktop"_s));
         QVERIFY(!l.launch(u"../etc/x.desktop"_s));
         QVERIFY(!l.openUrl(QUrl()));
         QVERIFY(!l.openUrl(QUrl(u"relative/path"_s)));
@@ -824,7 +824,7 @@ private Q_SLOTS:
 
         // written behind its back, with no change notice
         QVERIFY(globals.open(QIODevice::WriteOnly | QIODevice::Truncate));
-        globals.write("[Raye]\nTransparencyEffects=false\n");
+        globals.write("[Slate]\nTransparencyEffects=false\n");
         globals.close();
 
         for (int y = 1; y <= 5; ++y) {
@@ -842,9 +842,9 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport org.raye.shell\nWindow { width: 400; height: 300; visible: true;"
+        auto o = load(engine, "import QtQuick\nimport org.slate.shell\nWindow { width: 400; height: 300; visible: true;"
                               " property alias a: a; property alias b: b;"
-                              " RayeTooltip { id: a; text: \"Start\" } RayeTooltip { id: b; text: \"Search\" } }");
+                              " SlateTooltip { id: a; text: \"Start\" } SlateTooltip { id: b; text: \"Search\" } }");
         QVERIFY(o);
         auto *a = o->property("a").value<QObject *>();
         auto *b = o->property("b").value<QObject *>();
@@ -873,8 +873,8 @@ private Q_SLOTS:
     {
         QQmlEngine engine;
         engineSetup(engine);
-        auto o = load(engine, "import QtQuick\nimport org.raye.shell\nItem { property alias t: tip;"
-                              " RayeTooltip { id: tip; text: \"Start\" } }");
+        auto o = load(engine, "import QtQuick\nimport org.slate.shell\nItem { property alias t: tip;"
+                              " SlateTooltip { id: tip; text: \"Start\" } }");
         QVERIFY(o);
         auto *tip = o->property("t").value<QObject *>();
         QVERIFY(tip);

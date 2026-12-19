@@ -14,7 +14,7 @@ Window {
 
     width: quick.width
     height: quick.height
-    color: "#140f20"
+    color: "#111213"
 
     FakeController { id: fake }
 

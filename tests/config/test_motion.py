@@ -4,7 +4,7 @@
 Windows 11 moves things quickly and never bounces; KWin's bouncy and
 stretchy effects stay off, and window motion stays short. The volume keys'
 own sound (plasma-pa) is off because it played again at every repeat of a
-held key; the shell plays its own (rayeshellrc [Sound] VolumeChime).
+held key; the shell plays its own (slateshellrc [Sound] VolumeChime).
 """
 import configparser
 from pathlib import Path
@@ -20,7 +20,7 @@ def read(name):
 
 
 def installed(path, dest):
-    lines = (TOP / "debian/raye-theme.install").read_text().splitlines()
+    lines = (TOP / "debian/slate-theme.install").read_text().splitlines()
     return any(l.lstrip("? ").split() == [path, dest] for l in lines)
 
 
@@ -32,7 +32,7 @@ def test_volume_keys_do_not_repeat_their_sound():
 def test_shell_plays_the_volume_sound_by_default():
     cfg = configparser.ConfigParser(strict=False, interpolation=None)
     cfg.optionxform = str
-    cfg.read(TOP / "shell/lib/rayeshellrc")
+    cfg.read(TOP / "shell/lib/slateshellrc")
     assert cfg["Sound"]["VolumeChime"] == "true"
 
 
@@ -43,7 +43,7 @@ def test_no_bouncy_window_effects():
 
 
 def test_windows_open_and_close_quickly():
-    fx = read("kwinrc")["Effect-raye_windows"]
+    fx = read("kwinrc")["Effect-slate_windows"]
     assert int(fx["OpenDuration"]) <= 250
     assert int(fx["CloseDuration"]) < int(fx["OpenDuration"])
     assert 0.9 <= float(fx["InScale"]) < 1

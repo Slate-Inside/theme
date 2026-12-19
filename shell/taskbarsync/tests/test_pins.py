@@ -1,4 +1,4 @@
-# raye-taskbar-pins: which orders it copies from the main Start button to
+# slate-taskbar-pins: which orders it copies from the main Start button to
 # the others.
 
 import importlib.machinery
@@ -7,7 +7,7 @@ import os
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_loader = importlib.machinery.SourceFileLoader("pins", os.path.join(HERE, "..", "raye-taskbar-pins"))
+_loader = importlib.machinery.SourceFileLoader("pins", os.path.join(HERE, "..", "slate-taskbar-pins"))
 _spec = importlib.util.spec_from_loader("pins", _loader)
 pins = importlib.util.module_from_spec(_spec)
 _loader.exec_module(pins)

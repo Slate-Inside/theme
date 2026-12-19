@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "../../signin/tests/Setup.js" as Setup
 
 // The greeter's main file: loads without the greeter's context (every
@@ -21,7 +21,7 @@ TestCase {
     }
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
         Strings.lang = "en"
     }
 

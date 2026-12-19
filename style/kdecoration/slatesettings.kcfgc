@@ -1,0 +1,7 @@
+File=slatesettingsdata.kcfg
+ClassName=InternalSettings
+NameSpace=Slate
+Singleton=false
+Mutators=true
+GlobalEnums=true
+Notifiers=OutlineCloseButton

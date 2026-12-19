@@ -17,10 +17,10 @@ class SchemeManager : public QObject
 public:
     explicit SchemeManager(const QString &colorsDir, QObject *parent = nullptr);
 
-    // The repo's colors/ (the folder that holds RayeNight.colors), found by
+    // The repo's colors/ (the folder that holds SlateNight.colors), found by
     // walking up from startDir; empty when there is none.
     static QString findColorsDir(const QString &startDir);
-    // The installed color-schemes folder with RayeNight.colors, or empty.
+    // The installed color-schemes folder with SlateNight.colors, or empty.
     static QString installedColorsDir();
     static QString fileName(Scheme scheme);
 
@@ -45,11 +45,11 @@ private:
     KSharedConfigPtr m_config;
 };
 
-// requested if it exists (any case); else Raye, then Breeze, then Fusion.
+// requested if it exists (any case); else Slate, then Breeze, then Fusion.
 // Empty when a requested style is missing.
 QString pickStyle(const QString &requested, const QStringList &available);
 
-// Raye's own icon theme when it is installed, else Breeze; empty: keep Qt's.
+// Slate's own icon theme when it is installed, else Breeze; empty: keep Qt's.
 QString pickIconTheme(Scheme scheme, const QStringList &installed);
 
 // names of the icon themes that have an index.theme in the data folders

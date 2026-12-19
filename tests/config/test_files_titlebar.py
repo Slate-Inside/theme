@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""rayerc: the decoration hides its title bar for Files, which puts its
+"""slaterc: the decoration hides its title bar for Files, which puts its
 tabs in a title row of its own. Without the exception the tabs fall back
 under a second title bar."""
 import configparser
 import re
 from pathlib import Path
 
-RC = Path(__file__).resolve().parents[2] / "style/kstyle/rayerc"
+RC = Path(__file__).resolve().parents[2] / "style/kstyle/slaterc"
 
 
 def exceptions():

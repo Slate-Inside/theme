@@ -1,5 +1,5 @@
-# config/mime/raye-documents.xml: everyday file types the stock list does
-# not know get a name and an icon the Raye themes draw.
+# config/mime/slate-documents.xml: everyday file types the stock list does
+# not know get a name and an icon the Slate themes draw.
 
 import os
 import xml.etree.ElementTree as ET
@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-XML = os.path.join(ROOT, "config", "mime", "raye-documents.xml")
+XML = os.path.join(ROOT, "config", "mime", "slate-documents.xml")
 NS = {"m": "http://www.freedesktop.org/standards/shared-mime-info"}
 LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 STOCK = "/usr/share/mime/packages/freedesktop.org.xml"
@@ -39,10 +39,10 @@ def test_each_type_says_what_it_is_in_english_and_french(mime):
 
 
 @pytest.mark.parametrize("mime", types(), ids=lambda t: t.get("type"))
-def test_each_icon_is_one_raye_draws(mime):
+def test_each_icon_is_one_slate_draws(mime):
     icon = mime.find("m:generic-icon", NS)
     assert icon is not None
-    path = os.path.join(ROOT, "icons", "Raye", "mimetypes", "48", icon.get("name") + ".svg")
+    path = os.path.join(ROOT, "icons", "Slate", "mimetypes", "48", icon.get("name") + ".svg")
     assert os.path.exists(path), icon.get("name")
 
 
@@ -53,8 +53,8 @@ def test_files_of_no_known_type_have_a_french_name():
 
 
 def test_the_package_installs_it():
-    with open(os.path.join(ROOT, "debian", "raye-theme.install")) as f:
-        assert "config/mime/raye-documents.xml usr/share/mime/packages" in f.read()
+    with open(os.path.join(ROOT, "debian", "slate-theme.install")) as f:
+        assert "config/mime/slate-documents.xml usr/share/mime/packages" in f.read()
 
 
 @pytest.mark.skipif(not os.path.exists(STOCK), reason="needs shared-mime-info")

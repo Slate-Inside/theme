@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# The two animated Raye wallpapers, drawn frame by frame by wallpapers.py
+# The two animated Slate wallpapers, drawn frame by frame by wallpapers.py
 # and encoded once into wallpaper-animated/motion/:
 #
 #   python3 art/wallpapers_motion.py [strata|paper]
@@ -30,7 +30,7 @@ LOOPS = {
 def encode(name, seconds, draw):
     os.makedirs(OUT, exist_ok=True)
     frames = FPS * seconds
-    dest = os.path.join(OUT, "raye-%s.webm" % name)
+    dest = os.path.join(OUT, "slate-%s.webm" % name)
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
@@ -41,7 +41,7 @@ def encode(name, seconds, draw):
         img = draw(i / frames)
         if i == 0:
             # the still shown while the video opens
-            img.save(os.path.join(OUT, "raye-%s.jpg" % name), quality=88)
+            img.save(os.path.join(OUT, "slate-%s.jpg" % name), quality=88)
         ff.stdin.write(img.tobytes())
     ff.stdin.close()
     if ff.wait() != 0:

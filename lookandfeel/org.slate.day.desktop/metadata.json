@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "techoraye" } ],
+        "Description": "The SlateOS desktop, light",
+        "Description[fr]": "Le bureau de SlateOS, clair",
+        "Id": "org.slate.day.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Slate Day",
+        "Name[fr]": "Slate Jour",
+        "Version": "0.2"
+    },
+    "X-Plasma-APIVersion": "2"
+}

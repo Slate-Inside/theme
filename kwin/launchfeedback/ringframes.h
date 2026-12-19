@@ -1,5 +1,5 @@
 // The frames of the launch ring of a cursor theme
-// (cursors_scalable/raye-launch-ring, drawn by art/cursors.py).
+// (cursors_scalable/slate-launch-ring, drawn by art/cursors.py).
 #pragma once
 
 #include <QImage>

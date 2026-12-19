@@ -1,0 +1,7 @@
+#!/bin/sh
+# The Slate login screen (sddm/slate). Optional until it lands; see
+# debian/install-built.
+exec debian/install-built <<'LIST'
+? sddm/slate usr/share/sddm/themes
+? sddm/sddm-theme-slate.conf etc/sddm.conf.d
+LIST

@@ -1,7 +1,7 @@
 # Pointer defaults for every user (installed to /etc/xdg/kcminputrc). A
 # user's own ~/.config/kcminputrc wins, so this only decides what a new
-# account starts with: the Raye pointer, as the look-and-feel says.
+# account starts with: the Slate pointer, as the look-and-feel says.
 
 [Mouse]
-cursorTheme=Raye
+cursorTheme=Slate
 cursorSize=24

@@ -1,8 +1,8 @@
-// fastfetch, the Raye way: the Raye logo next to the usual details.
+// fastfetch, the Slate way: the Slate logo next to the usual details.
 // The colours are the terminal's own palette, not fixed values: the logo
 // goes from blue (34) through bright blue (94) and bright magenta (95) to
 // magenta (35), like its blue-to-violet gradient; magenta for the labels
-// and bright magenta for the title. Raye Night draws them light and Raye
+// and bright magenta for the title. Slate Night draws them light and Slate
 // Day dark, so the logo and the labels read well on both.
 // brightColor off: fastfetch would make every key bold and bright.
 //
@@ -10,20 +10,20 @@
 // one of its own logos or as a picture first.
 //
 // Desktop, theme and terminal show what the person sees on screen: the
-// desktop is Raye KDE or Raye Hyprland, as the session says, the theme is the colour scheme's own name ("Raye
+// desktop is Slate KDE or Slate Hyprland, as the session says, the theme is the colour scheme's own name ("Slate
 // Night"). The window manager and the terminal's program name are left
-// out, and so are the GTK themes (Raye ships none, GTK apps take the
+// out, and so are the GTK themes (Slate ships none, GTK apps take the
 // colour scheme). Outside a desktop session the desktop line does not show.
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
         "type": "file",
-        "source": "/usr/share/raye/fetch/raye.txt",
-        "color": { "1": "34", "2": "94", "3": "95", "4": "35" },
+        "source": "/usr/share/slate/fetch/slate.txt",
+        "color": { "1": "37", "2": "37", "3": "97", "4": "97" },
         "padding": { "top": 1, "right": 3 }
     },
     "display": {
-        "color": { "keys": "35", "title": "1;95" },
+        "color": { "keys": "97", "title": "1;97" },
         "brightColor": false,
         "separator": "  "
     },
@@ -33,7 +33,7 @@
         "display",
         {
             "type": "command", "key": "Desktop",
-            "text": "case \":$XDG_CURRENT_DESKTOP:\" in *:Hyprland:*) echo \"Raye Hyprland\" ;; *:KDE:*) echo \"Raye KDE\" ;; *) exit 1 ;; esac"
+            "text": "case \":$XDG_CURRENT_DESKTOP:\" in *:Hyprland:*) echo \"Slate Hyprland\" ;; *:KDE:*) echo \"Slate KDE\" ;; *) exit 1 ;; esac"
         },
         {
             "type": "command", "key": "Theme",

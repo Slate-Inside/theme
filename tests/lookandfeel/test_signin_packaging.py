@@ -36,16 +36,16 @@ def package_stanza(name):
 @pytest.mark.parametrize("source,dest", [
     ("config/kscreenlockerrc", "etc/xdg"),
     ("config/powerdevilrc", "etc/xdg"),
-    ("session/raye-first-login.sh", "etc/xdg/plasma-workspace/env"),
+    ("session/slate-first-login.sh", "etc/xdg/plasma-workspace/env"),
 ])
-def test_raye_theme_ships(source, dest):
+def test_slate_theme_ships(source, dest):
     assert os.path.exists(os.path.join(ROOT, source))
-    assert "%s %s" % (source, dest) in install_lines("raye-theme")
+    assert "%s %s" % (source, dest) in install_lines("slate-theme")
 
 
 def test_the_splash_finds_the_marker_through_qtcore():
-    assert "import QtCore" in read("lookandfeel", "org.raye.night.desktop", "contents", "splash", "Splash.qml")
-    assert "qml6-module-qtcore" in package_stanza("raye-theme")
+    assert "import QtCore" in read("lookandfeel", "org.slate.night.desktop", "contents", "splash", "Splash.qml")
+    assert "qml6-module-qtcore" in package_stanza("slate-theme")
 
 
 # sddm owns this exact path. Installing over it without a diversion stops
@@ -55,12 +55,12 @@ FACE = "/usr/share/sddm/faces/.face.icon"
 
 def test_the_default_face_replaces_the_stock_one():
     rules = read("debian", "rules")
-    assert re.search(r"install -Dm644 assets/signin/face-512\.png\s+debian/sddm-theme-raye%s" % re.escape(FACE), rules)
-    preinst = read("debian", "sddm-theme-raye.preinst")
-    assert "dpkg-divert --package sddm-theme-raye --add --rename" in preinst
+    assert re.search(r"install -Dm644 assets/signin/face-512\.png\s+debian/sddm-theme-slate%s" % re.escape(FACE), rules)
+    preinst = read("debian", "sddm-theme-slate.preinst")
+    assert "dpkg-divert --package sddm-theme-slate --add --rename" in preinst
     assert FACE in preinst
-    postrm = read("debian", "sddm-theme-raye.postrm")
-    assert "dpkg-divert --package sddm-theme-raye --remove --rename" in postrm
+    postrm = read("debian", "sddm-theme-slate.postrm")
+    assert "dpkg-divert --package sddm-theme-slate --remove --rename" in postrm
     assert FACE in postrm
 
 
@@ -112,7 +112,7 @@ def tree(tmp_path, lock=LOCK, logout=LOGOUT, enum=ENUM):
 
 
 def check(root):
-    env = dict(os.environ, RAYE_STOCK_ROOT=str(root))
+    env = dict(os.environ, SLATE_STOCK_ROOT=str(root))
     return subprocess.run(["sh", "debian/check-stock-names"], cwd=ROOT, env=env,
                           capture_output=True, text=True)
 

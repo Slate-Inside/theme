@@ -1,12 +1,12 @@
 #!/bin/sh
-# Raye's lock screen and session end screen stand in for Plasma's, and the
+# Slate's lock screen and session end screen stand in for Plasma's, and the
 # greeters only find them by name: the properties they write, the signals
 # they connect, the numbers of the shutdown types. None of it is checked at
 # run time. A Plasma update that renames one leaves a screen that loads and
 # does nothing, so the build stops here instead.
 set -eu
 
-root=${RAYE_STOCK_ROOT:-}
+root=${SLATE_STOCK_ROOT:-}
 fails=0
 
 need() { # file word...
@@ -21,7 +21,7 @@ need() { # file word...
 }
 
 lock=$root/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreen.qml
-# raye-shell moves the stock file aside; it is the stock names we are after
+# slate-shell moves the stock file aside; it is the stock names we are after
 [ ! -e "$lock.plasma" ] || lock=$lock.plasma
 logout=$root/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/logout/Logout.qml
 enum=$root/usr/include/kworkspace6/kworkspace.h

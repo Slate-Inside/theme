@@ -10,7 +10,7 @@ class TestRingFrames : public QObject
     Q_OBJECT
     QString cursors() const
     {
-        return QString::fromLocal8Bit(qgetenv("RAYE_CURSORS"));
+        return QString::fromLocal8Bit(qgetenv("SLATE_CURSORS"));
     }
 
 private Q_SLOTS:
@@ -19,7 +19,7 @@ private Q_SLOTS:
         QTest::addColumn<QString>("theme");
         QTest::addColumn<int>("size");
         QTest::addColumn<qreal>("scale");
-        for (const char *t : {"Raye", "Raye-Dark"}) {
+        for (const char *t : {"Slate", "Slate-Dark"}) {
             QTest::addRow("%s 24 @1", t) << QString::fromLatin1(t) << 24 << 1.0;
             QTest::addRow("%s 24 @1.5", t) << QString::fromLatin1(t) << 24 << 1.5;
             QTest::addRow("%s 48 @2", t) << QString::fromLatin1(t) << 48 << 2.0;
@@ -32,7 +32,7 @@ private Q_SLOTS:
         QFETCH(qreal, scale);
         const QStringList dirs = ringDirs(theme, {cursors()});
         QVERIFY(!dirs.isEmpty());
-        QCOMPARE(dirs.first(), cursors() + QLatin1Char('/') + theme + QStringLiteral("/cursors_scalable/raye-launch-ring"));
+        QCOMPARE(dirs.first(), cursors() + QLatin1Char('/') + theme + QStringLiteral("/cursors_scalable/slate-launch-ring"));
         const RingFrames ring = loadRing(dirs.first(), size, scale);
         // an animation, not one still picture
         QVERIFY2(ring.images.size() >= 8, "the ring has one frame");
@@ -56,7 +56,7 @@ private Q_SLOTS:
             }
         }
         QCOMPARE(seen.size(), ring.images.size());
-        QVERIFY2(violet, "no Raye violet in the ring");
+        QVERIFY2(violet, "no Slate grey in the ring");
         // the ring sits right of and below the tip, where the progress
         // pointer has it; the top left quarter, over the arrow, is empty
         const QImage &f = ring.images.first();
@@ -67,19 +67,19 @@ private Q_SLOTS:
         }
     }
 
-    void otherThemesFallBackToRaye()
+    void otherThemesFallBackToSlate()
     {
         const QStringList dirs = ringDirs(QStringLiteral("breeze_cursors"), {cursors()});
         QCOMPARE(dirs.size(), 1);
-        QVERIFY(dirs.first().endsWith(QStringLiteral("/Raye/cursors_scalable/raye-launch-ring")));
+        QVERIFY(dirs.first().endsWith(QStringLiteral("/Slate/cursors_scalable/slate-launch-ring")));
     }
 
     void nothingWithoutTheFiles()
     {
         QTemporaryDir empty;
-        QVERIFY(ringDirs(QStringLiteral("Raye"), {empty.path()}).isEmpty());
+        QVERIFY(ringDirs(QStringLiteral("Slate"), {empty.path()}).isEmpty());
         QVERIFY(loadRing(empty.path(), 24, 1).isEmpty());
-        QVERIFY(loadRing(ringDirs(QStringLiteral("Raye"), {cursors()}).first(), 0, 1).isEmpty());
+        QVERIFY(loadRing(ringDirs(QStringLiteral("Slate"), {cursors()}).first(), 0, 1).isEmpty());
     }
 };
 

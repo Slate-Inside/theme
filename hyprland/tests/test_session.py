@@ -1,4 +1,4 @@
-"""The Raye Hyprland session: its settings parse in the Hyprland of the
+"""The Slate Hyprland session: its settings parse in the Hyprland of the
 build, every Windows key is bound, and the session script writes what
 Hyprland and the lock screen read."""
 
@@ -14,10 +14,10 @@ import pytest
 
 TOP = Path(__file__).resolve().parent.parent
 CONF = TOP / "config" / "hyprland.conf"
-SESSION = TOP / "session" / "raye-hyprland-session"
-START = TOP / "session" / "raye-hyprland-start"
-DESKTOP = TOP / "session" / "raye-hyprland.desktop"
-CONFIG_TOOL = TOP / "tools" / "raye-hyprland-config"
+SESSION = TOP / "session" / "slate-hyprland-session"
+START = TOP / "session" / "slate-hyprland-start"
+DESKTOP = TOP / "session" / "slate-hyprland.desktop"
+CONFIG_TOOL = TOP / "tools" / "slate-hyprland-config"
 
 
 def verify(path):
@@ -51,10 +51,10 @@ def test_a_wrong_line_is_caught():
 
 
 def test_shell_dispatchers_exist():
-    # what raye-hypr-shell sends over the socket, checked as binds
+    # what slate-hypr-shell sends over the socket, checked as binds
     lines = ["fullscreenstate, 1 -1", "alterzorder, top", "movewindowpixel, exact 1 2",
              "resizewindowpixel, exact 1 2", "setfloating,", "focuswindow, address:0x1",
-             "movetoworkspacesilent, special:raye-minimized", "closewindow, address:0x1",
+             "movetoworkspacesilent, special:slate-minimized", "closewindow, address:0x1",
              "workspace, 1"]
     with tempfile.NamedTemporaryFile("w", suffix=".conf", delete=False) as f:
         for i, line in enumerate(lines):
@@ -85,10 +85,10 @@ def binds():
     ("SUPER", "right", "--snap right"),
     ("SUPER", "up", "--snap up"),
     ("SUPER", "down", "--snap down"),
-    ("SUPER SHIFT", "S", "raye-hypr-screenshot region"),
+    ("SUPER SHIFT", "S", "slate-hypr-screenshot region"),
     ("SUPER", "A", "--toggle quick"),
     ("SUPER", "S", "--toggle search"),
-    ("SUPER", "I", "org.raye.settings.desktop"),
+    ("SUPER", "I", "org.slate.settings.desktop"),
     ("ALT", "F4", "killactive"),
     ("SUPER", "1", "--task 1"),
 ])
@@ -119,16 +119,16 @@ def test_windows_tile_and_fill_the_screen():
 
 
 def test_windows_are_not_blurred():
-    """Owner's Dell, 2026-11-21: Files and the Raye apps lagged on Hyprland.
+    """Owner's Dell, 2026-11-21: Files and the Slate apps lagged on Hyprland.
     Hyprland blurs what is behind every window that has see-through
-    pixels (the round corners of every Raye window), on every frame the
+    pixels (the round corners of every Slate window), on every frame the
     window draws: measured in VM 130, a blinking text cursor in Settings
     cost a third more of the compositor's time with it. Plasma blurs only
     what asks for it; here only the shell's acrylic surfaces are blurred."""
     rules = window_rules()
     every = [r for r in rules if re.search(r"match:class\s*=\s*\.\*\s*$", r, re.M)]
     assert any(re.search(r"no_blur\s*=\s*on", r) for r in every), rules
-    layer = re.search(r"layerrule \{[^}]*raye-acrylic[^}]*\}", CONF.read_text(), re.S).group(0)
+    layer = re.search(r"layerrule \{[^}]*slate-acrylic[^}]*\}", CONF.read_text(), re.S).group(0)
     assert re.search(r"blur\s*=\s*on", layer)
     blur = re.search(r"blur \{[^}]*\}", CONF.read_text(), re.S).group(0)
     assert re.search(r"enabled\s*=\s*true", blur)
@@ -138,26 +138,26 @@ def test_dialogs_and_pickers_float_in_the_middle():
     rules = window_rules()
     centred = [r for r in rules if "match:float = true" in r]
     assert centred and "center = yes" in centred[0]
-    pickers = [r for r in rules if "raye-pickers-float" in r][0]
+    pickers = [r for r in rules if "slate-pickers-float" in r][0]
     assert "Save As" in pickers and "float = yes" in pickers
 
 
 def test_desktop_file():
     text = DESKTOP.read_text()
-    assert "Exec=/usr/bin/raye-hyprland-session" in text
+    assert "Exec=/usr/bin/slate-hyprland-session" in text
     assert "Name[fr]=" in text and "Comment[fr]=" in text
     assert "Hyprland" in re.search(r"DesktopNames=(.*)", text).group(1)
 
 
 def run_session(home, lang="en_US.UTF-8", keyboard=None):
     env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"),
-               RAYE_HYPRLAND_DATA=str(TOP / "config"), RAYE_HYPRLAND_KEYBOARD=str(START),
-               RAYE_HYPRLAND_CONFIG_TOOL=str(CONFIG_TOOL),
-               RAYE_HYPRLAND_DRY_RUN="1", LANG=lang, LANGUAGE="", LC_ALL="", LC_MESSAGES="")
+               SLATE_HYPRLAND_DATA=str(TOP / "config"), SLATE_HYPRLAND_KEYBOARD=str(START),
+               SLATE_HYPRLAND_CONFIG_TOOL=str(CONFIG_TOOL),
+               SLATE_HYPRLAND_DRY_RUN="1", LANG=lang, LANGUAGE="", LC_ALL="", LC_MESSAGES="")
     if keyboard:
-        env["RAYE_KEYBOARD_FILE"] = str(keyboard)
+        env["SLATE_KEYBOARD_FILE"] = str(keyboard)
     subprocess.run(["sh", str(SESSION)], check=True, env=env, timeout=30)
-    return home / ".config" / "raye-hyprland"
+    return home / ".config" / "slate-hyprland"
 
 
 def test_session_writes_its_files(tmp_path):
@@ -185,7 +185,7 @@ def test_session_keeps_the_users_file(tmp_path):
 
 
 def config_tool(home, *args, path_dir=None):
-    """raye-hyprland-config with stand-ins for xdg-open and hyprctl that
+    """slate-hyprland-config with stand-ins for xdg-open and hyprctl that
     write down how they were called."""
     bin_dir = home / "bin"
     bin_dir.mkdir(exist_ok=True)
@@ -203,20 +203,20 @@ def config_tool(home, *args, path_dir=None):
 def test_my_settings_file_explains_itself(tmp_path):
     """166: a simple way to change Hyprland. The file of one's own says
     what it is for, that a change applies when it is saved, and how to go
-    back to Raye's settings."""
+    back to Slate's settings."""
     conf = run_session(tmp_path)
     text = (conf / "user.conf").read_text()
     assert "never changes this file" in text
     assert "as soon as you save" in text
-    assert "raye-hyprland-config reset" in text
-    # examples only: nothing in it changes Raye's settings until the person writes it
+    assert "slate-hyprland-config reset" in text
+    # examples only: nothing in it changes Slate's settings until the person writes it
     assert all(l.startswith("#") or not l.strip() for l in text.splitlines())
 
 
 def test_open_my_settings_makes_and_opens_the_file(tmp_path):
     run, calls = config_tool(tmp_path, "open")
     assert run.returncode == 0, run.stderr
-    user = tmp_path / ".config" / "raye-hyprland" / "user.conf"
+    user = tmp_path / ".config" / "slate-hyprland" / "user.conf"
     assert "never changes this file" in user.read_text()
     assert calls == [f"xdg-open {user}"]
     # an existing file is opened as it is
@@ -225,8 +225,8 @@ def test_open_my_settings_makes_and_opens_the_file(tmp_path):
     assert user.read_text() == "general { border_size = 3 }\n"
 
 
-def test_back_to_raye_settings_keeps_a_copy_and_reloads(tmp_path):
-    user = tmp_path / ".config" / "raye-hyprland" / "user.conf"
+def test_back_to_slate_settings_keeps_a_copy_and_reloads(tmp_path):
+    user = tmp_path / ".config" / "slate-hyprland" / "user.conf"
     user.parent.mkdir(parents=True)
     user.write_text("general { border_size = 3 }\n")
     run, calls = config_tool(tmp_path, "reset")
@@ -244,12 +244,12 @@ def test_reload_asks_hyprland(tmp_path):
 
 def test_config_tool_is_installed():
     cm = (TOP / "CMakeLists.txt").read_text()
-    assert "tools/raye-hyprland-config" in cm
-    assert "usr/bin/raye-hyprland-config" in (TOP.parent / "debian" / "raye-hyprland.install").read_text()
+    assert "tools/slate-hyprland-config" in cm
+    assert "usr/bin/slate-hyprland-config" in (TOP.parent / "debian" / "slate-hyprland.install").read_text()
 
 
-def test_session_uses_the_raye_menu():
-    assert "export XDG_MENU_PREFIX=raye-" in SESSION.read_text()
+def test_session_uses_the_slate_menu():
+    assert "export XDG_MENU_PREFIX=slate-" in SESSION.read_text()
 
 
 def test_lock_screen_in_french(tmp_path):
@@ -288,9 +288,9 @@ def env_lines():
     return out
 
 
-def test_qt_apps_draw_raye_title_bars():
+def test_qt_apps_draw_slate_title_bars():
     env = env_lines()
-    assert env.get("QT_WAYLAND_DECORATION") == "raye"
+    assert env.get("QT_WAYLAND_DECORATION") == "slate"
     # Hyprland answers "server side" and draws nothing: Qt must not ask
     hidden = env.get("QT_WAYLAND_DISABLED_INTERFACES", "").split(",")
     assert "zxdg_decoration_manager_v1" in hidden
@@ -318,7 +318,7 @@ def divert_root(tmp_path):
     sessions.mkdir(parents=True)
     admin.mkdir()
     (admin / "diversions").write_text("")
-    for name in ("hyprland.desktop", "hyprland-uwsm.desktop", "raye-hyprland.desktop", "sway.desktop"):
+    for name in ("hyprland.desktop", "hyprland-uwsm.desktop", "slate-hyprland.desktop", "sway.desktop"):
         (sessions / name).write_text("[Desktop Entry]\nName=" + name + "\n")
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
@@ -336,26 +336,26 @@ def maintainer(script, arg, env):
 
 def test_install_hides_the_stock_sessions(divert_root):
     root, sessions, env = divert_root
-    r = maintainer("raye-hyprland.preinst", "install", env)
+    r = maintainer("slate-hyprland.preinst", "install", env)
     assert r.returncode == 0, r.stderr
     left = sorted(p.name for p in sessions.glob("*.desktop"))
-    assert left == ["raye-hyprland.desktop", "sway.desktop"]
+    assert left == ["slate-hyprland.desktop", "sway.desktop"]
     assert (sessions / "hyprland.desktop.stock").exists()
     # an upgrade leaves things as they are
-    assert maintainer("raye-hyprland.preinst", "upgrade", env).returncode == 0
+    assert maintainer("slate-hyprland.preinst", "upgrade", env).returncode == 0
     assert sorted(p.name for p in sessions.glob("*.desktop")) == left
 
 
 def test_remove_gives_them_back(divert_root):
     root, sessions, env = divert_root
-    assert maintainer("raye-hyprland.preinst", "install", env).returncode == 0
-    r = maintainer("raye-hyprland.postrm", "remove", env)
+    assert maintainer("slate-hyprland.preinst", "install", env).returncode == 0
+    r = maintainer("slate-hyprland.postrm", "remove", env)
     assert r.returncode == 0, r.stderr
     assert sorted(p.name for p in sessions.glob("*.desktop")) == [
-        "hyprland-uwsm.desktop", "hyprland.desktop", "raye-hyprland.desktop", "sway.desktop"]
+        "hyprland-uwsm.desktop", "hyprland.desktop", "slate-hyprland.desktop", "sway.desktop"]
     assert not list(sessions.glob("*.stock"))
     # a second remove (purge after remove) finds nothing to do
-    assert maintainer("raye-hyprland.postrm", "purge", env).returncode == 0
+    assert maintainer("slate-hyprland.postrm", "purge", env).returncode == 0
 
 
 def test_postrm_leaves_other_packages_diversions(divert_root):
@@ -364,20 +364,20 @@ def test_postrm_leaves_other_packages_diversions(divert_root):
                     "/usr/share/wayland-sessions/hyprland.desktop.other",
                     "/usr/share/wayland-sessions/hyprland.desktop"], env=env, check=True,
                    capture_output=True)
-    r = maintainer("raye-hyprland.postrm", "remove", env)
+    r = maintainer("slate-hyprland.postrm", "remove", env)
     assert r.returncode == 0, r.stderr
     assert (sessions / "hyprland.desktop.other").exists()
 
 
 # --- XDG autostart on Hyprland (2026-11-20, Beta 2 ISO test on VM 130) ---
-# raye-hyprland-start asked systemd for xdg-desktop-autostart.target
+# slate-hyprland-start asked systemd for xdg-desktop-autostart.target
 # directly. That target says RefuseManualStart=yes, so systemd refused
 # ("may be requested by dependency only"), the error went to /dev/null and
 # no autostart app ever ran on Hyprland: not Settings' desktop-restore (the
 # apps of a Plasma -> Hyprland switch did not come back), not the polkit or
 # geoclue helpers. A target of our own pulls it in as a dependency, and the
 # session takes it down when Hyprland ends.
-TARGET = TOP / "session" / "raye-hyprland-session.target"
+TARGET = TOP / "session" / "slate-hyprland-session.target"
 
 
 def test_autostart_comes_through_a_target_of_our_own():
@@ -386,16 +386,16 @@ def test_autostart_comes_through_a_target_of_our_own():
     assert re.search(r"^BindsTo=.*\bgraphical-session\.target\b", text, re.M)
     assert not re.search(r"^RefuseManualStart=yes", text, re.M)
     code = [l for l in START.read_text().splitlines() if not l.lstrip().startswith("#")]
-    assert any("start raye-hyprland-session.target" in l for l in code)
+    assert any("start slate-hyprland-session.target" in l for l in code)
     # systemd refuses this one; asking for it is the defect
     assert not any("start xdg-desktop-autostart.target" in l for l in code)
 
 
 def test_target_is_installed_as_a_user_unit():
     cmake = (TOP / "CMakeLists.txt").read_text()
-    assert re.search(r"session/raye-hyprland-session\.target[^)]*SYSTEMDUSERUNITDIR", cmake)
-    install = (TOP.parent / "debian" / "raye-hyprland.install").read_text()
-    assert "usr/lib/systemd/user/raye-hyprland-session.target" in install
+    assert re.search(r"session/slate-hyprland-session\.target[^)]*SYSTEMDUSERUNITDIR", cmake)
+    install = (TOP.parent / "debian" / "slate-hyprland.install").read_text()
+    assert "usr/lib/systemd/user/slate-hyprland-session.target" in install
 
 
 def test_session_takes_the_target_down_when_hyprland_ends(tmp_path):
@@ -407,13 +407,13 @@ def test_session_takes_the_target_down_when_hyprland_ends(tmp_path):
         p.write_text("#!/bin/sh\necho \"%s $*\" >> %s\nexit %d\n" % (name, log, rc))
         p.chmod(0o755)
     env = dict(os.environ, HOME=str(tmp_path), XDG_CONFIG_HOME=str(tmp_path / ".config"),
-               RAYE_HYPRLAND_DATA=str(TOP / "config"), RAYE_HYPRLAND_KEYBOARD=str(START),
+               SLATE_HYPRLAND_DATA=str(TOP / "config"), SLATE_HYPRLAND_KEYBOARD=str(START),
                PATH="%s:%s" % (bindir, os.environ["PATH"]), LANG="en_US.UTF-8")
     run = subprocess.run(["sh", str(SESSION)], env=env, timeout=30)
     calls = log.read_text().splitlines()
     first = [i for i, c in enumerate(calls) if c.startswith("start-hyprland ")]
     assert len(first) == 1
-    assert "systemctl --user stop raye-hyprland-session.target" in calls[first[0] + 1:]
+    assert "systemctl --user stop slate-hyprland-session.target" in calls[first[0] + 1:]
     assert run.returncode == 3      # Hyprland's own exit status is kept
 
 
@@ -439,7 +439,7 @@ esac
 """ % (table, table))
     loginctl.chmod(0o755)
     env = dict(os.environ, HOME=str(tmp_path), XDG_CONFIG_HOME=str(tmp_path / ".config"),
-               RAYE_HYPRLAND_DATA=str(TOP / "config"), RAYE_HYPRLAND_KEYBOARD=str(START),
+               SLATE_HYPRLAND_DATA=str(TOP / "config"), SLATE_HYPRLAND_KEYBOARD=str(START),
                PATH="%s:%s" % (bindir, os.environ["PATH"]), LANG="en_US.UTF-8",
                XDG_SESSION_ID="7")
     return env, log
@@ -447,9 +447,9 @@ esac
 
 def test_plasma_left_over_from_a_switch_is_stopped_first(tmp_path):
     """Owner's Dell, 2026-11-21, right after Settings switched it from
-    Plasma: two Raye taskbars stacked at the bottom. The account's service
+    Plasma: two Slate taskbars stacked at the bottom. The account's service
     manager outlives the switch, and plasmashell restarts by itself; on
-    Hyprland it drew Plasma's taskbar next to Raye's."""
+    Hyprland it drew Plasma's taskbar next to Slate's."""
     env, log = fake_session_tools(tmp_path, "3 State=closing Type=wayland Desktop=KDE\n")
     subprocess.run(["sh", str(SESSION)], env=env, timeout=30, check=True)
     calls = log.read_text().splitlines()
@@ -466,42 +466,42 @@ def test_a_plasma_session_open_elsewhere_is_left_alone(tmp_path):
     assert not any("plasma-" in c for c in calls), calls
 
 
-# --- the views the shell borrows from raye-shell's applets ------------------
+# --- the views the shell borrows from slate-shell's applets ------------------
 
 SHELL_QML = TOP / "shell" / "qml"
 PLASMOIDS = TOP.parent / "shell" / "plasmoids"
 
 
 def views_installed():
-    """The applets whose views raye-hyprland copies to raye/hyprland/views."""
+    """The applets whose views slate-hyprland copies to slate/hyprland/views."""
     cmake = (TOP / "CMakeLists.txt").read_text()
-    found = re.search(r"set\(RAYE_HYPR_VIEWS ([^)]*)\)", cmake)
+    found = re.search(r"set\(SLATE_HYPR_VIEWS ([^)]*)\)", cmake)
     return set(found.group(1).split()) if found else set()
 
 
 def test_every_view_of_a_compiled_applet_is_installed():
     """A compiled applet (shell/plasmoids/<id>/CMakeLists.txt) keeps its QML
     in its plugin, so Views.url finds nothing under plasma/plasmoids. Until
-    2026-11-20 org.raye.clock was one: the Hyprland taskbar had no clock,
+    2026-11-20 org.slate.clock was one: the Hyprland taskbar had no clock,
     and its centre and toasts never loaded either."""
     asked = set()
     for qml in SHELL_QML.glob("*.qml"):
         asked |= set(re.findall(r'Views\.url\("([^"]+)",\s*"([^"]+)"\)', qml.read_text()))
-    assert ("org.raye.clock", "ClockButton.qml") in asked
+    assert ("org.slate.clock", "ClockButton.qml") in asked
     copied = views_installed()
     for applet, file in sorted(asked):
         assert (PLASMOIDS / applet / "contents" / "ui" / file).is_file(), (applet, file)
         if (PLASMOIDS / applet / "CMakeLists.txt").exists():
             assert applet in copied, (
-                f"{applet} is compiled: {file} is not on disk unless raye-hyprland copies its views")
+                f"{applet} is compiled: {file} is not on disk unless slate-hyprland copies its views")
 
 
 def test_views_are_installed_where_views_url_looks():
     cmake = (TOP / "CMakeLists.txt").read_text()
-    assert re.search(r"DESTINATION \$\{KDE_INSTALL_DATADIR\}/raye/hyprland/views/\$\{_view\}/contents/ui", cmake)
-    assert 'QStringLiteral("raye/hyprland/views/")' in (TOP / "shell" / "src" / "views.cpp").read_text()
-    install = (TOP.parent / "debian" / "raye-hyprland.install").read_text()
-    assert "usr/share/raye/hyprland/*" in install
+    assert re.search(r"DESTINATION \$\{KDE_INSTALL_DATADIR\}/slate/hyprland/views/\$\{_view\}/contents/ui", cmake)
+    assert 'QStringLiteral("slate/hyprland/views/")' in (TOP / "shell" / "src" / "views.cpp").read_text()
+    install = (TOP.parent / "debian" / "slate-hyprland.install").read_text()
+    assert "usr/share/slate/hyprland/*" in install
 
 
 # --- hyprland-guiutils ----------------------------------------------------
@@ -511,7 +511,7 @@ def test_no_banner_for_a_helper_ubuntu_does_not_ship():
     when the helper is missing, and Ubuntu has no such package. The check is
     turned off with Hyprland's own option, unless the package is depended on."""
     control = (TOP.parent / "debian" / "control").read_text()
-    stanza = control.split("Package: raye-hyprland\n", 1)[1].split("\n\n", 1)[0]
+    stanza = control.split("Package: slate-hyprland\n", 1)[1].split("\n\n", 1)[0]
     if "hyprland-guiutils" in stanza:
         return
     misc = re.search(r"^misc \{(.*?)^\}", CONF.read_text(), re.S | re.M).group(1)
@@ -547,15 +547,15 @@ def run_with_env_dump(tmp_path, localerc=None, lang="en_US.UTF-8"):
     if localerc is not None:
         (config / "plasma-localerc").write_text(localerc)
     env = {k: v for k, v in os.environ.items() if not k.startswith("LC_")}
-    env.update(HOME=str(tmp_path), XDG_CONFIG_HOME=str(config), RAYE_HYPRLAND_DATA=str(TOP / "config"),
-               RAYE_HYPRLAND_KEYBOARD=str(START), PATH="%s:%s" % (bindir, os.environ["PATH"]),
+    env.update(HOME=str(tmp_path), XDG_CONFIG_HOME=str(config), SLATE_HYPRLAND_DATA=str(TOP / "config"),
+               SLATE_HYPRLAND_KEYBOARD=str(START), PATH="%s:%s" % (bindir, os.environ["PATH"]),
                LANG=lang, LANGUAGE="")
     subprocess.run(["sh", str(SESSION)], env=env, timeout=30, check=True)
     return dict(l.split("=", 1) for l in dump.read_text().splitlines() if "=" in l)
 
 
 def test_formats_picked_in_settings_reach_hyprland(tmp_path):
-    """Raye Settings writes the region to plasma-localerc, which the Plasma
+    """Slate Settings writes the region to plasma-localerc, which the Plasma
     session exports; the Hyprland session reads it the same way, so the
     clock is 12 or 24 hours as the user's region writes it."""
     env = run_with_env_dump(tmp_path, "[Formats]\nLANG=en_US.UTF-8\nLC_TIME=de_DE.UTF-8\n"
@@ -630,12 +630,12 @@ def test_screen_file_cannot_inject(tmp_path):
     assert "monitor" not in monitors(tmp_path / "none.json")
 
 
-def test_raye_main_file_is_brought_up_to_date(tmp_path):
+def test_slate_main_file_is_brought_up_to_date(tmp_path):
     """Accounts made before monitors.conf existed get it on their next start;
     a main file the user wrote stays untouched (test above)."""
-    conf = tmp_path / ".config" / "raye-hyprland"
+    conf = tmp_path / ".config" / "slate-hyprland"
     conf.mkdir(parents=True)
-    (conf / "hyprland.conf").write_text("# Made once by Raye. Put your own settings in user.conf: x\n"
+    (conf / "hyprland.conf").write_text("# Made once by Slate. Put your own settings in user.conf: x\n"
                                         "source = /old/hyprland.conf\n")
     run_session(tmp_path)
     text = (conf / "hyprland.conf").read_text()
@@ -658,14 +658,14 @@ def run_start(tmp_path, extra_env):
     bindir = tmp_path / "bin"
     bindir.mkdir()
     log = tmp_path / "calls"
-    for name in ("systemctl", "raye-hypr-shell", "hypridle"):
+    for name in ("systemctl", "slate-hypr-shell", "hypridle"):
         p = bindir / name
         p.write_text("#!/bin/sh\necho \"%s $*\" >> %s\nexit 0\n" % (name, log))
         p.chmod(0o755)
     init = tmp_path / "pam_kwallet_init"
     init.write_text("#!/bin/sh\necho \"pam_kwallet_init $PAM_KWALLET5_LOGIN\" >> %s\n" % log)
     init.chmod(0o755)
-    env = dict(os.environ, HOME=str(tmp_path), RAYE_PAM_KWALLET_INIT=str(init),
+    env = dict(os.environ, HOME=str(tmp_path), SLATE_PAM_KWALLET_INIT=str(init),
                PATH="%s:%s" % (bindir, os.environ["PATH"]))
     env.pop("PAM_KWALLET5_LOGIN", None)
     env.update(extra_env)
@@ -676,7 +676,7 @@ def run_start(tmp_path, extra_env):
 def test_a_password_sign_in_opens_the_wallet(tmp_path):
     calls = run_start(tmp_path, {"PAM_KWALLET5_LOGIN": "/run/user/7/kwallet5.socket"})
     assert "pam_kwallet_init /run/user/7/kwallet5.socket" in calls, calls
-    target = [i for i, c in enumerate(calls) if "start raye-hyprland-session.target" in c]
+    target = [i for i, c in enumerate(calls) if "start slate-hyprland-session.target" in c]
     assert target, calls
     # before the session's apps, so they find the wallet open
     assert calls.index("pam_kwallet_init /run/user/7/kwallet5.socket") < target[0]
@@ -731,9 +731,9 @@ def test_hyprland_leaves_without_writing_a_core_dump(tmp_path):
 
 # hypridle's own user unit starts with every Wayland desktop and, with no
 # ~/.config/hypr/hypridle.conf, throws and is restarted: five crashes and
-# five core dumps at each sign-in, Plasma's too (VM 130: 47 dumps). Raye
+# five core dumps at each sign-in, Plasma's too (VM 130: 47 dumps). Slate
 # starts hypridle itself, with its own settings, in the Hyprland session.
-HYPRIDLE_DROPIN = TOP / "session" / "hypridle.service.d" / "raye.conf"
+HYPRIDLE_DROPIN = TOP / "session" / "hypridle.service.d" / "slate.conf"
 
 
 def test_hypridle_unit_waits_for_a_file_of_ones_own():
@@ -741,11 +741,11 @@ def test_hypridle_unit_waits_for_a_file_of_ones_own():
     assert re.search(r"^\[Unit\]", text, re.M)
     assert "ConditionPathExists=%h/.config/hypr/hypridle.conf" in text
     cm = (TOP / "CMakeLists.txt").read_text()
-    assert "session/hypridle.service.d/raye.conf" in cm
-    assert "hypridle.service.d" in (DEBIAN / "raye-hyprland.install").read_text()
+    assert "session/hypridle.service.d/slate.conf" in cm
+    assert "hypridle.service.d" in (DEBIAN / "slate-hyprland.install").read_text()
 
 
-def test_start_runs_hypridle_with_raye_settings_unless_the_account_has_its_own(tmp_path):
+def test_start_runs_hypridle_with_slate_settings_unless_the_account_has_its_own(tmp_path):
     calls = run_start(tmp_path, {})
     assert any(c.startswith("hypridle -c ") for c in calls), calls
     own = tmp_path / ".config" / "hypr"
@@ -764,8 +764,8 @@ def test_apps_get_their_crash_reports_back(tmp_path):
     for name in ("systemctl", "hypridle"):
         (bindir / name).write_text("#!/bin/sh\nexit 0\n")
         (bindir / name).chmod(0o755)
-    (bindir / "raye-hypr-shell").write_text("#!/bin/sh\necho \"shell core=$(ulimit -c)\" >> %s\n" % log)
-    (bindir / "raye-hypr-shell").chmod(0o755)
+    (bindir / "slate-hypr-shell").write_text("#!/bin/sh\necho \"shell core=$(ulimit -c)\" >> %s\n" % log)
+    (bindir / "slate-hypr-shell").chmod(0o755)
     env = dict(os.environ, HOME=str(tmp_path), PATH="%s:%s" % (bindir, os.environ["PATH"]))
     env.pop("PAM_KWALLET5_LOGIN", None)
     # what the session leaves: no soft limit, the hard one as the PC has it
@@ -776,13 +776,13 @@ def test_apps_get_their_crash_reports_back(tmp_path):
 
 # hypridle 0.1.7 looks for its file in HOME, XDG_CONFIG_HOME,
 # XDG_CONFIG_DIRS and /etc/hypr before it reads -c, and gives up ("Could
-# not find config") when none is there: Raye's hypridle never ran, so
+# not find config") when none is there: Slate's hypridle never ran, so
 # Hyprland never turned the screen off nor locked it when left alone
-# (VM 130, 2026-11-25). Raye's file is linked where it looks.
-def test_hypridle_finds_raye_settings():
-    links = (DEBIAN / "raye-hyprland.links").read_text().split()
-    assert "usr/share/raye/hyprland/hypridle.conf" in links
-    i = links.index("usr/share/raye/hyprland/hypridle.conf")
+# (VM 130, 2026-11-25). Slate's file is linked where it looks.
+def test_hypridle_finds_slate_settings():
+    links = (DEBIAN / "slate-hyprland.links").read_text().split()
+    assert "usr/share/slate/hyprland/hypridle.conf" in links
+    i = links.index("usr/share/slate/hyprland/hypridle.conf")
     assert links[i + 1] == "etc/xdg/hypr/hypridle.conf"
 
 
@@ -801,7 +801,7 @@ def shell_tool(home, *args, dms=True, live=True):
     (bin_dir / "pgrep").write_text("#!/bin/sh\nexit 1\n")
     (bin_dir / "pgrep").chmod(0o755)
     env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"),
-               RAYE_HYPRLAND_DATA=str(TOP / "config"), PATH=f"{bin_dir}:/usr/bin:/bin")
+               SLATE_HYPRLAND_DATA=str(TOP / "config"), PATH=f"{bin_dir}:/usr/bin:/bin")
     env.pop("HYPRLAND_INSTANCE_SIGNATURE", None)
     if live:
         env["HYPRLAND_INSTANCE_SIGNATURE"] = "x"
@@ -810,9 +810,9 @@ def shell_tool(home, *args, dms=True, live=True):
     calls = (home / "calls").read_text().splitlines() if (home / "calls").exists() else []
     return run, calls
 
-def test_the_raye_shell_is_the_default(tmp_path):
+def test_the_slate_shell_is_the_default(tmp_path):
     run, calls = shell_tool(tmp_path)
-    assert run.returncode == 0 and run.stdout.strip() == "raye"
+    assert run.returncode == 0 and run.stdout.strip() == "slate"
     assert calls == []
     keys, _ = shell_tool(tmp_path, "--keys")
     assert "source" not in keys.stdout
@@ -820,32 +820,32 @@ def test_the_raye_shell_is_the_default(tmp_path):
 def test_dms_is_used_now_and_at_the_next_sign_in(tmp_path):
     run, calls = shell_tool(tmp_path, "dms")
     assert run.returncode == 0, run.stderr
-    assert calls[:2] == ["pkill -x raye-hypr-shell", "systemctl --user start dms.service"], calls
+    assert calls[:2] == ["pkill -x slate-hypr-shell", "systemctl --user start dms.service"], calls
     assert "hyprctl reload" in calls
     assert shell_tool(tmp_path)[0].stdout.strip() == "dms"
-    conf = tmp_path / ".config" / "raye-hyprland"
+    conf = tmp_path / ".config" / "slate-hyprland"
     assert (conf / "shell.conf").read_text().splitlines()[-1] == f"source = {DMS_CONF}"
     run_session(tmp_path)
     main = [l for l in (conf / "hyprland.conf").read_text().splitlines() if l.startswith("source")]
     assert main[-2].endswith("shell.conf") and main[-1].endswith("user.conf")
 
-def test_back_to_the_raye_shell(tmp_path):
+def test_back_to_the_slate_shell(tmp_path):
     shell_tool(tmp_path, "dms")
-    run, calls = shell_tool(tmp_path, "raye")
+    run, calls = shell_tool(tmp_path, "slate")
     assert run.returncode == 0, run.stderr
-    assert calls[:2] == ["systemctl --user stop dms.service", "hyprctl dispatch exec raye-hypr-shell"], calls
-    assert shell_tool(tmp_path)[0].stdout.strip() == "raye"
-    assert "source" not in (tmp_path / ".config/raye-hyprland/shell.conf").read_text()
+    assert calls[:2] == ["systemctl --user stop dms.service", "hyprctl dispatch exec slate-hypr-shell"], calls
+    assert shell_tool(tmp_path)[0].stdout.strip() == "slate"
+    assert "source" not in (tmp_path / ".config/slate-hyprland/shell.conf").read_text()
 
 def test_dms_cannot_be_chosen_when_it_is_not_installed(tmp_path):
     run, calls = shell_tool(tmp_path, "dms", dms=False)
     assert run.returncode != 0 and "not installed" in run.stderr
     assert calls == []
-    assert shell_tool(tmp_path, dms=False)[0].stdout.strip() == "raye"
+    assert shell_tool(tmp_path, dms=False)[0].stdout.strip() == "slate"
 
 def test_an_account_that_chose_dms_keeps_a_taskbar_when_the_package_goes(tmp_path):
     shell_tool(tmp_path, "dms")
-    assert shell_tool(tmp_path, dms=False)[0].stdout.strip() == "raye"
+    assert shell_tool(tmp_path, dms=False)[0].stdout.strip() == "slate"
     assert "source" not in shell_tool(tmp_path, "--keys", dms=False)[0].stdout
 
 def test_outside_hyprland_only_the_next_sign_in_changes(tmp_path):
@@ -857,49 +857,49 @@ def start_with_shell(tmp_path, choice, dms_starts=True):
     bindir = tmp_path / "bin"
     bindir.mkdir()
     log = tmp_path / "calls"
-    for name in ("raye-hypr-shell", "hypridle", "dms"):
+    for name in ("slate-hypr-shell", "hypridle", "dms"):
         (bindir / name).write_text("#!/bin/sh\necho \"%s $*\" >> %s\n" % (name, log))
         (bindir / name).chmod(0o755)
     code = 0 if dms_starts else 1
     (bindir / "systemctl").write_text(
         "#!/bin/sh\necho \"systemctl $*\" >> %s\ncase \"$*\" in *dms.service*) exit %d ;; esac\nexit 0\n" % (log, code))
     (bindir / "systemctl").chmod(0o755)
-    conf = tmp_path / ".config" / "raye-hyprland"
+    conf = tmp_path / ".config" / "slate-hyprland"
     conf.mkdir(parents=True)
     if choice:
         (conf / "shell").write_text(choice + "\n")
     env = dict(os.environ, HOME=str(tmp_path), XDG_CONFIG_HOME=str(tmp_path / ".config"),
-               RAYE_HYPRLAND_CONFIG_TOOL=str(CONFIG_TOOL), PATH="%s:%s" % (bindir, os.environ["PATH"]))
+               SLATE_HYPRLAND_CONFIG_TOOL=str(CONFIG_TOOL), PATH="%s:%s" % (bindir, os.environ["PATH"]))
     env.pop("PAM_KWALLET5_LOGIN", None)
     env.pop("HYPRLAND_INSTANCE_SIGNATURE", None)
     subprocess.run(["sh", str(START)], env=env, timeout=30, check=True)
     return log.read_text().splitlines()
 
-def test_the_session_starts_the_raye_shell_by_default(tmp_path):
+def test_the_session_starts_the_slate_shell_by_default(tmp_path):
     calls = start_with_shell(tmp_path, None)
-    assert "raye-hypr-shell " in calls and not any("dms.service" in c for c in calls), calls
+    assert "slate-hypr-shell " in calls and not any("dms.service" in c for c in calls), calls
 
-def test_the_session_starts_dms_instead_of_the_raye_shell(tmp_path):
+def test_the_session_starts_dms_instead_of_the_slate_shell(tmp_path):
     calls = start_with_shell(tmp_path, "dms")
-    assert "raye-hypr-shell " not in calls, calls
-    assert calls.index("systemctl --user start dms.service") > calls.index("systemctl --user start raye-hyprland-session.target")
+    assert "slate-hypr-shell " not in calls, calls
+    assert calls.index("systemctl --user start dms.service") > calls.index("systemctl --user start slate-hyprland-session.target")
 
 def test_never_a_session_without_a_taskbar(tmp_path):
     calls = start_with_shell(tmp_path, "dms", dms_starts=False)
-    assert "raye-hypr-shell " in calls, calls
+    assert "slate-hypr-shell " in calls, calls
 
-def test_dms_keys_parse_after_rayes(tmp_path):
+def test_dms_keys_parse_after_slates(tmp_path):
     both = tmp_path / "both.conf"
     both.write_text(f"source = {CONF}\nsource = {DMS_CONF}\n")
     code, out = verify(both)
     assert code == 0 and "config ok" in out, out
 
-def test_dms_keys_take_over_every_key_of_the_raye_shell():
+def test_dms_keys_take_over_every_key_of_the_slate_shell():
     def key(line):
         mods, name = [p.strip() for p in line.split("=", 1)[1].split(",")[:2]]
         return mods, name
-    raye = CONF.read_text().splitlines()
-    needs_shell = {key(l) for l in raye if re.match(r"bind\w*\s*=", l) and "$shell --" in l and "--launch" not in l}
+    slate = CONF.read_text().splitlines()
+    needs_shell = {key(l) for l in slate if re.match(r"bind\w*\s*=", l) and "$shell --" in l and "--launch" not in l}
     unbound = {key(l) for l in DMS_CONF.read_text().splitlines() if l.startswith("unbind")}
     assert needs_shell and needs_shell <= unbound, needs_shell - unbound
 
@@ -945,8 +945,8 @@ def test_dots_install_saves_runs_and_restore_puts_everything_back(tmp_path):
     assert "someone else's code" in run.stdout
     assert (tmp_path / "ran").exists()
     assert (tmp_path / ".config/hypr/hyprland.conf").read_text() == "# their config\n"
-    assert (tmp_path / ".config/raye-hyprland/dots-active").exists()
-    archives = list((tmp_path / ".local/share/raye-hyprland/backups").glob("dots-*.tar.gz"))
+    assert (tmp_path / ".config/slate-hyprland/dots-active").exists()
+    archives = list((tmp_path / ".local/share/slate-hyprland/backups").glob("dots-*.tar.gz"))
     assert len(archives) == 1
     # their script also wrote into a dir you did not have; restore removes what was not there
     (tmp_path / ".config/kitty").mkdir()
@@ -956,7 +956,7 @@ def test_dots_install_saves_runs_and_restore_puts_everything_back(tmp_path):
     assert (tmp_path / ".config/hypr/hyprland.conf").read_text() == "# my old setup\n"
     assert (tmp_path / ".config/waybar/style.css").read_text() == "old"
     assert not (tmp_path / ".config/kitty").exists()
-    assert not (tmp_path / ".config/raye-hyprland/dots-active").exists()
+    assert not (tmp_path / ".config/slate-hyprland/dots-active").exists()
 
 
 def test_dots_install_asks_first_and_changes_nothing_on_no(tmp_path):
@@ -966,7 +966,7 @@ def test_dots_install_asks_first_and_changes_nothing_on_no(tmp_path):
     assert run.returncode != 0
     assert not (tmp_path / "ran").exists()
     assert (tmp_path / ".config/hypr/hyprland.conf").read_text() == "# my old setup\n"
-    assert not list((tmp_path / ".local/share/raye-hyprland").glob("backups/*"))
+    assert not list((tmp_path / ".local/share/slate-hyprland").glob("backups/*"))
     # no answer at all (no terminal) is a no too
     assert dots_tool(tmp_path, "install", str(repo)).returncode != 0
     assert not (tmp_path / "ran").exists()
@@ -979,7 +979,7 @@ def test_dots_install_shows_what_the_script_touches(tmp_path):
 
 
 # Most setups ship a bash install.sh (#!/usr/bin/env bash, set -o pipefail,
-# [[ ]]); run with sh it stops on its first line on Raye, where sh is dash
+# [[ ]]); run with sh it stops on its first line on Slate, where sh is dash
 # (cxOrz/dotfiles-hyprland, 2026-11-25). The script runs with what its
 # first line names.
 def test_dots_install_runs_a_bash_script_with_bash(tmp_path):
@@ -1026,7 +1026,7 @@ def test_dots_failed_install_points_to_restore(tmp_path):
     repo = make_dots_repo(tmp_path, body="#!/bin/sh\nexit 4\n")
     run = dots_tool(tmp_path, "install", str(repo), "--yes")
     assert run.returncode == 4 and "dots restore" in run.stdout
-    assert not (tmp_path / ".config/raye-hyprland/dots-active").exists()
+    assert not (tmp_path / ".config/slate-hyprland/dots-active").exists()
 
 
 def test_dots_refuse_an_option_as_address(tmp_path):
@@ -1034,7 +1034,7 @@ def test_dots_refuse_an_option_as_address(tmp_path):
 
 
 def test_reset_also_leaves_the_dots(tmp_path):
-    marker = tmp_path / ".config/raye-hyprland/dots-active"
+    marker = tmp_path / ".config/slate-hyprland/dots-active"
     marker.parent.mkdir(parents=True)
     marker.write_text("")
     run, _ = config_tool(tmp_path, "reset")
@@ -1043,7 +1043,7 @@ def test_reset_also_leaves_the_dots(tmp_path):
 
 def test_session_uses_the_dots_and_falls_back_when_they_die_at_once(tmp_path):
     env, log = fake_session_tools(tmp_path)
-    conf = tmp_path / ".config" / "raye-hyprland"
+    conf = tmp_path / ".config" / "slate-hyprland"
     conf.mkdir(parents=True)
     (conf / "dots-active").write_text("")
     (tmp_path / ".config/hypr").mkdir()
@@ -1054,7 +1054,7 @@ def test_session_uses_the_dots_and_falls_back_when_they_die_at_once(tmp_path):
     assert f"--config {tmp_path}/.config/hypr/hyprland.conf" in log.read_text()
     assert not (conf / "dots-active").exists() and (conf / "dots-active.failed").exists()
     assert "dots restore" in (conf / "dots-failed.txt").read_text()
-    # next sign-in: Raye's own file
+    # next sign-in: Slate's own file
     subprocess.run(["sh", str(SESSION)], env=env, timeout=30)
     starts = [l for l in log.read_text().splitlines() if l.startswith("start-hyprland ")]
     assert f"--config {conf}/hyprland.conf" in starts[-1]
@@ -1077,7 +1077,7 @@ def test_volume_and_brightness_keys_show_the_display(key, what):
     # after the change, so the display shows the new level
     change, show = got[0].split("&&")
     assert "wpctl" in change or "brightnessctl" in change, got
-    assert "/Shell org.raye.HyprShell.Osd string:" + what in show, got
+    assert "/Shell org.slate.HyprShell.Osd string:" + what in show, got
 
 
 def test_the_display_is_a_layer_against_the_bar():
@@ -1090,10 +1090,10 @@ def test_the_display_is_a_layer_against_the_bar():
     assert "Logic.osdLayer(ShellTokens.barEdge" in osd
     # the same pill as on Plasma
     assert 'Views.osd("OsdItem.qml")' in osd
-    # a copy without the qmldir of /usr/share/raye/shell/osd, which names
+    # a copy without the qmldir of /usr/share/slate/shell/osd, which names
     # plasmashell's plugin and made the view fail to load on Hyprland
-    assert 'QStringLiteral("raye/hyprland/views/osd/")' in (TOP / "shell" / "src" / "views.cpp").read_text()
-    assert re.search(r"install\(FILES \$\{CMAKE_CURRENT_SOURCE_DIR\}/\.\./shell/osd/OsdItem\.qml\s+DESTINATION \$\{KDE_INSTALL_DATADIR\}/raye/hyprland/views/osd\)",
+    assert 'QStringLiteral("slate/hyprland/views/osd/")' in (TOP / "shell" / "src" / "views.cpp").read_text()
+    assert re.search(r"install\(FILES \$\{CMAKE_CURRENT_SOURCE_DIR\}/\.\./shell/osd/OsdItem\.qml\s+DESTINATION \$\{KDE_INSTALL_DATADIR\}/slate/hyprland/views/osd\)",
                      (TOP / "CMakeLists.txt").read_text())
     shell = (SHELL_QML / "Shell.qml").read_text()
     assert re.search(r"function onOsd\(what\)", shell)
@@ -1102,11 +1102,11 @@ def test_the_display_is_a_layer_against_the_bar():
 
 
 # --- the on-screen keyboard (Settings > Personalization > Text input) ---
-KEYBOARD = TOP / "tools/raye-hypr-keyboard"
+KEYBOARD = TOP / "tools/slate-hypr-keyboard"
 
 
 def run_keyboard(tmp_path, running):
-    """raye-hypr-keyboard toggle with stand-ins for pgrep, pkill and wvkbd"""
+    """slate-hypr-keyboard toggle with stand-ins for pgrep, pkill and wvkbd"""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     log = tmp_path / "log"
@@ -1137,7 +1137,7 @@ def test_keyboard_starts_when_not_running(tmp_path):
 # sends USR1 (hide) or USR2 (show)
 def test_keyboard_hides_then_shows_when_running(tmp_path):
     (tmp_path / "run").mkdir()
-    (tmp_path / "run/raye-hypr-keyboard").write_text("shown\n")
+    (tmp_path / "run/slate-hypr-keyboard").write_text("shown\n")
     calls = run_keyboard(tmp_path, running=True)
     assert any(c.startswith("pkill") and "-USR1" in c for c in calls), calls
     assert not any(c.startswith("wvkbd-mobintl") for c in calls), calls
@@ -1156,12 +1156,12 @@ def test_keyboard_button_in_the_bar():
     panel = (TOP / "shell/qml/Panel.qml").read_text()
     assert 'objectName: "keyboardButton"' in panel
     assert "ShellSettings.onScreenKeyboard" in panel
-    assert "raye-hypr-keyboard toggle" in panel
+    assert "slate-hypr-keyboard toggle" in panel
 
 
 def test_keyboard_is_installed_and_wvkbd_comes_with_it():
-    assert "tools/raye-hypr-keyboard" in (TOP / "CMakeLists.txt").read_text()
-    assert "usr/bin/raye-hypr-keyboard" in (TOP.parent / "debian/raye-hyprland.install").read_text()
+    assert "tools/slate-hypr-keyboard" in (TOP / "CMakeLists.txt").read_text()
+    assert "usr/bin/slate-hypr-keyboard" in (TOP.parent / "debian/slate-hyprland.install").read_text()
     control = (TOP.parent / "debian/control").read_text()
-    hypr = control.split("Package: raye-hyprland", 1)[1].split("\nPackage:", 1)[0]
+    hypr = control.split("Package: slate-hyprland", 1)[1].split("\nPackage:", 1)[0]
     assert "wvkbd" in hypr

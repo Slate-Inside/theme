@@ -10,8 +10,8 @@ pytest.importorskip("PIL")
 from plyscript import Plymouth  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-THEME = REPO / "plymouth" / "raye"
-HOOK = REPO / "initramfs" / "raye-plymouth"
+THEME = REPO / "plymouth" / "slate"
+HOOK = REPO / "initramfs" / "slate-plymouth"
 FPS = 60
 ASK = "Please unlock disk sda3_crypt:"
 
@@ -21,9 +21,9 @@ def script(tmp_path_factory):
     root = tmp_path_factory.mktemp("root")
     themes = root / "usr/share/plymouth/themes"
     themes.mkdir(parents=True)
-    (themes / "raye").symlink_to(THEME)
+    (themes / "slate").symlink_to(THEME)
     r = subprocess.run(["sh", str(HOOK), "render", "en", ""],
-                       env={"PATH": "/usr/bin:/bin", "RAYE_PLYMOUTH_ROOT": str(root)},
+                       env={"PATH": "/usr/bin:/bin", "SLATE_PLYMOUTH_ROOT": str(root)},
                        capture_output=True, text=True, check=True)
     return r.stdout
 
@@ -51,7 +51,7 @@ def test_disk_open_forgets_the_question(script):
     p = tpm_boot(script)
     p.callback("DisplayPassword", ASK, 0.0)
     p.frames(5)
-    p.message("raye:disk-open")
+    p.message("slate:disk-open")
     p.frames(40 * FPS)
     assert not asking(p)
 
@@ -61,7 +61,7 @@ def test_update_screen_forgets_the_question(script, mode):
     p = tpm_boot(script)
     p.callback("DisplayPassword", ASK, 0.0)
     p.frames(5)
-    p.message("raye:mode:" + mode)
+    p.message("slate:mode:" + mode)
     p.callback("SystemUpdate", "37")
     p.frames(40 * FPS)
     assert not asking(p)
@@ -73,7 +73,7 @@ def test_disk_open_takes_away_a_field_left_up(script):
     p.callback("DisplayPassword", ASK, 1.0)
     p.frames(5)
     assert asking(p)
-    p.message("raye:disk-open")
+    p.message("slate:disk-open")
     p.frames(FPS)
     assert not asking(p)
     # the logo animation is the loading indicator, not the ring
@@ -83,7 +83,7 @@ def test_disk_open_takes_away_a_field_left_up(script):
 def test_next_disk_after_open_is_asked_again(script):
     p = tpm_boot(script)
     p.callback("DisplayPassword", ASK, 0.0)
-    p.message("raye:disk-open")
+    p.message("slate:disk-open")
     p.frames(5)
     p.callback("DisplayPassword", "Please unlock disk data:", 0.0)
     p.frames(21 * FPS)

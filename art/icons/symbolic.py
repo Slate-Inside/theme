@@ -1,4 +1,4 @@
-# Monochrome status icons of the Raye icon theme (theming 3.8, list 5):
+# Monochrome status icons of the Slate icon theme (theming 3.8, list 5):
 # what the taskbar's quick settings, the OSDs and the tray applets show
 # for the network, sound, battery, Bluetooth, notifications and updates.
 # Drawn by lib.py; see there for how a drawing works.
@@ -8,9 +8,9 @@
 # battery lying down with its fill, a bell. They are drawn on a 16 unit
 # grid with 1 unit lines, round joins, in the colour scheme's text
 # colour: the files carry KDE's "current-color-scheme" style sheet, so
-# Plasma and KDE apps recolour them with the scheme (Raye Night or Day),
+# Plasma and KDE apps recolour them with the scheme (Slate Night or Day),
 # and the default colour written in the file is the one for the theme
-# (dark ink in Raye, light ink in Raye-Dark) for programs that do not
+# (dark ink in Slate, light ink in Slate-Dark) for programs that do not
 # recolour. The names are the ones Plasma's applets and Breeze use.
 
 import json
@@ -24,12 +24,12 @@ from lib import ROOT, IconSet, Svg, circle, f, rrect
 
 
 def _tokens() -> dict:
-    with open(os.path.join(ROOT, "tokens", "raye-tokens.json")) as fh:
+    with open(os.path.join(ROOT, "tokens", "slate-tokens.json")) as fh:
         return json.load(fh)["color"]
 
 
 _C = _tokens()
-# (Raye, Raye-Dark): the ink a program sees when it does not recolour
+# (Slate, Slate-Dark): the ink a program sees when it does not recolour
 INK = {"light": _C["text.primary"]["day"], "dark": _C["text.primary"]["night"]}
 NEGATIVE = {"light": _C["status.critical"]["day"], "dark": _C["status.critical"]["night"]}
 NEUTRAL = {"light": _C["status.caution"]["day"], "dark": _C["status.caution"]["night"]}
@@ -498,7 +498,7 @@ def hotspot() -> Glyph:
 def wired(badge=None) -> Glyph:
     # a network cable plug, latch up, the cable leaving at its foot: the
     # screen drawn here before read as "connected to a display". Same plug
-    # as Raye Setup's network page.
+    # as Slate Setup's network page.
     g = Glyph()
     g.line("M4 4H6.5V2.5H9.5V4H12V9.5H4Z")
     g.line("M6.5 6V7.5M8 6V7.5M9.5 6V7.5")

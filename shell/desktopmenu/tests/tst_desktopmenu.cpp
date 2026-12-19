@@ -2,7 +2,7 @@
 //
 // The menu model alone: which menu each containment gets, the items in
 // Windows' order, what is ticked for the Folder view settings, what each
-// item writes, which Raye Settings page it opens, and French. Then the
+// item writes, which Slate Settings page it opens, and French. Then the
 // plugin itself on real Plasma containments (a desktop Folder view and a
 // panel, made by a small Corona): the actions it gives and the settings a
 // click writes.
@@ -26,7 +26,7 @@
 #include <QTest>
 
 using namespace Qt::StringLiterals;
-using namespace RayeMenu;
+using namespace SlateMenu;
 
 // just enough of a shell for containments to exist
 class TestCorona : public Plasma::Corona
@@ -231,10 +231,10 @@ private Q_SLOTS:
         QCOMPARE(entries(Kind::Panel, folder()).first().text, u"Gestionnaire des tâches"_s);
 
         // every string of the sources has its French, different from the English
-        QFile po(QStringLiteral(RAYE_SHELL_PO_DIR "/fr/raye_shell_desktopmenu.po"));
+        QFile po(QStringLiteral(SLATE_SHELL_PO_DIR "/fr/slate_shell_desktopmenu.po"));
         QVERIFY(po.open(QIODevice::ReadOnly));
         const QString text = QString::fromUtf8(po.readAll());
-        QFile src(QStringLiteral(RAYE_DESKTOPMENU_SRC "/menumodel.cpp"));
+        QFile src(QStringLiteral(SLATE_DESKTOPMENU_SRC "/menumodel.cpp"));
         QVERIFY(src.open(QIODevice::ReadOnly));
         const QString source = QString::fromUtf8(src.readAll());
         static const QRegularExpression call(u"i18n\\(\"([^\"]+)\"\\)"_s);
@@ -263,7 +263,7 @@ private Q_SLOTS:
         QVERIFY(desk->configScheme());
         plugin->setContainment(desk);
 
-        // start from Raye's layout: medium icons, sorted by name
+        // start from Slate's layout: medium icons, sorted by name
         QVERIFY(QMetaObject::invokeMethod(plugin.get(), "applyFolderValues", Q_ARG(QVariantMap, (QVariantMap{{u"iconSize"_s, 2}, {u"sortMode"_s, 0}}))));
         QList<QAction *> actions = plugin->contextualActions();
         QCOMPARE(actionShape(actions), (QStringList{u"view"_s, u"sort"_s, u"refresh"_s, u"-"_s, u"new"_s, u"-"_s,
@@ -411,8 +411,8 @@ private:
 
     static std::unique_ptr<Plasma::ContainmentActions> loadPlugin()
     {
-        const KPluginMetaData md(QStringLiteral(RAYE_DESKTOPMENU_PLUGIN));
-        if (!md.isValid() || md.pluginId() != u"org.raye.desktopmenu"_s) {
+        const KPluginMetaData md(QStringLiteral(SLATE_DESKTOPMENU_PLUGIN));
+        if (!md.isValid() || md.pluginId() != u"org.slate.desktopmenu"_s) {
             qWarning() << "bad plugin metadata" << md.fileName() << md.pluginId();
             return nullptr;
         }

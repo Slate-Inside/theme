@@ -3,17 +3,17 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "Raye Linux"
+                "Name": "SlateOS"
             }
         ],
         "Description": "Puts a taskbar on every screen, also on screens plugged in later",
         "Description[fr]": "Met une barre des tâches sur chaque écran, aussi sur ceux branchés plus tard",
         "EnabledByDefault": true,
         "Icon": "video-display",
-        "Id": "org.raye.taskbarsync",
+        "Id": "org.slate.taskbarsync",
         "License": "GPL-3.0-or-later",
-        "Name": "Raye taskbars",
-        "Name[fr]": "Barres des tâches Raye",
+        "Name": "Slate taskbars",
+        "Name[fr]": "Barres des tâches Slate",
         "Version": "1.0"
     },
     "X-Plasma-API": "javascript",

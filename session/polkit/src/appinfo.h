@@ -25,7 +25,7 @@ struct Caller {
     QString icon; // theme icon name or absolute path
     QString program; // full path of what runs, when known
     QString command; // the command line, for pkexec
-    QString publisher; // "Raye Linux", "Mozilla"...; empty when unknown
+    QString publisher; // "SlateOS", "Mozilla"...; empty when unknown
 };
 
 // The desktop file id of the app a process was started as, from the text
@@ -57,9 +57,9 @@ QString releaseOrigin(const QString &release);
 // Who published a package. origins are the Origin fields (or hosts) of the
 // apt sources its installed version came from; empty when it only comes
 // from the dpkg status (installed by hand or from the install image).
-// Returns "Raye Linux" for the Raye and Ubuntu archives, the origin of any
+// Returns "SlateOS" for the Slate and Ubuntu archives, the origin of any
 // other archive, and nothing (unknown) for a package that is not in an
-// archive and was not built by Raye or Ubuntu.
+// archive and was not built by Slate or Ubuntu.
 QString publisherFor(const QString &package, const QStringList &sources, const QStringList &origins,
                      const QString &maintainer);
 

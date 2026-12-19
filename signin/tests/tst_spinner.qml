@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "Setup.js" as Setup
 
 // The ring moves like the boot screen's frames (art/plymouth.py): the
@@ -14,7 +14,7 @@ TestCase {
     visible: true
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
     }
 
     function cleanup() {

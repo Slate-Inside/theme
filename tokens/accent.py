@@ -3,19 +3,19 @@
 # The accent colour a user picks in Settings, written as a whole colour
 # scheme. Plasma's own accent code blends the accent into the scheme's
 # selection and links (70 % over the view background), which turns
-# Raye's violet into a dull one and leaves the selection's link colour
+# Slate's violet into a dull one and leaves the selection's link colour
 # unreadable. Here every accent shade comes from the token rule instead
 # (generate.derive_accent), the same rule the Qt style and Tokens.qml
 # run, so a picked accent looks as finished as the default one.
 #
-#   raye-accent apply '#2672d9'   the user's scheme for that accent
-#   raye-accent repair            once per account (kconf_update): drop
-#                                 the AccentColor an older Raye left and
+#   slate-accent apply '#2672d9'   the user's scheme for that accent
+#   slate-accent repair            once per account (kconf_update): drop
+#                                 the AccentColor an older Slate left and
 #                                 write the scheme it stood for, or write
 #                                 a picked accent again with today's greys
 #
-# The default accent gives back RayeNight or RayeDay, byte for byte the
-# shipped scheme. Another accent gives RayeNightAccent or RayeDayAccent,
+# The default accent gives back SlateNight or SlateDay, byte for byte the
+# shipped scheme. Another accent gives SlateNightAccent or SlateDayAccent,
 # written to the user's color-schemes folder so Plasma's check at login
 # (ColorSchemeHash) finds the file and keeps it.
 
@@ -46,7 +46,7 @@ def normalise(accent):
 
 
 def mode_of(scheme_name, tokens):
-    """'night' or 'day' for one of Raye's schemes, None for anything else."""
+    """'night' or 'day' for one of Slate's schemes, None for anything else."""
     for mode, info in tokens["modes"].items():
         if scheme_name in (info["scheme"], info["scheme"] + CUSTOM_SUFFIX):
             return mode
@@ -189,7 +189,7 @@ def repair_accent(globals_text, tokens, mode):
 
     An AccentColor in the account's file is the accent Plasma blended in.
     Without one, Plasma may still have blended the system file's
-    AccentColor into the account's colours: a Raye Night or Day account
+    AccentColor into the account's colours: a Slate Night or Day account
     whose colours are not the scheme's gets the scheme back, and a picked
     accent whose colours are not today's is written again. An accent
     that follows the wallpaper is Plasma's to keep up to date."""
@@ -203,7 +203,7 @@ def repair_accent(globals_text, tokens, mode):
     if name == tokens["modes"][mode]["scheme"]:
         accent = tokens["accent_rule"]["default"].upper()
     elif name == tokens["modes"][mode]["scheme"] + CUSTOM_SUFFIX:
-        # a picked accent written with the greys of an older Raye; the
+        # a picked accent written with the greys of an older Slate; the
         # selection is the accent itself
         accent = normalise(entries(groups, "[Colors:Selection]").get("BackgroundNormal", ""))
         if accent is None:
@@ -243,7 +243,7 @@ def read(path):
 
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".raye-accent"
+    tmp = path + ".slate-accent"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     if os.path.exists(path):
@@ -306,7 +306,7 @@ def main(argv):
         user = read(os.path.join(config_home(), "kdeglobals"))
         mode = mode_of(current_scheme(user), tokens)
         if mode is None:
-            # not a Raye scheme: Plasma's own accent code is all there is
+            # not a Slate scheme: Plasma's own accent code is all there is
             try:
                 return subprocess.call(["plasma-apply-colorscheme", "--accent-color", accent])
             except OSError:
@@ -320,7 +320,7 @@ def main(argv):
         if accent:
             write_accent(tokens, accent, mode)
         return 0
-    print("usage: raye-accent apply COLOUR | repair", file=sys.stderr)
+    print("usage: slate-accent apply COLOUR | repair", file=sys.stderr)
     return 2
 
 

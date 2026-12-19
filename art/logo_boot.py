@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Makes the boot animation of the Raye logo: its pictures and its curves.
+"""Makes the boot animation of the Slate logo: its pictures and its curves.
 
-    python3 art/logo_boot.py path/to/raye-linux-tiktok.mp4
+    python3 art/logo_boot.py path/to/slateos-tiktok.mp4
 
-Reads art/logo/raye-logo-source.png (the logo) and art/logo/curves-raw.json
-(what art/logo_analyse.py measured in the video). Writes into plymouth/raye:
+Reads art/logo/slate-logo-source.png (the logo) and art/logo/curves-raw.json
+(what art/logo_analyse.py measured in the video). Writes into plymouth/slate:
 
   logo-p<0-3>.png   the four pieces of the triangle, cut from the clean logo
   logo-pw<0-3>.png  the same shapes in white (the sheen)
-  logo-l<0-8>.png   the letters of "Raye Linux", cut from the video
+  logo-l<0-8>.png   the letters of "SlateOS", cut from the video
   logo-lw<0-8>.png  the same letters in white
   glow.png          the soft violet halo behind the logo
   animation.inc     the curves, as plymouth script, pasted into
-                    raye.script.in and raye.script between the
+                    slate.script.in and slate.script between the
                     "# BEGIN ANIMATION" and "# END ANIMATION" lines
 
 Everything is in video pixels (the video is 1080x1920); the script scales
@@ -32,7 +32,7 @@ from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.dirname(HERE)
-OUT = os.path.join(THEME, "plymouth", "raye")
+OUT = os.path.join(THEME, "plymouth", "slate")
 X0, Y0 = 120, 420                       # crop origin the analysis used
 STEP = 2                                # curve samples every 2 frames
 INK = 85
@@ -61,7 +61,7 @@ def save(arr, name):
 
 def main(video):
     cur = json.load(open(os.path.join(HERE, "logo", "curves-raw.json")))
-    src = np.asarray(Image.open(os.path.join(HERE, "logo", "raye-logo-source.png")).convert("RGBA"))
+    src = np.asarray(Image.open(os.path.join(HERE, "logo", "slate-logo-source.png")).convert("RGBA"))
     lab, n = ndi.label(src[..., 3] > 128)
     # pieces ordered like the video's: top, small right, left, bottom
     cms = [np.array(ndi.center_of_mass(lab == i)) for i in range(1, n + 1)]
@@ -189,7 +189,7 @@ def main(video):
     geo_lines.append("BLOCK_CY = %.1f;" % ((min(ys0) + max(ys1)) / 2))
     geo_lines.append("TG_X = %.1f; TG_Y = %.1f; TG_W = %d; TG_H = %d;" % tuple(geo["tight"]))
     block = "# BEGIN ANIMATION\n" + "\n".join(geo_lines) + "\n" + inc + "# END ANIMATION"
-    for name in ("raye.script.in", "raye.script"):
+    for name in ("slate.script.in", "slate.script"):
         path = os.path.join(OUT, name)
         text = open(path).read()
         a, b = text.index("# BEGIN ANIMATION"), text.index("# END ANIMATION") + len("# END ANIMATION")

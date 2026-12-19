@@ -2,7 +2,7 @@
 import QtQuick
 import QtTest
 import org.kde.plasma.plasmoid
-import "../org.raye.animated/contents/ui/rest.js" as Rest
+import "../org.slate.animated/contents/ui/rest.js" as Rest
 
 Item {
     id: top
@@ -23,7 +23,7 @@ Item {
         const conf = { Source: Qt.resolvedUrl(file), Still: "", FillMode: 2,
                        PauseCovered: true, PauseOnBattery: true, MaxFps: 30 }
         for (const k in extra) conf[k] = extra[k]
-        loader.setSource("../org.raye.animated/contents/ui/main.qml",
+        loader.setSource("../org.slate.animated/contents/ui/main.qml",
                          { configuration: conf, releaseAfter: releaseAfter || 30000 })
         return loader.item
     }
@@ -81,7 +81,7 @@ Item {
         name: "Video"
         when: windowShown
         function test_plays_and_rests() {
-            const w = top.load("../motion/raye-strata.webm", {})
+            const w = top.load("../motion/slate-strata.webm", {})
             tryVerify(() => w.moving, 8000)
             Registry.tasks.windows = [{ fullScreen: true }]
             Registry.tasks.dataChanged()
@@ -91,8 +91,8 @@ Item {
             tryVerify(() => w.moving, 4000)
         }
         function test_long_rest_lets_the_video_go() {
-            const w = top.load("../motion/raye-strata.webm",
-                               { Still: Qt.resolvedUrl("../motion/raye-strata.jpg") }, 400)
+            const w = top.load("../motion/slate-strata.webm",
+                               { Still: Qt.resolvedUrl("../motion/slate-strata.jpg") }, 400)
             tryVerify(() => w.moving, 8000)
             Registry.tasks.windows = [{ maximized: true }]
             Registry.tasks.dataChanged()
@@ -109,7 +109,7 @@ Item {
         // no still picture: the last frame is grabbed first, and the
         // desktop can come back before the grab answers
         function test_late_grab_keeps_a_shown_desktop_moving() {
-            const w = top.load("../motion/raye-strata.webm", {}, 400)
+            const w = top.load("../motion/slate-strata.webm", {}, 400)
             tryVerify(() => w.moving, 8000)
             let answer = null
             w.grabFrame = done => { answer = done }
@@ -126,7 +126,7 @@ Item {
             verify(String(w.playerSource) !== "")
         }
         function test_grab_then_let_go() {
-            const w = top.load("../motion/raye-strata.webm", {}, 400)
+            const w = top.load("../motion/slate-strata.webm", {}, 400)
             tryVerify(() => w.moving, 8000)
             let answer = null
             w.grabFrame = done => { answer = done }
@@ -138,7 +138,7 @@ Item {
             compare(String(w.playerSource), "")
         }
         function test_short_rest_keeps_the_video() {
-            const w = top.load("../motion/raye-strata.webm", {}, 30000)
+            const w = top.load("../motion/slate-strata.webm", {}, 30000)
             tryVerify(() => w.moving, 8000)
             Registry.tasks.windows = [{ maximized: true }]
             Registry.tasks.dataChanged()

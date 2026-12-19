@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""raye-app-icons: the window rules that tie a site installed as an app
+"""slate-app-icons: the window rules that tie a site installed as an app
 to its own entry, so the taskbar shows the site's icon, not the browser's."""
 
 import importlib.machinery
@@ -11,8 +11,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 loader = importlib.machinery.SourceFileLoader(
-    "raye_app_icons", os.path.join(HERE, "..", "raye-app-icons"))
-spec = importlib.util.spec_from_loader("raye_app_icons", loader)
+    "slate_app_icons", os.path.join(HERE, "..", "slate-app-icons"))
+spec = importlib.util.spec_from_loader("slate_app_icons", loader)
 tool = importlib.util.module_from_spec(spec)
 loader.exec_module(tool)
 
@@ -137,7 +137,7 @@ class Rules(unittest.TestCase):
         self.h.entry("brave-%s-Default.desktop" % ID, web_entry())
         self.assertTrue(self.h.sync())
         g = groups(self.h.read())
-        name = "raye-webapp-brave-%s-Default" % ID
+        name = "slate-webapp-brave-%s-Default" % ID
         self.assertEqual(g["General"]["rules"], name)
         self.assertEqual(g["General"]["count"], "1")
         rule = g[name]
@@ -154,7 +154,7 @@ class Rules(unittest.TestCase):
             f.write(web_entry())
         os.symlink(target, os.path.join(self.h.apps, "brave-%s-Default.desktop" % ID))
         self.h.sync()
-        self.assertIn("raye-webapp-brave-%s-Default" % ID, groups(self.h.read()))
+        self.assertIn("slate-webapp-brave-%s-Default" % ID, groups(self.h.read()))
 
     def test_nothing_to_do_writes_nothing(self):
         self.h.entry("gimp.desktop", "[Desktop Entry]\nType=Application\nExec=gimp\n")
@@ -186,7 +186,7 @@ class Rules(unittest.TestCase):
         self.h.sync()
         text = self.h.read()
         g = groups(text)
-        self.assertEqual(g["General"]["rules"], "3f1c,7a2e,raye-webapp-brave-%s-Default" % ID)
+        self.assertEqual(g["General"]["rules"], "3f1c,7a2e,slate-webapp-brave-%s-Default" % ID)
         self.assertEqual(g["General"]["count"], "3")
         self.assertIn("[3f1c]\nDescription=Terminal\nabove=true\naboverule=3\n"
                       "wmclass=konsole\nwmclassmatch=1\n", text)
@@ -199,7 +199,7 @@ class Rules(unittest.TestCase):
         self.h.entry("brave-%s-Default.desktop" % ID, web_entry())
         self.h.sync()
         g = groups(self.h.read())
-        self.assertEqual(g["General"]["rules"], "1,raye-webapp-brave-%s-Default" % ID)
+        self.assertEqual(g["General"]["rules"], "1,slate-webapp-brave-%s-Default" % ID)
         self.assertEqual(g["1"], {"wmclass": "x", "wmclassmatch": "1"})
 
     def test_removed_site_loses_its_rule(self):
@@ -209,8 +209,8 @@ class Rules(unittest.TestCase):
         os.remove(p)
         self.assertTrue(self.h.sync())
         g = groups(self.h.read())
-        self.assertEqual(g["General"]["rules"], "raye-webapp-brave-%s-Default" % OTHER)
-        self.assertNotIn("raye-webapp-brave-%s-Default" % ID, g)
+        self.assertEqual(g["General"]["rules"], "slate-webapp-brave-%s-Default" % OTHER)
+        self.assertNotIn("slate-webapp-brave-%s-Default" % ID, g)
 
     def test_last_site_gone_leaves_user_rules_only(self):
         with open(self.h.rc, "w") as f:
@@ -225,7 +225,7 @@ class Rules(unittest.TestCase):
     def test_name_cannot_break_the_file(self):
         self.h.entry("brave-%s-Default.desktop" % ID, web_entry(name="Snap\\chat [beta]"))
         self.h.sync()
-        rule = groups(self.h.read())["raye-webapp-brave-%s-Default" % ID]
+        rule = groups(self.h.read())["slate-webapp-brave-%s-Default" % ID]
         self.assertEqual(rule["Description"], "Snapchat [beta]")
 
     def test_file_stays_private(self):

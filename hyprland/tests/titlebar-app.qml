@@ -11,13 +11,13 @@ Window {
         const i = a.indexOf("--")
         return i >= 0 && i + 1 < a.length ? a[i + 1] : "Documents"
     }
-    color: "#1a1028"
+    color: "#141516"
     onWindowStateChanged: state => console.log("state", state)
     Component.onDestruction: console.log("closed")
     Text {
         anchors.centerIn: parent
-        text: "Raye"
-        color: "#b9a8d6"
+        text: "Slate"
+        color: "#aeb0b5"
         font.pixelSize: 28
     }
 }

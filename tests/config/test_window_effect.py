@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Windows open and close the way Windows 11 does it (raye_windows).
+"""Windows open and close the way Windows 11 does it (slate_windows).
 
 KWin's stock scale effect runs the fade and the zoom on one curve and one
 duration, both ways. Windows fades a new window in quickly while it settles
 from a little smaller, and lets a closed one go faster than it came. The
 effect's logic runs in QML's JavaScript engine with a stand-in for KWin's
-scripting API, as for raye_maximize.
+scripting API, as for slate_maximize.
 """
 import configparser
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 TOP = Path(__file__).resolve().parents[2]
-FX = TOP / "kwin/effects/raye_windows"
+FX = TOP / "kwin/effects/slate_windows"
 
 SCALE, OPACITY = 6, 7
 CURVES = {"Linear": 0, "OutQuint": 1, "InCubic": 2, "OutCubic": 3}
@@ -31,23 +31,23 @@ def kwinrc():
     return cfg
 
 
-def test_stock_scale_is_off_and_rayes_on():
+def test_stock_scale_is_off_and_slates_on():
     p = kwinrc()["Plugins"]
     assert p.get("scaleEnabled") == "false"
-    assert p.get("raye_windowsEnabled") == "true"
+    assert p.get("slate_windowsEnabled") == "true"
 
 
 def test_metadata():
     d = json.loads((FX / "metadata.json").read_text())
     assert d["KPackageStructure"] == "KWin/Effect"
-    assert d["KPlugin"]["Id"] == "raye_windows"
+    assert d["KPlugin"]["Id"] == "slate_windows"
     assert d["KPlugin"]["Name[fr]"] and d["KPlugin"]["Description[fr]"]
-    assert "kwin/effects/raye_windows" in (TOP / "debian/raye-theme.install").read_text()
+    assert "kwin/effects/slate_windows" in (TOP / "debian/slate-theme.install").read_text()
 
 
 def test_kwinrc_says_what_the_tokens_say():
-    want = json.loads((TOP / "tokens/raye-tokens.json").read_text())["motion"]["kwin"]["Effect-raye_windows"]
-    got = kwinrc()["Effect-raye_windows"]
+    want = json.loads((TOP / "tokens/slate-tokens.json").read_text())["motion"]["kwin"]["Effect-slate_windows"]
+    got = kwinrc()["Effect-slate_windows"]
     assert {k: float(got[k]) for k in want} == {k: float(v) for k, v in want.items()}
 
 
@@ -79,7 +79,7 @@ Item {
                      req.responseText)(effects, effect, Effect, QEasingCurve, animate, animationTime, cancel);
         function win(extra) {
             var w = { visible: true, hasDecoration: true, managed: true, normalWindow: true,
-                      windowClass: "org.raye.files org.raye.files", data: {},
+                      windowClass: "org.slate.files org.slate.files", data: {},
                       setData: function (role, v) { this.data[role] = v; } };
             for (var k in extra) w[k] = extra[k];
             return w;

@@ -3,9 +3,9 @@
 // greeter gives it, and what it asks of the session.
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "Setup.js" as Setup
-import "../../lookandfeel/org.raye.night.desktop/contents/logout"
+import "../../lookandfeel/org.slate.night.desktop/contents/logout"
 
 TestCase {
     id: test
@@ -15,11 +15,11 @@ TestCase {
     when: windowShown
     visible: true
 
-    readonly property url logoutUrl: Qt.resolvedUrl("../../lookandfeel/org.raye.night.desktop/contents/logout/Logout.qml")
+    readonly property url logoutUrl: Qt.resolvedUrl("../../lookandfeel/org.slate.night.desktop/contents/logout/Logout.qml")
     readonly property int skip: 0
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
     }
 
     function cleanup() {
@@ -39,7 +39,7 @@ TestCase {
         property bool monitorThere: true
         function launch(id) {
             calls = calls.concat(["launch " + id])
-            return id === "org.raye.taskmanager.desktop" ? taskManagerThere : monitorThere
+            return id === "org.slate.taskmanager.desktop" ? taskManagerThere : monitorThere
         }
         function openSettings(page) {
             calls = calls.concat(["settings " + page])
@@ -47,7 +47,7 @@ TestCase {
         }
     }
 
-    // Raye Update as Logout.qml makes it from org.raye.shell
+    // Slate Update as Logout.qml makes it from org.slate.shell
     QtObject {
         id: fakeUpdates
         property bool ready: true
@@ -235,7 +235,7 @@ TestCase {
         var l = make()
         verify(security(l).canTaskManager)
         security(l).pick("taskManager")
-        compare(fakeLauncher.calls, ["launch org.raye.taskmanager.desktop"])
+        compare(fakeLauncher.calls, ["launch org.slate.taskmanager.desktop"])
         tryCompare(cancelSpy, "count", 1, 2000)
     }
 
@@ -243,7 +243,7 @@ TestCase {
         var l = make()
         fakeLauncher.taskManagerThere = false
         security(l).pick("taskManager")
-        compare(fakeLauncher.calls, ["launch org.raye.taskmanager.desktop",
+        compare(fakeLauncher.calls, ["launch org.slate.taskmanager.desktop",
                                      "launch org.kde.plasma-systemmonitor.desktop"])
         tryCompare(cancelSpy, "count", 1, 2000)
     }
@@ -340,7 +340,7 @@ TestCase {
         return l
     }
 
-    function test_raye_update_and_restart() {
+    function test_slate_update_and_restart() {
         var l = withUpdates()
         verify(security(l).updatePending)
         security(l).updateAndRestartRequested()
@@ -350,7 +350,7 @@ TestCase {
         compare(l.sessions.calls.length, 0)
     }
 
-    function test_raye_update_and_shut_down() {
+    function test_slate_update_and_shut_down() {
         var l = withUpdates()
         security(l).updateAndShutDownRequested()
         compare(LogoutState.phase, "shuttingDown")

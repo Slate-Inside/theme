@@ -2,7 +2,7 @@
 
 #include "titlebar.h"
 
-#include "rayedecorationmetrics.h"
+#include "slatedecorationmetrics.h"
 
 #include <QRegularExpression>
 #include <QtMath>
@@ -10,7 +10,7 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 
-namespace Raye
+namespace Slate
 {
 namespace TitleBar
 {
@@ -112,11 +112,11 @@ QColor glyphColor(Part part, bool hovered, bool pressed, const QColor &text)
 }
 }
 
-namespace Raye
+namespace Slate
 {
 namespace TitleBar
 {
-bool hiddenByException(const QString &appId, const QString &kwinrc, const QString &rayerc)
+bool hiddenByException(const QString &appId, const QString &kwinrc, const QString &slaterc)
 {
     if (appId.isEmpty())
         return false;
@@ -126,14 +126,14 @@ bool hiddenByException(const QString &appId, const QString &kwinrc, const QStrin
         return path.isEmpty() ? KSharedConfig::openConfig(name) : KSharedConfig::openConfig(path, KConfig::SimpleConfig);
     };
     const KSharedConfig::Ptr kwin = open(kwinrc, QStringLiteral("kwinrc"));
-    if (kwin->group(QStringLiteral("org.kde.kdecoration2")).readEntry("library", QString()) != QLatin1String("org.raye.decoration"))
+    if (kwin->group(QStringLiteral("org.kde.kdecoration2")).readEntry("library", QString()) != QLatin1String("org.slate.decoration"))
         return false;
-    const KSharedConfig::Ptr raye = open(rayerc, QStringLiteral("rayerc"));
+    const KSharedConfig::Ptr slate = open(slaterc, QStringLiteral("slaterc"));
     for (int i = 0;; ++i) {
         const QString name = QStringLiteral("Windeco Exception %1").arg(i);
-        if (!raye->hasGroup(name))
+        if (!slate->hasGroup(name))
             return false;
-        const KConfigGroup g = raye->group(name);
+        const KConfigGroup g = slate->group(name);
         const QString pattern = g.readEntry("ExceptionPattern", QString());
         // 0: the window class; 1 (the title) is not known when the bar is made
         if (!g.readEntry("Enabled", true) || pattern.isEmpty() || g.readEntry("ExceptionType", 0) != 0)

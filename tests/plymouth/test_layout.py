@@ -15,8 +15,8 @@ pytest.importorskip("PIL")
 from plyscript import Plymouth  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-THEME = REPO / "plymouth" / "raye"
-HOOK = REPO / "initramfs" / "raye-plymouth"
+THEME = REPO / "plymouth" / "slate"
+HOOK = REPO / "initramfs" / "slate-plymouth"
 TOLERANCE = 2
 FPS = 60
 SETTLE = FPS  # longer than any glide
@@ -36,9 +36,9 @@ def script(request, tmp_path_factory):
     root = tmp_path_factory.mktemp("root")
     themes = root / "usr/share/plymouth/themes"
     themes.mkdir(parents=True)
-    (themes / "raye").symlink_to(THEME)
+    (themes / "slate").symlink_to(THEME)
     r = subprocess.run(["sh", str(HOOK), "render", request.param, ""],
-                       env={"PATH": "/usr/bin:/bin", "RAYE_PLYMOUTH_ROOT": str(root)},
+                       env={"PATH": "/usr/bin:/bin", "SLATE_PLYMOUTH_ROOT": str(root)},
                        capture_output=True, text=True, check=True)
     return r.stdout
 
@@ -66,40 +66,40 @@ def wrong_password(p):
 def tpm_changed(p):
     p.callback("DisplayPassword", "Please unlock disk sda3_crypt:", 0.0)
     p.frames(5)
-    p.message("raye:tpm-failed")
+    p.message("slate:tpm-failed")
 
 
 def updates(p, n="37"):
-    p.message("raye:mode:updates")
+    p.message("slate:mode:updates")
     p.callback("SystemUpdate", n)
 
 
 def updates_done(p):
     updates(p, "90")
     p.frames(SETTLE)
-    p.message("raye:mode:boot")
+    p.message("slate:mode:boot")
 
 
 STATES = {
     "boot": ("boot", None),
     "shutdown": ("shutdown", None),
     "reboot": ("reboot", None),
-    "prepare": ("reboot", lambda p: p.message("raye:mode:prepare")),
-    "remove-usb": ("shutdown", lambda p: p.message("raye:remove-usb")),
-    "fsck": ("boot", lambda p: p.message("raye:fsck:EFI")),
+    "prepare": ("reboot", lambda p: p.message("slate:mode:prepare")),
+    "remove-usb": ("shutdown", lambda p: p.message("slate:remove-usb")),
+    "fsck": ("boot", lambda p: p.message("slate:fsck:EFI")),
     "updates": ("boot", updates),
     "updates-100": ("boot", lambda p: updates(p, "100")),
-    "finishing": ("boot", lambda p: p.message("raye:finishing-updates")),
+    "finishing": ("boot", lambda p: p.message("slate:finishing-updates")),
     "updates-done": ("boot", updates_done),
-    "firmware": ("boot", lambda p: p.message("raye:mode:firmware-upgrade")),
-    "firmware-step": ("boot", lambda p: (p.message("raye:mode:firmware-upgrade"),
-                                         p.message("raye:firmware-step:2:3"))),
-    "system-upgrade": ("boot", lambda p: (p.message("raye:mode:system-upgrade"),
+    "firmware": ("boot", lambda p: p.message("slate:mode:firmware-upgrade")),
+    "firmware-step": ("boot", lambda p: (p.message("slate:mode:firmware-upgrade"),
+                                         p.message("slate:firmware-step:2:3"))),
+    "system-upgrade": ("boot", lambda p: (p.message("slate:mode:system-upgrade"),
                                           p.callback("SystemUpdate", "37"))),
     "password": ("boot", password),
     "wrong-password": ("boot", wrong_password),
     "question": ("boot", lambda p: p.callback("DisplayQuestion", "Name:", "abc")),
-    "handoff": ("boot", lambda p: p.message("raye:handoff")),
+    "handoff": ("boot", lambda p: p.message("slate:handoff")),
 }
 
 

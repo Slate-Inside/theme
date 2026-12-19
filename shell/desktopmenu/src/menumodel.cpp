@@ -6,7 +6,7 @@
 
 using namespace Qt::StringLiterals;
 
-namespace RayeMenu
+namespace SlateMenu
 {
 
 Kind kindFor(int containmentType, int formFactor)
@@ -192,4 +192,4 @@ QStringList actionIds(const QList<Entry> &list)
     return out;
 }
 
-} // namespace RayeMenu
+} // namespace SlateMenu

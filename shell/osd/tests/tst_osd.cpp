@@ -1,4 +1,4 @@
-// The Raye on-screen display.
+// The Slate on-screen display.
 //
 // interface: the files still fit the Plasma installed at build time. Our
 // qmldir is the stock one without its "prefer" line, our Osd and OsdItem
@@ -110,14 +110,14 @@ private:
         return QString::fromUtf8(f.readAll());
     }
 
-    // the stock file: moved aside to <file>.plasma once raye-shell is installed
+    // the stock file: moved aside to <file>.plasma once slate-shell is installed
     QString stock(const QString &name) const
     {
         const QString moved = m_stockDir + u'/' + name + u".plasma"_s;
         if (QFileInfo::exists(moved))
             return moved;
         const QFileInfo plain(m_stockDir + u'/' + name);
-        if (plain.isSymLink() && plain.symLinkTarget().contains(u"/raye/"_s))
+        if (plain.isSymLink() && plain.symLinkTarget().contains(u"/slate/"_s))
             return {};
         return plain.exists() ? plain.filePath() : QString();
     }
@@ -168,9 +168,9 @@ private:
         run->engine = std::make_unique<QQmlEngine>();
         // our copy of the module first, then the stand-ins
         run->engine->addImportPath(m_dir.path());
-        run->engine->addImportPath(QStringLiteral(RAYE_OSD_TESTS "/mock"));
-        run->engine->addImportPath(QStringLiteral(RAYE_SHELL_QML_DIR));
-        run->engine->addImportPath(QStringLiteral(RAYE_THEME_QML_DIR));
+        run->engine->addImportPath(QStringLiteral(SLATE_OSD_TESTS "/mock"));
+        run->engine->addImportPath(QStringLiteral(SLATE_SHELL_QML_DIR));
+        run->engine->addImportPath(QStringLiteral(SLATE_THEME_QML_DIR));
         KLocalization::setupLocalizedContext(run->engine.get());
 
         QQmlComponent c(run->engine.get());
@@ -235,16 +235,16 @@ private Q_SLOTS:
         const QString dir = m_dir.path() + u'/' + s_module;
         QVERIFY(QDir().mkpath(dir));
         for (const QString &f : {u"qmldir"_s, u"Osd.qml"_s, u"OsdItem.qml"_s})
-            QVERIFY(QFile::copy(QStringLiteral(RAYE_OSD_DIR) + u'/' + f, dir + u'/' + f));
+            QVERIFY(QFile::copy(QStringLiteral(SLATE_OSD_DIR) + u'/' + f, dir + u'/' + f));
         for (const QString &f : {u"libplasmashell_osd.so"_s, u"plasmashell_osd.qmltypes"_s})
             QVERIFY(QFile::link(m_stockDir + u'/' + f, dir + u'/' + f));
 
         // French from the po file
         const QString mo = m_dir.path() + u"/locale/fr/LC_MESSAGES"_s;
         QVERIFY(QDir().mkpath(mo));
-        QCOMPARE(QProcess::execute(u"msgfmt"_s, {u"-o"_s, mo + u"/raye_shell_osd.mo"_s,
-                                                 QStringLiteral(RAYE_SHELL_PO_DIR "/fr/raye_shell_osd.po")}), 0);
-        KLocalizedString::addDomainLocaleDir("raye_shell_osd", m_dir.path() + u"/locale"_s);
+        QCOMPARE(QProcess::execute(u"msgfmt"_s, {u"-o"_s, mo + u"/slate_shell_osd.mo"_s,
+                                                 QStringLiteral(SLATE_SHELL_PO_DIR "/fr/slate_shell_osd.po")}), 0);
+        KLocalizedString::addDomainLocaleDir("slate_shell_osd", m_dir.path() + u"/locale"_s);
     }
 
     void init()
@@ -266,8 +266,8 @@ private Q_SLOTS:
         const QString text = read(path);
         // the stock module really prefers its compiled-in files: that is why we divert
         QVERIFY(text.contains(u"\nprefer :/qt/qml/org/kde/plasma/workspace/osd/"_s));
-        QCOMPARE(qmldirLines(read(QStringLiteral(RAYE_OSD_DIR "/qmldir"))), qmldirLines(text));
-        QVERIFY(!read(QStringLiteral(RAYE_OSD_DIR "/qmldir")).contains(u"prefer"_s));
+        QCOMPARE(qmldirLines(read(QStringLiteral(SLATE_OSD_DIR "/qmldir"))), qmldirLines(text));
+        QVERIFY(!read(QStringLiteral(SLATE_OSD_DIR "/qmldir")).contains(u"prefer"_s));
     }
 
     void osdProperties()
@@ -275,7 +275,7 @@ private Q_SLOTS:
         const QString path = stock(u"Osd.qml"_s);
         QVERIFY2(!path.isEmpty(), "no stock Osd.qml");
         const auto theirs = properties(read(path));
-        const auto ours = properties(read(QStringLiteral(RAYE_OSD_DIR "/Osd.qml")));
+        const auto ours = properties(read(QStringLiteral(SLATE_OSD_DIR "/Osd.qml")));
         QVERIFY(theirs.size() >= 6);
         for (auto it = theirs.cbegin(); it != theirs.cend(); ++it) {
             QVERIFY2(ours.contains(it.key()), qPrintable(u"Osd.qml lacks "_s + it.key()));
@@ -288,7 +288,7 @@ private Q_SLOTS:
         const QString path = stock(u"OsdItem.qml"_s);
         QVERIFY2(!path.isEmpty(), "no stock OsdItem.qml");
         const auto theirs = properties(read(path));
-        const auto ours = properties(read(QStringLiteral(RAYE_OSD_DIR "/OsdItem.qml")));
+        const auto ours = properties(read(QStringLiteral(SLATE_OSD_DIR "/OsdItem.qml")));
         for (auto it = theirs.cbegin(); it != theirs.cend(); ++it) {
             QVERIFY2(ours.contains(it.key()), qPrintable(u"OsdItem.qml lacks "_s + it.key()));
             QCOMPARE(ours.value(it.key()), it.value());
@@ -472,7 +472,7 @@ private Q_SLOTS:
 
     void placement()
     {
-        // plasmashell places the window against the taskbar (Raye's
+        // plasmashell places the window against the taskbar (Slate's
         // plasma-workspace, 0007). The look says how much clear room is
         // around the pill, and keeps the pill at the bottom of the window,
         // centred, that far in
@@ -543,11 +543,11 @@ private Q_SLOTS:
         QCOMPARE(run->find(u"osdPlayPause"_s)->property("label").toString(), u"Lire"_s);
 
         // every string of the files has its French
-        const QString po = read(QStringLiteral(RAYE_SHELL_PO_DIR "/fr/raye_shell_osd.po"));
-        static const QRegularExpression call(u"i18nd\\(\"raye_shell_osd\", \"([^\"]+)\"\\)"_s);
+        const QString po = read(QStringLiteral(SLATE_SHELL_PO_DIR "/fr/slate_shell_osd.po"));
+        static const QRegularExpression call(u"i18nd\\(\"slate_shell_osd\", \"([^\"]+)\"\\)"_s);
         int count = 0;
         for (const QString &file : {u"Osd.qml"_s, u"OsdItem.qml"_s}) {
-            const QString source = read(QStringLiteral(RAYE_OSD_DIR) + u'/' + file);
+            const QString source = read(QStringLiteral(SLATE_OSD_DIR) + u'/' + file);
             QVERIFY(!source.contains(u"i18n(\""_s));
             for (auto it = call.globalMatch(source); it.hasNext(); ++count) {
                 const QString id = it.next().captured(1);

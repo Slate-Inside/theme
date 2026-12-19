@@ -1,14 +1,14 @@
-// Start and Search: the Raye Start applet's own frame and backend, in a
+// Start and Search: the Slate Start applet's own frame and backend, in a
 // flyout above the taskbar. The backend is made a while after login and
 // kept, so Start opens with everything on it.
 import QtQuick
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 
 Flyout {
     id: popup
 
-    layerName: "raye-start"
+    layerName: "slate-start"
     content: frame.item
     readonly property bool open: visible && !!frame.item && (frame.item.shown || frame.item.presenting)
     readonly property string mode: frame.item ? frame.item.mode : "start"
@@ -20,7 +20,7 @@ Flyout {
         id: backend
         active: false
         asynchronous: true
-        source: Views.url("org.raye.start", "Backend.qml")
+        source: Views.url("org.slate.start", "Backend.qml")
         onLoaded: {
             item.applet = null
             item.done.connect(popup.close)
@@ -41,7 +41,7 @@ Flyout {
     Loader {
         id: frame
         focus: true
-        source: Views.url("org.raye.start", "StartFrame.qml")
+        source: Views.url("org.slate.start", "StartFrame.qml")
         onLoaded: {
             item.backend = Qt.binding(() => backend.item)
             item.requestClose.connect(popup.close)

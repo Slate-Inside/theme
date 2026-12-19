@@ -1,9 +1,9 @@
 // The shell's own sizes, colours and timings: the taskbar, its buttons
-// and pills, the flyouts. Colours, radii and type come from the Raye
-// design tokens (org.raye.ui Tokens), so Night, Day and the user's accent
+// and pills, the flyouts. Colours, radii and type come from the Slate
+// design tokens (org.slate.ui Tokens), so Night, Day and the user's accent
 // follow; this file only names what is the shell's.
 //
-//   import org.raye.shell
+//   import org.slate.shell
 //   Rectangle { color: ShellTokens.hoverFill; radius: ShellTokens.radiusButton }
 //
 // Easing curves for animations are on Motion (Motion.entrance, .exit,
@@ -12,8 +12,8 @@
 pragma Singleton
 
 import QtQuick
-import org.raye.ui
-import org.raye.shell
+import org.slate.ui
+import org.slate.shell
 
 QtObject {
     // --- taskbar ----------------------------------------------------------
@@ -74,7 +74,7 @@ QtObject {
     // the taskbar keeps its own shade in either mode: what sits on it
     // takes its colours from these, not from the page colours
     readonly property bool taskbarDark: Tokens.luminance(taskbarSolid) < 0.5
-    readonly property color taskbarText: taskbarDark ? "#f1f0f4" : "#17151c"
+    readonly property color taskbarText: taskbarDark ? "#f0f1f1" : "#161617"
     readonly property color taskbarHoverFill: taskbarDark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0.090, 0.082, 0.110, 0.05)
     readonly property color taskbarPressFill: taskbarDark ? Qt.rgba(1, 1, 1, 0.04) : Qt.rgba(0.090, 0.082, 0.110, 0.03)
     readonly property color taskbarSelectedFill: taskbarDark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(0.090, 0.082, 0.110, 0.07)
@@ -108,7 +108,7 @@ QtObject {
     readonly property real pressScale: 0.9
     // an app's icon hops when it starts
     readonly property int launchHop: 6
-    // the Raye eye on the Start button blinks when pressed
+    // the SlateOS logo on the Start button blinks when pressed
     readonly property int blinkClosed: Tokens.durationFaster
     readonly property int blinkOpen: Tokens.durationFast
     // a flyout slides this far in as it opens; the Windows 10 Start comes

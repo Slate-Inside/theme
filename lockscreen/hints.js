@@ -1,4 +1,4 @@
-// Small decisions of the Raye lock screen, kept here so they can be tested
+// Small decisions of the Slate lock screen, kept here so they can be tested
 // without a greeter: which "other way in" line shows under the picture,
 // the lock screen's own words, and the status icons and pictures it feeds
 // to the sign-in module.
@@ -185,11 +185,11 @@ function userPictureUrl(path) {
     return _fileUrl(path)
 }
 
-var RAYE_WALLPAPER = "/usr/share/wallpapers/Raye"
+var SLATE_WALLPAPER = "/usr/share/wallpapers/Slate"
 
 // The lock picture from the lock screen's wallpaper setting (a picture
 // file or a wallpaper package folder, as a path or a file URL). "" means
-// the sign-in module's default Raye picture, which also has a pre-blurred
+// the sign-in module's default Slate picture, which also has a pre-blurred
 // copy for machines without 3D.
 function lockPicture(image) {
     if (typeof image !== "string" || image === "")
@@ -200,7 +200,7 @@ function lockPicture(image) {
     if (url.indexOf("file:///") !== 0)
         return ""
     var path = decodeURIComponent(url.slice(7))
-    if (path === RAYE_WALLPAPER || path.indexOf(RAYE_WALLPAPER + "/") === 0)
+    if (path === SLATE_WALLPAPER || path.indexOf(SLATE_WALLPAPER + "/") === 0)
         return ""
     if (/\.(png|jpe?g|webp|svgz?|avif|jxl|bmp)$/i.test(path))
         return url

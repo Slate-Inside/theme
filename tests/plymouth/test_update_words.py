@@ -10,8 +10,8 @@ pytest.importorskip("PIL")
 from plyscript import Plymouth  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-THEME = REPO / "plymouth" / "raye"
-HOOK = REPO / "initramfs" / "raye-plymouth"
+THEME = REPO / "plymouth" / "slate"
+HOOK = REPO / "initramfs" / "slate-plymouth"
 FPS = 60
 
 
@@ -20,9 +20,9 @@ def script(request, tmp_path_factory):
     root = tmp_path_factory.mktemp("root")
     themes = root / "usr/share/plymouth/themes"
     themes.mkdir(parents=True)
-    (themes / "raye").symlink_to(THEME)
+    (themes / "slate").symlink_to(THEME)
     r = subprocess.run(["sh", str(HOOK), "render", request.param, ""],
-                       env={"PATH": "/usr/bin:/bin", "RAYE_PLYMOUTH_ROOT": str(root)},
+                       env={"PATH": "/usr/bin:/bin", "SLATE_PLYMOUTH_ROOT": str(root)},
                        capture_output=True, text=True, check=True)
     words = dict(l.split("=", 1) for l in (THEME / f"strings-{request.param}").read_text()
                  .splitlines() if "=" in l and not l.startswith("#"))
@@ -41,19 +41,19 @@ def words(p):
 
 def test_restart_into_updates_says_so(script):
     p = screen(script, "reboot")
-    p.message("raye:mode:prepare")
+    p.message("slate:mode:prepare")
     p.frames(FPS)
     assert words(p) == (script[1]["prepare_updates"], script[1]["updates_note"])
 
 
 def test_late_number_after_the_install_stays_away(script):
     p = screen(script, "boot")
-    p.message("raye:mode:updates")
+    p.message("slate:mode:updates")
     p.callback("SystemUpdate", "96")
     p.frames(FPS)
     assert words(p)[0] != ""
     p.callback("SystemUpdate", "100")
-    p.message("raye:mode:boot")
+    p.message("slate:mode:boot")
     p.frames(5)
     p.callback("SystemUpdate", "96")
     p.frames(FPS)
@@ -63,9 +63,9 @@ def test_late_number_after_the_install_stays_away(script):
 
 def test_late_number_on_the_way_to_a_restart_stays_away(script):
     p = screen(script, "boot")
-    p.message("raye:mode:updates")
+    p.message("slate:mode:updates")
     p.callback("SystemUpdate", "100")
-    p.message("raye:mode:reboot")
+    p.message("slate:mode:reboot")
     p.callback("SystemUpdate", "96")
     p.frames(FPS)
     assert words(p) == (script[1]["reboot"], "")
@@ -87,7 +87,7 @@ def test_a_reload_after_the_install_never_says_zero(script):
     p = screen(script, "updates")
     p.frames(FPS)
     assert words(p) == ("", "")
-    p.message("raye:mode:reboot")
+    p.message("slate:mode:reboot")
     p.frames(FPS)
     assert words(p) == (script[1]["reboot"], "")
 
@@ -95,7 +95,7 @@ def test_a_reload_after_the_install_never_says_zero(script):
 def test_the_update_start_still_shows_its_number(script):
     # the initramfs hook sends the mode and 0 the moment the disk is open
     p = screen(script, "updates")
-    p.message("raye:mode:updates")
+    p.message("slate:mode:updates")
     p.callback("SystemUpdate", "0")
     p.frames(FPS)
     assert words(p)[0].endswith("%") and " 0" in words(p)[0].replace("\xa0", " ")
@@ -118,25 +118,25 @@ def test_a_reload_in_upgrade_mode_comes_back_as_an_upgrade(script):
 
 def test_a_slow_step_says_it_can_take_a_few_minutes(script):
     p = screen(script, "boot")
-    p.message("raye:mode:updates")
+    p.message("slate:mode:updates")
     p.callback("SystemUpdate", "96")
-    p.message("raye:slow-step")
+    p.message("slate:slow-step")
     p.frames(FPS)
     assert words(p) == (script[1]["updates"].replace("{n}", "96"), script[1]["slow_step_note"])
     # the number keeps moving under the slow note
     p.callback("SystemUpdate", "97")
     p.frames(FPS)
     assert words(p) == (script[1]["updates"].replace("{n}", "97"), script[1]["slow_step_note"])
-    p.message("raye:slow-step-done")
+    p.message("slate:slow-step-done")
     p.frames(FPS)
     assert words(p) == (script[1]["updates"].replace("{n}", "97"), script[1]["updates_note"])
 
 
 def test_the_slow_note_ends_with_the_install(script):
     p = screen(script, "boot")
-    p.message("raye:mode:updates")
-    p.message("raye:slow-step")
-    p.message("raye:mode:reboot")
+    p.message("slate:mode:updates")
+    p.message("slate:slow-step")
+    p.message("slate:mode:reboot")
     p.frames(FPS)
     assert words(p) == (script[1]["reboot"], "")
 
@@ -159,10 +159,10 @@ def test_kernel_messages(script, size):
     assert "{minutes}" in words["kernel_wait"]
     assert all(label in words["kernel_step2"] for label in ("Enroll MOK", "Continue", "Yes"))
     assert "Reboot" in words["kernel_step4"]
-    assert "Raye Linux 1.0" not in words["kernel_title"] + words["kernel_installed"]
+    assert "SlateOS 1.0" not in words["kernel_title"] + words["kernel_installed"]
 
     p = Plymouth(rendered.replace("RING_ON = 0;", "RING_ON = 1;"), THEME, [size], mode="boot")
-    p.message("raye:kernel-code:042137:12")
+    p.message("slate:kernel-code:042137:12")
     p.frames(20)
     rows = p.globals["kernel"]["rows"]
     assert len(rows) == 11
@@ -174,12 +174,12 @@ def test_kernel_messages(script, size):
         assert 0 < sprite.y < sprite.y + height < size[1]
     assert p.globals["ring"].opacity == 0
 
-    p.message("raye:kernel-installed")
+    p.message("slate:kernel-installed")
     p.frames(20)
     assert p.globals["kernel"]["count"] == 2
     assert p.globals["ring"].opacity == 0
 
-    p.message("raye:clear")
+    p.message("slate:clear")
     p.frames(20)
     assert p.globals["kernel"] is None
     assert p.globals["ring"].opacity == 1

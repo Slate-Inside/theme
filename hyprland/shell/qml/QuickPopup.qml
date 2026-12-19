@@ -1,14 +1,14 @@
-// Quick settings: the Raye panel (network, volume, brightness, battery and
+// Quick settings: the Slate panel (network, volume, brightness, battery and
 // the toggles) of the quick settings applet, bottom right above the clock.
 import QtQuick
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 
 Flyout {
     id: popup
 
     property var system
-    layerName: "raye-quick"
+    layerName: "slate-quick"
     content: frame.item
     readonly property bool open: visible
 
@@ -17,7 +17,7 @@ Flyout {
     Loader {
         id: frame
         focus: true
-        source: Views.url("org.raye.quicksettings", "PanelFrame.qml")
+        source: Views.url("org.slate.quicksettings", "PanelFrame.qml")
         // the cards 12 px from the far corner of the free screen, on the bar's
         // side (Hyprland keeps this window off the bar's own edge)
         readonly property int m: frame.item && frame.item.panel ? frame.item.panel.margin || 0 : 0
@@ -32,7 +32,7 @@ Flyout {
         active: false
         parent: frame.item
         focus: true
-        source: Views.url("org.raye.quicksettings", "QuickPanel.qml")
+        source: Views.url("org.slate.quicksettings", "QuickPanel.qml")
         y: frame.item && ShellTokens.barEdge !== "top" ? frame.item.height - height : 0
         onLoaded: {
             item.backend = Qt.binding(() => popup.system)

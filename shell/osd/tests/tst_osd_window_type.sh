@@ -1,6 +1,6 @@
 #!/bin/sh
 # The OSD must reach KWin as an on-screen display, so it shows above
-# fullscreen games. Measured on Raye 1.0.12 (Plasma 6, Wayland): a
+# fullscreen games. Measured on Slate 1.0.12 (Plasma 6, Wayland): a
 # PlasmaCore.Dialog of type OnScreenDisplay that also assigns `flags`
 # loses its role (KWin layer 3, under a fullscreen window); without the
 # assignment it is an OSD (layer 8, above it).

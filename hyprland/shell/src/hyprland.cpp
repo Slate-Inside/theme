@@ -53,7 +53,7 @@ Hyprland::Hyprland(QObject *parent)
 
 QString Hyprland::socketDir()
 {
-    const QString forced = qEnvironmentVariable("RAYE_HYPR_SOCKET_DIR");
+    const QString forced = qEnvironmentVariable("SLATE_HYPR_SOCKET_DIR");
     if (!forced.isEmpty())
         return forced;
     const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);

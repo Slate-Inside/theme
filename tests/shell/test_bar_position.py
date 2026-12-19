@@ -21,7 +21,7 @@ UI = ("shell", "plasmoids")
 
 
 def test_bottom_is_the_shipped_edge():
-    assert re.search(r"^Position=bottom$", read("shell", "lib", "rayeshellrc"), re.M)
+    assert re.search(r"^Position=bottom$", read("shell", "lib", "slateshellrc"), re.M)
     tokens = read("shell", "lib", "qml", "ShellTokens.qml")
     assert re.search(r"barEdge:\s*BarEdge\.normal\(ShellSettings\.position\)", tokens)
     assert "barVertical" in tokens
@@ -31,15 +31,15 @@ def test_bottom_is_the_shipped_edge():
 
 # every piece that opens from the bar, with what proves it reads the edge
 PLACED = {
-    ("org.raye.start", "main.qml"): "BarEdge.place",
-    ("org.raye.start", "StartFrame.qml"): "BarEdge.slide",
-    ("org.raye.quicksettings", "main.qml"): "BarEdge.place",
-    ("org.raye.quicksettings", "QuickPanel.qml"): "BarEdge.slide",
-    ("org.raye.clock", "CentrePlacement.qml"): "BarEdge.place",
-    ("org.raye.clock", "Centre.qml"): "BarEdge.slide",
-    ("org.raye.clock", "toasts/ToastStack.qml"): "BarEdge.free",
-    ("org.raye.taskbar", "ThumbnailFlyout.qml"): "BarEdge.place",
-    ("org.raye.taskbar", "OverflowFlyout.qml"): 'edge === "left"',
+    ("org.slate.start", "main.qml"): "BarEdge.place",
+    ("org.slate.start", "StartFrame.qml"): "BarEdge.slide",
+    ("org.slate.quicksettings", "main.qml"): "BarEdge.place",
+    ("org.slate.quicksettings", "QuickPanel.qml"): "BarEdge.slide",
+    ("org.slate.clock", "CentrePlacement.qml"): "BarEdge.place",
+    ("org.slate.clock", "Centre.qml"): "BarEdge.slide",
+    ("org.slate.clock", "toasts/ToastStack.qml"): "BarEdge.free",
+    ("org.slate.taskbar", "ThumbnailFlyout.qml"): "BarEdge.place",
+    ("org.slate.taskbar", "OverflowFlyout.qml"): 'edge === "left"',
 }
 
 
@@ -48,7 +48,7 @@ def test_every_flyout_follows_the_edge():
         text = read(*UI, applet, "contents", "ui", *name.split("/"))
         assert needle in text, f"{applet}/{name} does not place itself against the bar's edge"
     assert "BarEdge.place" in read("shell", "lib", "qml", "PanelMenu.qml")
-    # the on-screen display: plasmashell places it against the panel (Raye's
+    # the on-screen display: plasmashell places it against the panel (Slate's
     # plasma-workspace, 0007), the look only gives its clear room; on
     # Hyprland it is a layer on the bar's edge
     osd = read("shell", "osd", "Osd.qml")
@@ -61,14 +61,14 @@ def test_every_flyout_follows_the_edge():
 
 
 def test_rows_stack_on_a_side():
-    for applet, name in (("org.raye.start", "StartRow.qml"), ("org.raye.quicksettings", "QuickPill.qml"),
-                         ("org.raye.clock", "ClockButton.qml")):
+    for applet, name in (("org.slate.start", "StartRow.qml"), ("org.slate.quicksettings", "QuickPill.qml"),
+                         ("org.slate.clock", "ClockButton.qml")):
         text = read(*UI, applet, "contents", "ui", name)
         assert re.search(r"property bool vertical", text), name
         assert re.search(r"columns:\s*\w+\.vertical \? 1", text), name
-    assert re.search(r"property string edge", read(*UI, "org.raye.taskbar", "contents", "ui", "TaskBar.qml"))
+    assert re.search(r"property string edge", read(*UI, "org.slate.taskbar", "contents", "ui", "TaskBar.qml"))
     # on Plasma the applets read their panel's own location
-    for applet in ("org.raye.start", "org.raye.taskbar", "org.raye.quicksettings", "org.raye.clock"):
+    for applet in ("org.slate.start", "org.slate.taskbar", "org.slate.quicksettings", "org.slate.clock"):
         assert "BarEdge.of(Plasmoid.location" in read(*UI, applet, "contents", "ui", "main.qml"), applet
 
 
@@ -86,7 +86,7 @@ def test_hyprland_panel_goes_to_the_edge():
 def test_hyprland_start_row_resizes_on_a_live_move():
     # a Loader size left undefined keeps the item's size from the other edge
     panel = read("hyprland", "shell", "qml", "Panel.qml")
-    block = panel[panel.index("id: startRow"):panel.index('Views.url("org.raye.start", "StartRow.qml")')]
+    block = panel[panel.index("id: startRow"):panel.index('Views.url("org.slate.start", "StartRow.qml")')]
     block = "\n".join(line.split("//")[0] for line in block.splitlines())
     assert "undefined" not in block
     assert "item.implicitHeight" in block and "item.implicitWidth" in block

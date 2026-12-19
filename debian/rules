@@ -1,9 +1,9 @@
 #!/usr/bin/make -f
 #
-# raye-theme is mostly files that are copied as they are (debian/*.install).
+# slate-theme is mostly files that are copied as they are (debian/*.install).
 # The compiled parts are separate CMake trees in the repo; each one is
 # built into debian/build/<tree> and installed into debian/tmp, where the
-# .install lists of raye-style, raye-shell and raye-polkit-agent pick up
+# .install lists of slate-style, slate-shell and slate-polkit-agent pick up
 # what is there (see debian/install-built).
 
 include /usr/share/dpkg/architecture.mk
@@ -23,37 +23,37 @@ export CTEST_NO_TESTS_ACTION = error
 export PYTHONDONTWRITEBYTECODE = 1
 
 # Every CMake tree of the repo. A tree is built as soon as it has a
-# CMakeLists.txt, unless it is named in RAYE_TREES_NOT_READY: a tree goes
+# CMakeLists.txt, unless it is named in SLATE_TREES_NOT_READY: a tree goes
 # there while its own package is still being written, and comes out when
 # its build and its tests pass. Building with
-#   RAYE_TREES_NOT_READY= dpkg-buildpackage -b -us -uc
+#   SLATE_TREES_NOT_READY= dpkg-buildpackage -b -us -uc
 # builds every tree that exists.
-#   style         Qt style and window decoration      -> raye-style
-#   qml           org.raye.ui QML module (C++ part)   -> raye-style
-#   shell         taskbar, Start and the rest          -> raye-shell
-#   session/polkit  admin prompt                       -> raye-polkit-agent
-#   kwin/launchfeedback  ring beside the pointer while an app starts -> raye-shell
-#   hyprland      the Raye session on Hyprland             -> raye-hyprland
-RAYE_TREES := style qml shell session/polkit kwin/launchfeedback hyprland
-RAYE_TREES_NOT_READY ?=
-TREES := $(filter-out $(RAYE_TREES_NOT_READY),\
-	$(patsubst %/CMakeLists.txt,%,$(wildcard $(addsuffix /CMakeLists.txt,$(RAYE_TREES)))))
+#   style         Qt style and window decoration      -> slate-style
+#   qml           org.slate.ui QML module (C++ part)   -> slate-style
+#   shell         taskbar, Start and the rest          -> slate-shell
+#   session/polkit  admin prompt                       -> slate-polkit-agent
+#   kwin/launchfeedback  ring beside the pointer while an app starts -> slate-shell
+#   hyprland      the Slate session on Hyprland             -> slate-hyprland
+SLATE_TREES := style qml shell session/polkit kwin/launchfeedback hyprland
+SLATE_TREES_NOT_READY ?=
+TREES := $(filter-out $(SLATE_TREES_NOT_READY),\
+	$(patsubst %/CMakeLists.txt,%,$(wildcard $(addsuffix /CMakeLists.txt,$(SLATE_TREES)))))
 
 ifneq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 TESTING = -DBUILD_TESTING=OFF
 else
 TESTING = -DBUILD_TESTING=ON
 endif
-# the org.raye.Snap relay of Raye Snap ships with raye-shell
-TESTING += -DRAYE_SHELL_SNAP_RELAY=ON
+# the org.slate.Snap relay of Slate Snap ships with slate-shell
+TESTING += -DSLATE_SHELL_SNAP_RELAY=ON
 
 QMLDIR = usr/lib/$(DEB_HOST_MULTIARCH)/qt6/qml
 OSD_STOCK = $(QMLDIR)/org/kde/plasma/workspace/osd
-OSD_RAYE = usr/share/raye/shell/osd
-# the stock OSD files raye-shell may put its own in place of
+OSD_SLATE = usr/share/slate/shell/osd
+# the stock OSD files slate-shell may put its own in place of
 OSD_FILES = qmldir Osd.qml OsdItem.qml
-# the stock lock screen folder: raye-shell puts its own LockScreen.qml
-# there (the stock one is moved aside, see raye-shell.preinst)
+# the stock lock screen folder: slate-shell puts its own LockScreen.qml
+# there (the stock one is moved aside, see slate-shell.preinst)
 LOCKSCREEN = usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen
 
 INTER = /usr/share/fonts/opentype/inter
@@ -74,12 +74,12 @@ override_dh_auto_build:
 	done
 	# GRUB can only draw its own bitmap font format. grub-mkfont names a
 	# face by its bold flag alone, so SemiBold needs its family given.
-	mkdir -p grub/raye/fonts
-	grub-mkfont -s 20 -o grub/raye/fonts/inter-regular-20.pf2 $(INTER)/Inter-Regular.otf
-	grub-mkfont -n "Inter SemiBold" -s 20 -o grub/raye/fonts/inter-semibold-20.pf2 $(INTER)/Inter-SemiBold.otf
+	mkdir -p grub/slate/fonts
+	grub-mkfont -s 20 -o grub/slate/fonts/inter-regular-20.pf2 $(INTER)/Inter-Regular.otf
+	grub-mkfont -n "Inter SemiBold" -s 20 -o grub/slate/fonts/inter-semibold-20.pf2 $(INTER)/Inter-SemiBold.otf
 
 # The colour schemes, the terminal schemes and the QML tokens are
-# generated from tokens/raye-tokens.json and committed. The tests check
+# generated from tokens/slate-tokens.json and committed. The tests check
 # they are current, so a value changed by hand in an output never ships.
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
@@ -98,7 +98,7 @@ ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	# registers lockscreen/, sddm/ or signin/ -- they are plain QML, with
 	# no tree to hang a ctest on -- and the one place that could have run
 	# them, the suite table of iso/tools, carried a frozen "qmltestrunner
-	# is not installed". They take org.raye.signin out of the repository,
+	# is not installed". They take org.slate.signin out of the repository,
 	# so they need no build: the package build is exactly where they
 	# belong. Each script finds the runner itself and exits 77 when there
 	# is none; sh turns that into a non-zero, which is what we want here --
@@ -131,17 +131,17 @@ override_dh_auto_install:
 	# Until the QML module has its own CMake tree (for its C++ part), its
 	# QML files are copied as they are: the module files only, never C++
 	# sources or tests that land next to them.
-	set -e; if [ ! -e qml/CMakeLists.txt ] && [ -d qml/org/raye/ui ]; then \
-		d=debian/tmp/$(QMLDIR)/org/raye/ui; mkdir -p $$d; \
-		for f in qml/org/raye/ui/qmldir qml/org/raye/ui/*.qml; do \
+	set -e; if [ ! -e qml/CMakeLists.txt ] && [ -d qml/org/slate/ui ]; then \
+		d=debian/tmp/$(QMLDIR)/org/slate/ui; mkdir -p $$d; \
+		for f in qml/org/slate/ui/qmldir qml/org/slate/ui/*.qml; do \
 			if [ -e "$$f" ]; then install -m644 "$$f" $$d/; fi; \
 		done; \
 	fi
 	# The sign-in module (signin/, read by the sign-in and lock screens)
-	# and the Raye lock screen (lockscreen/) are plain QML: copied as they
+	# and the Slate lock screen (lockscreen/) are plain QML: copied as they
 	# are, never their tests.
-	set -e; d=debian/tmp/$(QMLDIR)/org/raye/signin; mkdir -p $$d; \
-	for f in signin/org/raye/signin/qmldir signin/org/raye/signin/*.qml; do \
+	set -e; d=debian/tmp/$(QMLDIR)/org/slate/signin; mkdir -p $$d; \
+	for f in signin/org/slate/signin/qmldir signin/org/slate/signin/*.qml; do \
 		install -m644 "$$f" $$d/; \
 	done
 	set -e; d=debian/tmp/$(LOCKSCREEN); mkdir -p $$d; \
@@ -149,8 +149,8 @@ override_dh_auto_install:
 		install -m644 "$$f" $$d/; \
 	done
 	set -e; for n in 16 22 24 32 48 64 96 128 256 512; do \
-		install -Dm644 assets/icons/raye-eye-$$n.png \
-			debian/raye-theme/usr/share/icons/hicolor/$${n}x$${n}/apps/raye-eye.png; \
+		install -Dm644 assets/icons/slate-eye-$$n.png \
+			debian/slate-theme/usr/share/icons/hicolor/$${n}x$${n}/apps/slate-eye.png; \
 	done
 
 # A tree that was built must give its package its main file: an empty
@@ -159,53 +159,53 @@ override_dh_auto_install:
 override_dh_install:
 	dh_install
 	# dh_install cannot rename, and this name is the one sddm looks for
-	install -Dm644 assets/signin/face-512.png debian/sddm-theme-raye/usr/share/sddm/faces/.face.icon
+	install -Dm644 assets/signin/face-512.png debian/sddm-theme-slate/usr/share/sddm/faces/.face.icon
 	# Plasma refuses look-and-feel files reached through a link that
 	# leaves the package folder, so Day gets real copies of Night's parts.
 	# The default layout is not among them any more: it belongs to the
-	# desktop's own shell package (raye/desktop), not to a look.
-	set -e; d=debian/raye-theme/usr/share/plasma/look-and-feel/org.raye.day.desktop/contents; \
+	# desktop's own shell package (slate/desktop), not to a look.
+	set -e; d=debian/slate-theme/usr/share/plasma/look-and-feel/org.slate.day.desktop/contents; \
 	for p in splash logout; do \
 		if [ -L $$d/$$p ]; then rm $$d/$$p; \
-			cp -a lookandfeel/org.raye.night.desktop/contents/$$p $$d/$$p; fi; \
+			cp -a lookandfeel/org.slate.night.desktop/contents/$$p $$d/$$p; fi; \
 	done
 ifneq (,$(filter style,$(TREES)))
-	ls debian/raye-style/usr/lib/*/qt6/plugins/styles/raye*.so
-	ls debian/raye-style/usr/lib/*/qt6/plugins/org.kde.kdecoration3/org.raye.decoration.so
+	ls debian/slate-style/usr/lib/*/qt6/plugins/styles/slate*.so
+	ls debian/slate-style/usr/lib/*/qt6/plugins/org.kde.kdecoration3/org.slate.decoration.so
 endif
 ifneq (,$(filter session/polkit,$(TREES)))
-	ls debian/raye-polkit-agent/usr/lib/systemd/user/raye-polkit-agent.service
+	ls debian/slate-polkit-agent/usr/lib/systemd/user/slate-polkit-agent.service
 endif
 ifneq (,$(filter hyprland,$(TREES)))
-	ls debian/raye-hyprland/usr/bin/raye-hypr-shell
-	ls debian/raye-hyprland/usr/share/wayland-sessions/raye-hyprland.desktop
-	ls debian/raye-hyprland/usr/lib/*/qt6/plugins/wayland-decoration-client/rayetitlebar.so
+	ls debian/slate-hyprland/usr/bin/slate-hypr-shell
+	ls debian/slate-hyprland/usr/share/wayland-sessions/slate-hyprland.desktop
+	ls debian/slate-hyprland/usr/lib/*/qt6/plugins/wayland-decoration-client/slatetitlebar.so
 endif
 
-# raye-shell puts links to its OSD files in place of the stock ones; the
+# slate-shell puts links to its OSD files in place of the stock ones; the
 # maintainer scripts move the stock files aside first. Both use the list
 # of files the shell build really installed.
-RAYE_OSD = $(strip $(foreach f,$(OSD_FILES),$(if $(wildcard debian/raye-shell/$(OSD_RAYE)/$(f)),$(f))))
+SLATE_OSD = $(strip $(foreach f,$(OSD_FILES),$(if $(wildcard debian/slate-shell/$(OSD_SLATE)/$(f)),$(f))))
 
 override_dh_link:
 	dh_link
-	set -e; for f in $(RAYE_OSD); do \
-		dh_link -praye-shell $(OSD_RAYE)/$$f $(OSD_STOCK)/$$f; \
+	set -e; for f in $(SLATE_OSD); do \
+		dh_link -pslate-shell $(OSD_SLATE)/$$f $(OSD_STOCK)/$$f; \
 	done
 
 # Same for the lock screen and the greeter's configuration schema.
-RAYE_LOCK = $(strip $(foreach f,LockScreen.qml config.xml,$(if $(wildcard debian/raye-shell/$(LOCKSCREEN)/$(f)),$(f))))
+SLATE_LOCK = $(strip $(foreach f,LockScreen.qml config.xml,$(if $(wildcard debian/slate-shell/$(LOCKSCREEN)/$(f)),$(f))))
 
 override_dh_installdeb:
-	dh_installdeb -DRAYE_OSD="$(RAYE_OSD)" -DRAYE_LOCK="$(RAYE_LOCK)"
+	dh_installdeb -DSLATE_OSD="$(SLATE_OSD)" -DSLATE_LOCK="$(SLATE_LOCK)"
 
-# raye-hyprland's title bar plugin uses QtWayland's private API: it only
+# slate-hyprland's title bar plugin uses QtWayland's private API: it only
 # loads into the Qt it was built with
 QT_PRIVATE_ABI := $(shell dpkg-query -W -f='$${Version}' qt6-base-private-dev 2>/dev/null | sed 's/[+~-].*//')
 
 override_dh_gencontrol:
-	dh_gencontrol -- -Vraye:QtPrivateAbi="qt6-base-private-abi (= $(QT_PRIVATE_ABI))"
+	dh_gencontrol -- -Vslate:QtPrivateAbi="qt6-base-private-abi (= $(QT_PRIVATE_ABI))"
 
 override_dh_auto_clean:
 	rm -rf debian/build
-	rm -rf grub/raye/fonts
+	rm -rf grub/slate/fonts

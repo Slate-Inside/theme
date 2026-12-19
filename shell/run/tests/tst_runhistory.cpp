@@ -43,7 +43,7 @@ private Q_SLOTS:
     void savedAndRead()
     {
         QTemporaryDir dir;
-        const QString file = dir.filePath(QStringLiteral("raye-runstaterc"));
+        const QString file = dir.filePath(QStringLiteral("slate-runstaterc"));
         {
             KConfig config(file, KConfig::SimpleConfig);
             RunHistory history(config.group(QStringLiteral("History")));

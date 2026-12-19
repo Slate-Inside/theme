@@ -106,7 +106,7 @@ void LaunchFeedbackEffect::start()
         return;
     }
     const KConfigGroup mouse(effects->inputConfig(), QStringLiteral("Mouse"));
-    const QString theme = mouse.readEntry("cursorTheme", QStringLiteral("Raye"));
+    const QString theme = mouse.readEntry("cursorTheme", QStringLiteral("Slate"));
     const int size = mouse.readEntry("cursorSize", 24);
     m_ring = RingFrames();
     for (const QString &dir : ringDirs(theme, iconRoots())) {

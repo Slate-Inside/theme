@@ -1,7 +1,7 @@
 # The task buttons of the Plasma style (art/plasma.py): the stock task
-# manager's fallback when Raye's taskbar cannot load. The file is current,
+# manager's fallback when Slate's taskbar cannot load. The file is current,
 # it is the only file the script writes, every name Plasma asks for is
-# there, the backplate and the pills have the sizes of the Raye taskbar,
+# there, the backplate and the pills have the sizes of the Slate taskbar,
 # and nothing is drawn outside the piece that holds it.
 #
 #   python3 -m pytest -q art/test_plasma.py
@@ -209,7 +209,7 @@ def test_app_in_use_is_accent_with_glow():
 
 def test_colours_follow_the_scheme():
     assert 'id="current-color-scheme"' in TEXT
-    assert "#b88cff" not in TEXT
+    assert "#9ea2ac" not in TEXT
     for cls in re.findall(r'class="([^"]+)"', TEXT):
         assert cls in plasma.SCHEME
 

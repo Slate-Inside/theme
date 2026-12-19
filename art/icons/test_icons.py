@@ -1,4 +1,4 @@
-# Tests of the Raye icon themes: the files committed in icons/ are the
+# Tests of the Slate icon themes: the files committed in icons/ are the
 # ones art/icons/lib.py draws, every name of theming 3.8 is there at
 # every size, and the theme files are what icon loaders expect.
 #
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import drawn  # noqa: E402
 import lib  # noqa: E402
 
-THEMES = ("Raye", "Raye-Dark")
+THEMES = ("Slate", "Slate-Dark")
 
 # theming 3.8, lists 1 and 2
 PLACES = {
@@ -97,8 +97,8 @@ def test_index_theme(theme):
 
 
 def test_dark_inherits_dark_parents():
-    assert "breeze-dark" in read_index("Raye-Dark")["Icon Theme"]["Inherits"]
-    assert "breeze-dark" not in read_index("Raye")["Icon Theme"]["Inherits"]
+    assert "breeze-dark" in read_index("Slate-Dark")["Icon Theme"]["Inherits"]
+    assert "breeze-dark" not in read_index("Slate")["Icon Theme"]["Inherits"]
 
 
 @pytest.mark.parametrize("theme", THEMES)
@@ -131,12 +131,12 @@ def test_dark_theme_links_to_light_unless_redrawn():
         for ctx, icons in st.icons.items():
             for name in icons:
                 for sd in lib.size_dirs():
-                    p = os.path.join(theme_dir("Raye-Dark"), ctx, sd, name + ".svg")
+                    p = os.path.join(theme_dir("Slate-Dark"), ctx, sd, name + ".svg")
                     dark_draw = st.dark.get(ctx, {}).get(name)
                     if dark_draw and dark_draw(lib.px_of(sd)) is not None:
                         assert not os.path.islink(p)
                     else:
-                        assert os.readlink(p) == f"../../../Raye/{ctx}/{sd}/{name}.svg"
+                        assert os.readlink(p) == f"../../../Slate/{ctx}/{sd}/{name}.svg"
 
 
 def _drawn_files():
@@ -209,8 +209,8 @@ def test_icon_cache_builds_clean(theme, tmp_path):
     dest = tmp_path / theme
     shutil.copytree(theme_dir(theme), dest, symlinks=True)
     # the dark theme links to the light one next to it
-    if theme == "Raye-Dark":
-        shutil.copytree(theme_dir("Raye"), tmp_path / "Raye", symlinks=True)
+    if theme == "Slate-Dark":
+        shutil.copytree(theme_dir("Slate"), tmp_path / "Slate", symlinks=True)
     r = subprocess.run(["gtk-update-icon-cache", "--force", "--quiet", str(dest)],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
@@ -234,7 +234,7 @@ def _chroma(hex_colour):
 
 
 def test_paper_and_metal_are_neutral():
-    # same rule as the Raye Night and Day greys in tokens/test_palette.py
+    # same rule as the Slate Night and Day greys in tokens/test_palette.py
     greys = (*lib.PAPER, lib.PAPER_EDGE, *lib.GRAPHITE, *lib.METAL)
     assert [c for c in greys if _chroma(c) > 12] == []
     import places

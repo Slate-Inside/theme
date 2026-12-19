@@ -3,18 +3,18 @@
 #   python3 -m pytest -q tests/lookandfeel/test_no_layout.py
 #
 # This file exists because a layout in a look-and-feel package decides
-# the desktop of every new account, and libplasma reads it FIRST. Raye's
+# the desktop of every new account, and libplasma reads it FIRST. Slate's
 # used to live there, so the shape of the bar at the bottom travelled with
 # the colours: switching Night for Day, or picking any other look, handed
 # the account somebody else's desktop. It is now a file of the desktop's
-# own shell package -- raye/desktop,
+# own shell package -- slate/desktop,
 # patches/plasma-desktop/0003-the-default-layout-belongs-to-the-desktop.patch,
 # installed as /usr/share/plasma/shells/org.kde.plasma.desktop/contents/layout.js
 # -- which is the only path libplasma reads for a layout that belongs to
 # the desktop itself.
 #
 # Nothing in the packaging says that, so the absence reads like an
-# oversight: the next person to notice that a Raye look "has no layout"
+# oversight: the next person to notice that a Slate look "has no layout"
 # will add one back, in good faith, and every new account will again get
 # its taskbar from whichever look is active. That is what these checks are
 # for, and why they name the patch.
@@ -23,23 +23,23 @@
 # checkable here -- it was not when this file was written. The look-and-feel
 # may not stop shipping layouts/ unless the patched shell package is installed
 # beside it, or a new account gets no layout at all and starts with NO TASKBAR,
-# which is worse than the upstream bar the Raye layout replaces.
+# which is worse than the upstream bar the Slate layout replaces.
 #
 # This header used to say that half could not be checked, for a reason that was
-# true at the time: raye/desktop declared no virtual package, and its version is
-# <ubuntu version>+raye<n>, which no Depends can name -- while a Depends on
+# true at the time: slate/desktop declared no virtual package, and its version is
+# <ubuntu version>+slate<n>, which no Depends can name -- while a Depends on
 # plain plasma-desktop-data would go green against the stock package, which
 # ships no layout.js at all. A green that proves nothing is worse than no check.
 #
-# raye/desktop now declares `Provides: raye-desktop-layout` on the binary
-# package that really ships the layout, and only Raye's build of it does: the
+# slate/desktop now declares `Provides: slate-desktop-layout` on the binary
+# package that really ships the layout, and only Slate's build of it does: the
 # stock archive cannot answer that name. So debian/control CAN require it, and
 # test_the_look_requires_a_layout_from_somewhere below pins that it does.
 #
 # A second, independent guard remains, and it is not redundant: a Depends is
-# resolved at install time by whatever archive is configured, while raye/iso's
+# resolved at install time by whatever archive is configured, while slate/iso's
 # build.sh refuses to build
-# an image without the Raye desktop packages while
+# an image without the Slate desktop packages while
 #
 #     ls -d theme/lookandfeel/*/contents/layouts
 #
@@ -58,7 +58,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LNF = os.path.join(ROOT, "lookandfeel")
-PACKAGES = {"night": "org.raye.night.desktop", "day": "org.raye.day.desktop"}
+PACKAGES = {"night": "org.slate.night.desktop", "day": "org.slate.day.desktop"}
 
 # what libplasma looks for in a look-and-feel package, and what it would
 # have been called here: KPackage's Plasma/LookAndFeel structure maps the
@@ -81,7 +81,7 @@ def test_neither_package_ships_a_layout(mode):
     # broken link is still a layouts entry dh_install would copy
     assert not os.path.lexists(os.path.join(contents, LAYOUTS)), (
         "%s carries %s again; the layout belongs to the shell package of "
-        "raye/desktop (patch 0003), which libplasma reads second"
+        "slate/desktop (patch 0003), which libplasma reads second"
         % (PACKAGES[mode], LAYOUTS))
     for here, dirs, files in os.walk(contents):
         for name in dirs + files:
@@ -89,27 +89,27 @@ def test_neither_package_ships_a_layout(mode):
 
 
 def test_no_look_and_feel_package_ships_a_layout():
-    # The glob raye/iso's build.sh reads to decide whether an image may be
-    # built without the Raye desktop packages. Every package, so a third
+    # The glob slate/iso's build.sh reads to decide whether an image may be
+    # built without the Slate desktop packages. Every package, so a third
     # look added later is covered the day it appears.
     found = [p for p in packages()
              if os.path.lexists(os.path.join(LNF, p, "contents", LAYOUTS))]
     assert found == [], (
-        "lookandfeel/*/contents/layouts matches %s: raye/iso would stop "
-        "requiring the Raye desktop packages, and the layout would be part "
+        "lookandfeel/*/contents/layouts matches %s: slate/iso would stop "
+        "requiring the Slate desktop packages, and the layout would be part "
         "of a look again" % found)
 
 
 # --- what the package really installs -----------------------------------
 #
-# The tree is not what ships. debian/raye-theme.install is a script: it
+# The tree is not what ships. debian/slate-theme.install is a script: it
 # filters its list through debian/install-built, which drops a "? " line
 # whose pattern matches nothing. And debian/rules then replaces some of
 # Day's symlinks with real copies. Both steps are checked.
 
 def install_list():
-    """debian/raye-theme.install as dh_install receives it: (src, dest)."""
-    out = subprocess.run([os.path.join(ROOT, "debian", "raye-theme.install")],
+    """debian/slate-theme.install as dh_install receives it: (src, dest)."""
+    out = subprocess.run([os.path.join(ROOT, "debian", "slate-theme.install")],
                          cwd=ROOT, capture_output=True, text=True, check=True)
     pairs = []
     for line in out.stdout.splitlines():
@@ -192,7 +192,7 @@ def test_the_build_adds_no_layout():
 def test_no_package_of_this_repository_claims_a_layout_path():
     """No install list targets a layout, in a look or in a shell package.
 
-    raye-shell does ship into the shell package's folder (its lock screen),
+    slate-shell does ship into the shell package's folder (its lock screen),
     so the path is reachable from here. contents/layout.js is owned by the
     patched plasma-desktop-data; a second copy of it from this repository
     is a file conflict, not a configuration -- dpkg would refuse the
@@ -214,9 +214,9 @@ def test_no_package_of_this_repository_claims_a_layout_path():
 
 # ------------------------------------- the other half: it must REQUIRE a layout
 # This is the check the header above said was impossible. It became
-# possible the day raye/desktop declared a virtual package for the thing that
+# possible the day slate/desktop declared a virtual package for the thing that
 # really ships the layout, and it is the only thing standing between
-# `apt install raye-theme` on an upstream plasma-desktop and a first login with
+# `apt install slate-theme` on an upstream plasma-desktop and a first login with
 # no taskbar at all.
 #
 # It deliberately refuses a Depends on plasma-desktop-data. Ubuntu's own
@@ -224,7 +224,7 @@ def test_no_package_of_this_repository_claims_a_layout_path():
 # dependency has to be one the stock archive CANNOT answer, or it goes green
 # while the defect it exists to catch is fully present.
 
-LAYOUT_PROVIDES = "raye-desktop-layout"
+LAYOUT_PROVIDES = "slate-desktop-layout"
 # the real package whose stock build would satisfy a naive dependency
 NOT_ENOUGH = "plasma-desktop-data"
 
@@ -249,7 +249,7 @@ def _depends_of(package):
     """Every dependency of one binary package, as a flat list of names.
 
     ⚠️ Written against the FIELD, not a grep of the file: a Depends is a
-    comma list that wraps over continuation lines, and `grep raye-desktop-layout
+    comma list that wraps over continuation lines, and `grep slate-desktop-layout
     debian/control` would also match the comment that explains it -- a green
     from a comment is exactly the failure mode this file is about.
     """
@@ -266,22 +266,22 @@ def _depends_of(package):
 
 
 def test_the_look_requires_a_layout_from_somewhere():
-    deps = _depends_of("raye-theme")
+    deps = _depends_of("slate-theme")
     assert LAYOUT_PROVIDES in deps, (
-        f"raye-theme does not Depends on {LAYOUT_PROVIDES}. This look ships no "
+        f"slate-theme does not Depends on {LAYOUT_PROVIDES}. This look ships no "
         "layouts/ of its own (the checks above pin that), so without this "
-        "dependency `apt install raye-theme` on an upstream plasma-desktop "
+        "dependency `apt install slate-theme` on an upstream plasma-desktop "
         "gives a first login with NO TASKBAR -- apt has to refuse instead of "
-        "handing over a desktop that cannot draw its own bar. raye/desktop "
+        "handing over a desktop that cannot draw its own bar. slate/desktop "
         "declares the name on the package that really ships the layout."
     )
 
 
 def test_the_requirement_is_not_one_the_stock_archive_can_answer():
-    deps = _depends_of("raye-theme")
+    deps = _depends_of("slate-theme")
     assert NOT_ENOUGH not in deps, (
-        f"raye-theme Depends on {NOT_ENOUGH}. Ubuntu's own build of it "
+        f"slate-theme Depends on {NOT_ENOUGH}. Ubuntu's own build of it "
         "satisfies that name and ships no layout.js, so the dependency would "
         f"be satisfied by a package with no layout: depend on {LAYOUT_PROVIDES}, "
-        "which only Raye's build declares."
+        "which only Slate's build declares."
     )

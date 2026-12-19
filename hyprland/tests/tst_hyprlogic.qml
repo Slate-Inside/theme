@@ -3,7 +3,7 @@ import QtTest
 
 import "../shell/qml/hyprlogic.js" as Logic
 // the Plasma clock's own rule, so the two taskbars never disagree
-import "../../shell/plasmoids/org.raye.clock/contents/ui/clocklogic.js" as Clock
+import "../../shell/plasmoids/org.slate.clock/contents/ui/clocklogic.js" as Clock
 
 TestCase {
     name: "HyprLogic"
@@ -16,7 +16,7 @@ TestCase {
         return c
     }
     readonly property var ws1: ({ id: 1, name: "1" })
-    readonly property var minWs: ({ id: -98, name: "special:raye-minimized" })
+    readonly property var minWs: ({ id: -98, name: "special:slate-minimized" })
     readonly property var scratch: ({ id: -99, name: "special:magic" })
     readonly property var files: ({ id: "org.kde.dolphin.desktop", name: "Files", icon: "system-file-manager" })
     readonly property var web: ({ id: "firefox.desktop", name: "Firefox", icon: "firefox" })
@@ -97,7 +97,7 @@ TestCase {
 
     function test_minimize_and_close() {
         compare(Logic.minimizeCommands({ address: "0xa" }),
-                ["dispatch movetoworkspacesilent special:raye-minimized,address:0xa"])
+                ["dispatch movetoworkspacesilent special:slate-minimized,address:0xa"])
         compare(Logic.closeCommands({ address: "0xa" }), ["dispatch closewindow address:0xa"])
     }
 
@@ -111,7 +111,7 @@ TestCase {
                     client("0xc", "c", "", minWs)]
         const away = Logic.showDesktop(cs, 1, [])
         compare(away.hidden, ["0xa"])
-        compare(away.commands, ["dispatch movetoworkspacesilent special:raye-minimized,address:0xa"])
+        compare(away.commands, ["dispatch movetoworkspacesilent special:slate-minimized,address:0xa"])
         const back = Logic.showDesktop(cs, 1, away.hidden)
         compare(back.hidden, [])
         compare(back.commands, ["dispatch movetoworkspacesilent 1,address:0xa"])

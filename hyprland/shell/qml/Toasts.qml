@@ -5,8 +5,8 @@ import QtQuick
 import QtQuick.Window
 import org.kde.layershell as LayerShell
 import org.kde.notificationmanager as NotificationManager
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 
 Window {
     id: toasts
@@ -23,13 +23,13 @@ Window {
     // item's window, which never shows, before showing this one
     transientParent: null
 
-    LayerShell.Window.scope: "raye-toast"
+    LayerShell.Window.scope: "slate-toast"
     LayerShell.Window.layer: LayerShell.Window.LayerOverlay
     LayerShell.Window.anchors: LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorRight
     LayerShell.Window.exclusionZone: 0
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
 
-    readonly property url cardUrl: Views.url("org.raye.clock", "toasts/ToastCard.qml")
+    readonly property url cardUrl: Views.url("org.slate.clock", "toasts/ToastCard.qml")
 
     NotificationManager.Notifications {
         id: popups

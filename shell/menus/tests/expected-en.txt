@@ -40,9 +40,9 @@ app org.kde.partitionmanager.desktop System/
 app org.kde.plasma-systemmonitor.desktop System/
 app org.kde.skanpage.desktop Utilities/
 app org.kde.spectacle.desktop Utilities/
-app org.raye.run.desktop System/
-app org.raye.settings.desktop Utilities/
-app org.raye.store.desktop Utilities/
-app raye-install.desktop System/
-app raye-restart-to-windows.desktop System/
+app org.slate.run.desktop System/
+app org.slate.settings.desktop Utilities/
+app org.slate.store.desktop Utilities/
+app slate-install.desktop System/
+app slate-restart-to-windows.desktop System/
 app winetricks.desktop Utilities/

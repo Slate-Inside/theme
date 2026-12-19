@@ -9,19 +9,19 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace RayeShellCheck;
+using namespace SlateShellCheck;
 
 namespace
 {
 
 QString fixtures()
 {
-    return QStringLiteral(RAYE_SHELL_FIXTURES_DIR);
+    return QStringLiteral(SLATE_SHELL_FIXTURES_DIR);
 }
 
 QString applet(const QString &name)
 {
-    return fixtures() + QStringLiteral("/plasma/plasmoids/org.raye.fixture.") + name;
+    return fixtures() + QStringLiteral("/plasma/plasmoids/org.slate.fixture.") + name;
 }
 
 QString poDir()
@@ -76,11 +76,11 @@ private Q_SLOTS:
     void scanFindsEveryForm()
     {
         const QString source = QStringLiteral(
-            "Text { text: i18nd(\"raye_shell_a\", \"Open\") }\n"
-            "Text { text: i18ndc(\"raye_shell_a\", \"menu\", 'Close %1', name) }\n"
-            "Text { text: i18ndp(\"raye_shell_a\", \"%1 app\", \"%1 apps\", n) }\n"
-            "Text { text: i18ndcp(\"raye_shell_a\", \"ctx\", \"%1 file\", \"%1 files\", n) }\n"
-            "Text { text: xi18nd(\"raye_shell_a\", \"<b>Bold</b>\") }\n"
+            "Text { text: i18nd(\"slate_shell_a\", \"Open\") }\n"
+            "Text { text: i18ndc(\"slate_shell_a\", \"menu\", 'Close %1', name) }\n"
+            "Text { text: i18ndp(\"slate_shell_a\", \"%1 app\", \"%1 apps\", n) }\n"
+            "Text { text: i18ndcp(\"slate_shell_a\", \"ctx\", \"%1 file\", \"%1 files\", n) }\n"
+            "Text { text: xi18nd(\"slate_shell_a\", \"<b>Bold</b>\") }\n"
             "Text { text: i18n(\"Bare\") }\n");
         const QList<I18nCall> calls = scanI18nCalls(source);
         QCOMPARE(calls.size(), 6);
@@ -88,7 +88,7 @@ private Q_SLOTS:
         QCOMPARE(calls[0].function, QStringLiteral("i18nd"));
         QCOMPARE(calls[0].line, 1);
         QVERIFY(calls[0].hasDomain && calls[0].domainLiteral && calls[0].textLiteral);
-        QCOMPARE(calls[0].domain, QStringLiteral("raye_shell_a"));
+        QCOMPARE(calls[0].domain, QStringLiteral("slate_shell_a"));
         QCOMPARE(calls[0].text, QStringLiteral("Open"));
 
         QCOMPARE(calls[1].context, QStringLiteral("menu"));
@@ -113,14 +113,14 @@ private Q_SLOTS:
     {
         const QString source = QStringLiteral(
             "// i18n(\"in a comment\")\n"
-            "/* i18nd(\"raye_shell_a\", \"in a block\")\n"
+            "/* i18nd(\"slate_shell_a\", \"in a block\")\n"
             "   still the block */\n"
             "property string s: \"i18n('in a string')\"\n"
             "property string t: `i18n(\"in a template\")`\n"
             "function myi18n(x) { return x }\n"
             "property string u: myi18n(\"not ours\")\n"
-            "property string v: obj.i18nd(\"raye_shell_a\", \"Member\")\n"
-            "property string w: i18nd ( \"raye_shell_a\" , \"Spaced\" )\n");
+            "property string v: obj.i18nd(\"slate_shell_a\", \"Member\")\n"
+            "property string w: i18nd ( \"slate_shell_a\" , \"Spaced\" )\n");
         const QList<I18nCall> calls = scanI18nCalls(source);
         QCOMPARE(calls.size(), 1);
         QCOMPARE(calls[0].text, QStringLiteral("Spaced"));
@@ -130,10 +130,10 @@ private Q_SLOTS:
     void scanReadsEscapesAndJoinedLiterals()
     {
         const QString source = QStringLiteral(
-            "i18nd(\"raye_shell_a\", \"Say \\\"hi\\\"\\n\")\n"
-            "i18nd(\"raye_shell_a\", \"One \" +\n"
+            "i18nd(\"slate_shell_a\", \"Say \\\"hi\\\"\\n\")\n"
+            "i18nd(\"slate_shell_a\", \"One \" +\n"
             "      \"line\")\n"
-            "i18nd(\"raye_shell_a\", 'It\\'s')\n");
+            "i18nd(\"slate_shell_a\", 'It\\'s')\n");
         const QList<I18nCall> calls = scanI18nCalls(source);
         QCOMPARE(calls.size(), 3);
         QCOMPARE(calls[0].text, QStringLiteral("Say \"hi\"\n"));
@@ -147,8 +147,8 @@ private Q_SLOTS:
     {
         const QString source = QStringLiteral(
             "i18nd(domain, \"Text\")\n"
-            "i18nd(\"raye_shell_a\", model.label)\n"
-            "i18nd(\"raye_shell_a\", \"A\" + name)\n");
+            "i18nd(\"slate_shell_a\", model.label)\n"
+            "i18nd(\"slate_shell_a\", \"A\" + name)\n");
         const QList<I18nCall> calls = scanI18nCalls(source);
         QCOMPARE(calls.size(), 3);
         QVERIFY(!calls[0].domainLiteral);
@@ -172,7 +172,7 @@ private Q_SLOTS:
     void parsePoReadsEntries()
     {
         QString error;
-        const auto entries = parsePo(readAll(poDir() + QStringLiteral("/fr/raye_shell_fixture.po")), &error);
+        const auto entries = parsePo(readAll(poDir() + QStringLiteral("/fr/slate_shell_fixture.po")), &error);
         QVERIFY2(error.isEmpty(), qPrintable(error));
         QCOMPARE(entries.size(), 5);
 
@@ -231,7 +231,7 @@ private Q_SLOTS:
     void badMetadataIsFound()
     {
         const QList<Problem> problems = checkMetadata(applet(QStringLiteral("badmeta")));
-        QVERIFY2(mentions(problems, QStringLiteral("org.raye.fixture.other")), qPrintable(describe(problems)));
+        QVERIFY2(mentions(problems, QStringLiteral("org.slate.fixture.other")), qPrintable(describe(problems)));
         for (const QString &key : {QStringLiteral("Name[fr]"),
                                    QStringLiteral("Description[fr]"),
                                    QStringLiteral("Icon"),
@@ -258,7 +258,7 @@ private Q_SLOTS:
         QVERIFY(QDir().mkpath(path + QStringLiteral("/contents/ui")));
         QFile::copy(applet(QStringLiteral("good")) + QStringLiteral("/metadata.json"), path + QStringLiteral("/metadata.json"));
         QFile::copy(applet(QStringLiteral("good")) + QStringLiteral("/contents/ui/main.qml"), path + QStringLiteral("/contents/ui/main.qml"));
-        QVERIFY(mentions(checkMetadata(path), QStringLiteral("org.raye.")));
+        QVERIFY(mentions(checkMetadata(path), QStringLiteral("org.slate.")));
 
         QFile broken(path + QStringLiteral("/metadata.json"));
         QVERIFY(broken.open(QIODevice::WriteOnly | QIODevice::Truncate));
@@ -271,7 +271,7 @@ private Q_SLOTS:
     {
         QTemporaryDir dir;
         QVERIFY(dir.isValid());
-        const QString path = dir.path() + QStringLiteral("/org.raye.fixture.good");
+        const QString path = dir.path() + QStringLiteral("/org.slate.fixture.good");
         QVERIFY(QDir().mkpath(path));
         QVERIFY(QFile::copy(applet(QStringLiteral("good")) + QStringLiteral("/metadata.json"), path + QStringLiteral("/metadata.json")));
         QFile cmake(path + QStringLiteral("/CMakeLists.txt"));
@@ -286,7 +286,7 @@ private Q_SLOTS:
         QVERIFY(meta.open(QIODevice::ReadOnly));
         QByteArray json = meta.readAll();
         meta.close();
-        json.replace("\"Id\": \"org.raye.fixture.good\",", "");
+        json.replace("\"Id\": \"org.slate.fixture.good\",", "");
         QVERIFY(meta.open(QIODevice::WriteOnly | QIODevice::Truncate));
         meta.write(json);
         meta.close();
@@ -319,7 +319,7 @@ private Q_SLOTS:
         QVERIFY(mentions(problems, QStringLiteral("plasma_applet_other"), 8));
         QVERIFY(mentions(problems, QStringLiteral("not translated"), 9));
         QVERIFY(mentions(problems, QStringLiteral("fuzzy"), 10));
-        QVERIFY(mentions(problems, QStringLiteral("raye_shell_nopo.po"), 11));
+        QVERIFY(mentions(problems, QStringLiteral("slate_shell_nopo.po"), 11));
         for (const Problem &p : problems) {
             QCOMPARE(p.file, QStringLiteral("contents/ui/main.qml"));
         }
@@ -329,14 +329,14 @@ private Q_SLOTS:
     {
         QTemporaryDir dir;
         QVERIFY(dir.isValid());
-        const QString path = dir.path() + QStringLiteral("/org.raye.fixture.args");
+        const QString path = dir.path() + QStringLiteral("/org.slate.fixture.args");
         QVERIFY(QDir().mkpath(path + QStringLiteral("/contents/ui")));
         QVERIFY(QDir().mkpath(dir.path() + QStringLiteral("/po/fr")));
         QFile qml(path + QStringLiteral("/contents/ui/main.qml"));
         QVERIFY(qml.open(QIODevice::WriteOnly));
-        qml.write("import QtQuick\nText { text: i18nd(\"raye_shell_args\", \"%1 of %2\", a, b) + i18nd(\"raye_shell_args\", \"Fine %1\", a) }\n");
+        qml.write("import QtQuick\nText { text: i18nd(\"slate_shell_args\", \"%1 of %2\", a, b) + i18nd(\"slate_shell_args\", \"Fine %1\", a) }\n");
         qml.close();
-        QFile po(dir.path() + QStringLiteral("/po/fr/raye_shell_args.po"));
+        QFile po(dir.path() + QStringLiteral("/po/fr/slate_shell_args.po"));
         QVERIFY(po.open(QIODevice::WriteOnly));
         po.write("msgid \"%1 of %2\"\nmsgstr \"%1 sur %3\"\n\nmsgid \"Fine %1\"\nmsgstr \"Bien %1\"\n");
         po.close();
@@ -358,7 +358,7 @@ private Q_SLOTS:
         QTest::addColumn<QString>("log");
         QTest::addColumn<int>("expected");
 
-        const QString url = QStringLiteral("file:///x/plasma/plasmoids/org.raye.demo/contents/ui/main.qml");
+        const QString url = QStringLiteral("file:///x/plasma/plasmoids/org.slate.demo/contents/ui/main.qml");
         QTest::newRow("clean") << QStringLiteral(
             "Loading default layout\nkf.windowsystem: Could not find any platform plugin\nqml: 0\n"
             "This plugin does not support propagateSizeHints()\n") << 0;
@@ -366,34 +366,34 @@ private Q_SLOTS:
         QTest::newRow("same error twice counts once") << QString(url + QStringLiteral(":6: TypeError: x\n") + url + QStringLiteral(":6: TypeError: x\n")) << 1;
         QTest::newRow("load error") << QStringLiteral(
             "QQmlComponent: Component is not ready\n"
-            "kf.plasma.quick: error when loading applet \"org.raye.demo\" QList(\"file:///x/main.qml:9:1: Expected token `}'\")\n") << 1;
+            "kf.plasma.quick: error when loading applet \"org.slate.demo\" QList(\"file:///x/main.qml:9:1: Expected token `}'\")\n") << 1;
         QTest::newRow("missing package") << QStringLiteral(
-            "kf.plasma.quick: error when loading applet \"org.raye.demo\" QList(\"Error loading Applet: package org.raye.demo does not exist.\")\n") << 1;
+            "kf.plasma.quick: error when loading applet \"org.slate.demo\" QList(\"Error loading Applet: package org.slate.demo does not exist.\")\n") << 1;
         QTest::newRow("missing main script") << QStringLiteral(
-            "kf.package: Could not find required file \"mainscript\" for package \"/x/plasma/plasmoids/org.raye.demo/\" should be QList(\"ui/main.qml\")\n") << 1;
+            "kf.package: Could not find required file \"mainscript\" for package \"/x/plasma/plasmoids/org.slate.demo/\" should be QList(\"ui/main.qml\")\n") << 1;
         QTest::newRow("compiled applet in qrc") << QStringLiteral(
-            "qrc:/qt/qml/plasma/applet/org/raye/demo/main.qml:12:5: Unable to assign [undefined] to int\n") << 1;
+            "qrc:/qt/qml/plasma/applet/org/slate/demo/main.qml:12:5: Unable to assign [undefined] to int\n") << 1;
         QTest::newRow("binding loop") << QString(url + QStringLiteral(":20:9: QML Item: Binding loop detected for property \"width\"\n")) << 1;
         QTest::newRow("other applet is not ours") << QStringLiteral(
             "file:///usr/share/plasma/plasmoids/org.kde.plasma.clock/contents/ui/main.qml:3: TypeError: y\n"
-            "kf.plasma.quick: error when loading applet \"org.raye.demotwo\" QList(\"bad\")\n") << 0;
+            "kf.plasma.quick: error when loading applet \"org.slate.demotwo\" QList(\"bad\")\n") << 0;
         QTest::newRow("stock module warning about us") << QStringLiteral(
-            "file:///usr/lib/qt6/qml/org/kde/plasma/components/Label.qml:4: TypeError: from org.raye.demo\n") << 0;
+            "file:///usr/lib/qt6/qml/org/kde/plasma/components/Label.qml:4: TypeError: from org.slate.demo\n") << 0;
     }
 
     void runLogClassification()
     {
         QFETCH(QString, log);
         QFETCH(int, expected);
-        const QList<Problem> problems = classifyRunLog(log, QStringLiteral("org.raye.demo"));
+        const QList<Problem> problems = classifyRunLog(log, QStringLiteral("org.slate.demo"));
         QVERIFY2(problems.size() == expected, qPrintable(describe(problems)));
     }
 
     void runLogKeepsTheLine()
     {
         const QList<Problem> problems = classifyRunLog(
-            QStringLiteral("file:///x/plasma/plasmoids/org.raye.demo/contents/ui/Item.qml:14:3: ReferenceError: a is not defined\n"),
-            QStringLiteral("org.raye.demo"));
+            QStringLiteral("file:///x/plasma/plasmoids/org.slate.demo/contents/ui/Item.qml:14:3: ReferenceError: a is not defined\n"),
+            QStringLiteral("org.slate.demo"));
         QCOMPARE(problems.size(), 1);
         QCOMPARE(problems[0].file, QStringLiteral("contents/ui/Item.qml"));
         QCOMPARE(problems[0].line, 14);
@@ -403,25 +403,25 @@ private Q_SLOTS:
 
     void realRunOfGoodIsClean()
     {
-        const RunResult result = runApplet(QStringLiteral("org.raye.fixture.good"), fixtureRun());
+        const RunResult result = runApplet(QStringLiteral("org.slate.fixture.good"), fixtureRun());
         QVERIFY2(result.started, qPrintable(result.log));
-        const QList<Problem> problems = checkRun(result, QStringLiteral("org.raye.fixture.good"));
+        const QList<Problem> problems = checkRun(result, QStringLiteral("org.slate.fixture.good"));
         QVERIFY2(problems.isEmpty(), qPrintable(describe(problems) + QStringLiteral("\n--- log:\n") + result.log));
     }
 
     void realRunFindsTheRuntimeError()
     {
-        const RunResult result = runApplet(QStringLiteral("org.raye.fixture.runtimebad"), fixtureRun());
+        const RunResult result = runApplet(QStringLiteral("org.slate.fixture.runtimebad"), fixtureRun());
         QVERIFY2(result.started, qPrintable(result.log));
-        const QList<Problem> problems = checkRun(result, QStringLiteral("org.raye.fixture.runtimebad"));
+        const QList<Problem> problems = checkRun(result, QStringLiteral("org.slate.fixture.runtimebad"));
         QVERIFY2(mentions(problems, QStringLiteral("missingThing"), 6), qPrintable(result.log));
     }
 
     void realRunFindsAMissingApplet()
     {
-        const RunResult result = runApplet(QStringLiteral("org.raye.fixture.nothere"), fixtureRun());
+        const RunResult result = runApplet(QStringLiteral("org.slate.fixture.nothere"), fixtureRun());
         QVERIFY2(result.started, qPrintable(result.log));
-        QVERIFY2(!checkRun(result, QStringLiteral("org.raye.fixture.nothere")).isEmpty(), qPrintable(result.log));
+        QVERIFY2(!checkRun(result, QStringLiteral("org.slate.fixture.nothere")).isEmpty(), qPrintable(result.log));
     }
 
     void earlyExitIsAProblem()
@@ -430,7 +430,7 @@ private Q_SLOTS:
         result.started = true;
         result.exitedEarly = true;
         result.exitCode = 11;
-        QVERIFY(mentions(checkRun(result, QStringLiteral("org.raye.demo")), QStringLiteral("stopped")));
+        QVERIFY(mentions(checkRun(result, QStringLiteral("org.slate.demo")), QStringLiteral("stopped")));
     }
 };
 

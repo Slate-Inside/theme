@@ -49,32 +49,32 @@ class TestViews : public QObject
     }
 
 private Q_SLOTS:
-    // org.raye.clock is a compiled applet: its QML lives in the plugin, not
-    // under plasma/plasmoids, so raye-hyprland installs a copy of its views
-    // in raye/hyprland/views. Without that copy the Hyprland taskbar had no
+    // org.slate.clock is a compiled applet: its QML lives in the plugin, not
+    // under plasma/plasmoids, so slate-hyprland installs a copy of its views
+    // in slate/hyprland/views. Without that copy the Hyprland taskbar had no
     // clock, and the clock's centre and toasts never showed either.
     void viewsOfACompiledApplet()
     {
         const QString data = m_dir.filePath(QStringLiteral("data"));
         const QString home = m_dir.filePath(QStringLiteral("home"));
         QDir().mkpath(home);
-        qunsetenv("RAYE_PLASMOIDS_DIR");
+        qunsetenv("SLATE_PLASMOIDS_DIR");
         qputenv("XDG_DATA_HOME", home.toUtf8());
         qputenv("XDG_DATA_DIRS", data.toUtf8());
         Views views;
         const QString file = QStringLiteral("ClockButton.qml");
-        QVERIFY(views.url(QStringLiteral("org.raye.clock"), file).isEmpty());
+        QVERIFY(views.url(QStringLiteral("org.slate.clock"), file).isEmpty());
 
-        const QString copy = data + QStringLiteral("/raye/hyprland/views/org.raye.clock/contents/ui/") + file;
+        const QString copy = data + QStringLiteral("/slate/hyprland/views/org.slate.clock/contents/ui/") + file;
         touch(copy);
-        QCOMPARE(views.url(QStringLiteral("org.raye.clock"), file), QUrl::fromLocalFile(copy));
+        QCOMPARE(views.url(QStringLiteral("org.slate.clock"), file), QUrl::fromLocalFile(copy));
         // a file the copy does not have is still empty
-        QVERIFY(views.url(QStringLiteral("org.raye.clock"), QStringLiteral("Nope.qml")).isEmpty());
+        QVERIFY(views.url(QStringLiteral("org.slate.clock"), QStringLiteral("Nope.qml")).isEmpty());
 
         // an applet installed as a package wins over the copy
-        const QString package = data + QStringLiteral("/plasma/plasmoids/org.raye.clock/contents/ui/") + file;
+        const QString package = data + QStringLiteral("/plasma/plasmoids/org.slate.clock/contents/ui/") + file;
         touch(package);
-        QCOMPARE(views.url(QStringLiteral("org.raye.clock"), file), QUrl::fromLocalFile(package));
+        QCOMPARE(views.url(QStringLiteral("org.slate.clock"), file), QUrl::fromLocalFile(package));
     }
 
     void imageOfTheFirstScreen()
@@ -82,7 +82,7 @@ private Q_SLOTS:
         const QString first = write(QStringLiteral("first.jpg"), "x");
         const QString second = write(QStringLiteral("second.jpg"), "x");
         const QString rc = write(QStringLiteral("a"),
-            "[Containments][2]\nformfactor=2\nlastScreen=0\nplugin=org.raye.panel\nwallpaperplugin=org.kde.image\n\n"
+            "[Containments][2]\nformfactor=2\nlastScreen=0\nplugin=org.slate.panel\nwallpaperplugin=org.kde.image\n\n"
             "[Containments][7]\nformfactor=0\nlastScreen=1\nwallpaperplugin=org.kde.image\n\n"
             "[Containments][7][Wallpaper][org.kde.image][General]\nImage=file://" + second.toUtf8() + "\n\n"
             "[Containments][9]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.kde.image\n\n"
@@ -112,7 +112,7 @@ private Q_SLOTS:
     {
         const QString rc = write(QStringLiteral("c"),
             "[Containments][1]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.kde.color\n\n"
-            "[Containments][1][Wallpaper][org.kde.color][General]\nColor=26,16,40\n");
+            "[Containments][1][Wallpaper][org.kde.color][General]\nColor=20,21,22\n");
         const QVariantMap b = Views::readBackground(rc, 0, QSize(1920, 1080));
         QCOMPARE(b.value(QStringLiteral("color")).value<QColor>(), QColor(26, 16, 40));
         QVERIFY(b.value(QStringLiteral("source")).toUrl().isEmpty());
@@ -121,11 +121,11 @@ private Q_SLOTS:
     void nothingToFollow()
     {
         // no file, another kind of wallpaper, a picture that is gone: the
-        // caller keeps the Raye one
+        // caller keeps the Slate one
         QVERIFY(Views::readBackground(m_dir.filePath(QStringLiteral("none")), 0, QSize(1920, 1080)).isEmpty());
         const QString rc = write(QStringLiteral("d"),
-            "[Containments][1]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.raye.animated\n\n"
-            "[Containments][1][Wallpaper][org.raye.animated][General]\nSource=file:///a.mp4\n");
+            "[Containments][1]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.slate.animated\n\n"
+            "[Containments][1][Wallpaper][org.slate.animated][General]\nSource=file:///a.mp4\n");
         QVERIFY(Views::readBackground(rc, 0, QSize(1920, 1080)).isEmpty());
         const QString gone = write(QStringLiteral("e"),
             "[Containments][1]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.kde.image\n\n"

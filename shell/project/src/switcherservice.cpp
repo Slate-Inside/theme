@@ -22,23 +22,23 @@ constexpr int s_lifetimeMs = 2000;
 // with it, two seconds later.
 void SwitcherService::showActionSelector()
 {
-    const KService::Ptr panel = KService::serviceByDesktopName(QStringLiteral("org.raye.project"));
+    const KService::Ptr panel = KService::serviceByDesktopName(QStringLiteral("org.slate.project"));
     if (!panel) {
-        qWarning() << "raye-project: org.raye.project.desktop is missing";
+        qWarning() << "slate-project: org.slate.project.desktop is missing";
         return;
     }
     auto *job = new KIO::ApplicationLauncherJob(panel);
     connect(job, &KJob::result, this, [](KJob *done) {
         if (done->error())
-            qWarning() << "raye-project: could not open the panel:" << done->errorString();
+            qWarning() << "slate-project: could not open the panel:" << done->errorString();
     });
     job->start();
 }
 
 void SwitcherService::hideOsd()
 {
-    QDBusConnection::sessionBus().call(QDBusMessage::createMethodCall(QStringLiteral("org.raye.Project"), QStringLiteral("/Project"),
-                                                                      QStringLiteral("org.raye.Project"), QStringLiteral("dismiss")),
+    QDBusConnection::sessionBus().call(QDBusMessage::createMethodCall(QStringLiteral("org.slate.Project"), QStringLiteral("/Project"),
+                                                                      QStringLiteral("org.slate.Project"), QStringLiteral("dismiss")),
                                        QDBus::NoBlock);
 }
 
@@ -46,7 +46,7 @@ int runSwitcherService(QCoreApplication &app)
 {
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.isConnected() || !bus.registerService(s_service)) {
-        qWarning() << "raye-project: could not take" << s_service;
+        qWarning() << "slate-project: could not take" << s_service;
         return 1;
     }
     SwitcherService service;

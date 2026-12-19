@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Draws the Raye wallpapers into wallpaper/<Package>/contents/images:
+# Draws the Slate wallpapers into wallpaper/<Package>/contents/images:
 #
 #   python3 art/wallpapers.py            every wallpaper, 3840x2160 + 1920x1080
 #   python3 art/wallpapers.py strata     one of them
@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOKENS = os.path.join(ROOT, "tokens", "raye-tokens.json")
+TOKENS = os.path.join(ROOT, "tokens", "slate-tokens.json")
 OUT = os.path.join(ROOT, "wallpaper")
 
 with open(TOKENS, encoding="utf-8") as fh:
@@ -98,12 +98,12 @@ def contour_mask(f, step, width_px):
 
 def strata(w, h, t=0.0, grain=1.6):
     """Night contour lines, one of them in the accent."""
-    base = vertical(w, h, [(0, rgb("#16151B")), (1, rgb("#0F0E12"))])
+    base = vertical(w, h, [(0, rgb("#151616")), (1, rgb("#0E0F0F"))])
     f = field(w, h, t)
     step = 0.055
     m, band = contour_mask(f, step, 1.1 * w / 1920)
     a = np.asarray(base, np.float32)
-    line = np.array(rgb("#34323C"), np.float32)
+    line = np.array(rgb("#333334"), np.float32)
     a = a * (1 - m[..., None] * 0.9) + line * (m[..., None] * 0.9)
     # one line, about two fifths down, carries the violet
     target = np.floor(np.median(f[int(h * 0.42), :]) / step)
@@ -149,13 +149,13 @@ def layered(w, h, layers, sky, t=0.0, shadow=0.0, ss=2, grain=1.4, seed=5):
 
 def paper(w, h, t=0.0, grain=1.2, ss=2):
     """Light: cut paper in cool greys, the front sheet a pale lilac."""
-    sky = vertical(w, h, [(0, rgb("#FAFAFB")), (1, rgb("#ECEBEF"))])
+    sky = vertical(w, h, [(0, rgb("#FAFAFA")), (1, rgb("#EBECEC"))])
     layers = [
-        (rgb("#E4E3E8"), 0.30, 0.050, 1.0, 0.3, 0.30),
-        (rgb("#D9D8DF"), 0.44, 0.060, 1.2, 2.1, 0.25),
-        (rgb("#CDCBD4"), 0.58, 0.055, 0.8, 4.0, 0.35),
-        (rgb("#E8E1F7"), 0.72, 0.050, 1.1, 1.0, 0.20),
-        (rgb("#F7F6F9"), 0.86, 0.040, 0.9, 5.2, 0.30),
+        (rgb("#E3E4E4"), 0.30, 0.050, 1.0, 0.3, 0.30),
+        (rgb("#D8D9D9"), 0.44, 0.060, 1.2, 2.1, 0.25),
+        (rgb("#CCCCCD"), 0.58, 0.055, 0.8, 4.0, 0.35),
+        (rgb("#E3E4E7"), 0.72, 0.050, 1.1, 1.0, 0.20),
+        (rgb("#F6F6F6"), 0.86, 0.040, 0.9, 5.2, 0.30),
     ]
     return layered(w, h, layers, sky, t, shadow=0.22, ss=ss, grain=grain, seed=21)
 
@@ -191,7 +191,7 @@ def ridge(w, h, grain=1.8):
         d.ellipse((x - s, y - s, x + s, y + s), fill=(v, v, min(255, v + 12)))
     r = 0.035 * h
     cx, cy = 0.26 * w, 0.22 * h
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=rgb("#E7E6EC"))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=rgb("#E6E7E7"))
     d.ellipse((cx - r + 0.35 * r, cy - r - 0.15 * r, cx + r + 0.35 * r, cy + r - 0.15 * r), fill=rgb("#10111A"))
     rng2 = np.random.default_rng(43)
 
@@ -214,15 +214,15 @@ def ridge(w, h, grain=1.8):
 def lumen(w, h, grain=1.4):
     """Light: soft paper with one big ring, slightly off-centre, and a
     single short accent arc on it."""
-    img = vertical(w, h, [(0, rgb("#F7F7F9")), (1, rgb("#EDECF0"))])
+    img = vertical(w, h, [(0, rgb("#F7F7F7")), (1, rgb("#ECEDED"))])
     ss = 2
     big = img.resize((w * ss, h * ss), Image.BICUBIC)
     d = ImageDraw.Draw(big)
     cx, cy, r = 0.62 * w * ss, 0.48 * h * ss, 0.30 * h * ss
     lw = max(2, round(0.006 * h * ss))
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=rgb("#D7D5DD"), width=lw)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=rgb("#D6D6D7"), width=lw)
     r2 = r * 0.72
-    d.ellipse((cx - r2, cy - r2, cx + r2, cy + r2), outline=rgb("#E3E1E8"), width=max(1, lw // 2))
+    d.ellipse((cx - r2, cy - r2, cx + r2, cy + r2), outline=rgb("#E2E2E3"), width=max(1, lw // 2))
     d.arc((cx - r, cy - r, cx + r, cy + r), start=200, end=242, fill=rgb(VIOLET), width=lw)
     img = big.resize((w, h), Image.LANCZOS)
     return finish(img, grain, seed=51)
@@ -232,7 +232,7 @@ def logo_outline(height, line, base_colour, colour):
     """The cut-triangle logo drawn as a thin line, height px tall: the edge
     of each of its four pieces, the base piece in base_colour. Returns an
     RGBA picture the size of the logo and its line."""
-    src = Image.open(os.path.join(ROOT, "art", "logo", "raye-logo-source.png")).convert("RGBA")
+    src = Image.open(os.path.join(ROOT, "art", "logo", "slate-logo-source.png")).convert("RGBA")
     alpha = src.getchannel("A")
     src = src.crop(alpha.point(lambda a: 255 if a > 8 else 0).getbbox())
     k = height / src.height
@@ -262,15 +262,15 @@ def logo_outline(height, line, base_colour, colour):
 
 
 def night(w, h, grain=1.8):
-    """The default: graphite, the Raye logo (the cut triangle) drawn large
+    """The default: graphite, the Slate logo (the cut triangle) drawn large
     and thin on the right, the edge of its base piece in violet."""
-    img = vertical(w, h, [(0, rgb("#17161C")), (1, rgb("#0F0E12"))])
+    img = vertical(w, h, [(0, rgb("#161717")), (1, rgb("#0E0F0F"))])
     ss = 2
     big = img.resize((w * ss, h * ss), Image.BICUBIC).convert("RGBA")
     W, H = w * ss, h * ss
     lw = max(2, round(0.0026 * H))
     cx, cy = 0.64 * W, 0.50 * H
-    mark = logo_outline(0.58 * H, lw, rgb(VIOLET), rgb("#3A3941"))
+    mark = logo_outline(0.58 * H, lw, rgb(VIOLET), rgb("#3A3A3B"))
     big.alpha_composite(mark, (round(cx - mark.width / 2), round(cy - mark.height / 2)))
     img = big.convert("RGB").resize((w, h), Image.LANCZOS)
     return finish(vignette(img, 0.30), grain, seed=61)
@@ -280,12 +280,12 @@ def night(w, h, grain=1.8):
 
 # folder: (Name, Name[fr], draw)
 WALLPAPERS = {
-    "Raye": ("Raye Night", "Raye Nuit", night),
-    "Raye-Strata": ("Strata", "Strates", strata),
-    "Raye-Ridge": ("Ridge", "Crêtes", ridge),
-    "Raye-Paper": ("Paper", "Papier", paper),
-    "Raye-Dune": ("Dune", "Dune", dune),
-    "Raye-Lumen": ("Lumen", "Lumen", lumen),
+    "Slate": ("Slate Night", "Slate Nuit", night),
+    "Slate-Strata": ("Strata", "Strates", strata),
+    "Slate-Ridge": ("Ridge", "Crêtes", ridge),
+    "Slate-Paper": ("Paper", "Papier", paper),
+    "Slate-Dune": ("Dune", "Dune", dune),
+    "Slate-Lumen": ("Lumen", "Lumen", lumen),
 }
 SIZES = ((3840, 2160), (1920, 1080))
 
@@ -304,7 +304,7 @@ def write(folder):
     name, name_fr, draw = WALLPAPERS[folder]
     d = os.path.join(OUT, folder, "contents", "images")
     os.makedirs(d, exist_ok=True)
-    if folder == "Raye":
+    if folder == "Slate":
         # the sign-in and lock screens name these two files; drawn without
         # grain the PNG stays small
         big = draw(*SIZES[0], grain=0)

@@ -1,7 +1,7 @@
 // A small drawing of what a choice does: two screens side by side, lit or
-// dark. Drawn here so it follows the accent, and it is Raye's own.
+// dark. Drawn here so it follows the accent, and it is Slate's own.
 import QtQuick
-import org.raye.shell
+import org.slate.shell
 
 Item {
     id: glyph

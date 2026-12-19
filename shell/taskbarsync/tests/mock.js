@@ -10,7 +10,7 @@ var __defaultBrowser = "firefox.desktop";
 var __apps = ["firefox.desktop", "org.kde.dolphin.desktop"];
 var screenCount = 1;
 var knownWidgetTypes = ["org.kde.plasma.kickoff", "org.kde.plasma.icontasks", "org.kde.plasma.systemtray",
-                        "org.kde.plasma.digitalclock", "org.raye.start", "org.raye.taskbar", "org.raye.clock"];
+                        "org.kde.plasma.digitalclock", "org.slate.start", "org.slate.taskbar", "org.slate.clock"];
 
 function print(text) { __printed.push(String(text)); }
 
@@ -174,15 +174,15 @@ function desktopById(id) {
     return null;
 }
 
-// the taskbar the Raye layout makes
+// the taskbar the Slate layout makes
 function __mainTaskbar(screen) {
     var p = __panel(screen === undefined ? 0 : screen);
     p.addWidget("org.kde.plasma.panelspacer");
     var start = p.addWidget("org.kde.plasma.kickoff");
-    start.set("General", "icon", "raye-eye");
+    start.set("General", "icon", "slate-eye");
     start.set("General", "favoritesPortedToKAstats", "true");
     var t = p.addWidget("org.kde.plasma.icontasks");
-    t.set("General", "launchers", "applications:org.kde.dolphin.desktop,preferred://browser,applications:org.raye.store.desktop");
+    t.set("General", "launchers", "applications:org.kde.dolphin.desktop,preferred://browser,applications:org.slate.store.desktop");
     t.set("General", "iconSpacing", "1");
     t.set("General", "maxStripes", "1");
     p.addWidget("org.kde.plasma.panelspacer");
@@ -198,13 +198,13 @@ function __mainTaskbar(screen) {
 }
 
 function __secondaries() {
-    return __panels.filter(function (p) { return p.get("Raye", "Role") == "secondary"; });
+    return __panels.filter(function (p) { return p.get("Slate", "Role") == "secondary"; });
 }
 
-// a secondary taskbar as raye-taskbar-sync makes it
+// a secondary taskbar as slate-taskbar-sync makes it
 function __secondary(screen) {
     var p = __panel(screen);
-    p.set("Raye", "Role", "secondary");
+    p.set("Slate", "Role", "secondary");
     var plugins = ["org.kde.plasma.panelspacer", "org.kde.plasma.kickoff", "org.kde.plasma.icontasks",
                    "org.kde.plasma.panelspacer", "org.kde.plasma.digitalclock", "org.kde.plasma.showdesktop"];
     for (var i = 0; i < plugins.length; ++i)
@@ -214,15 +214,15 @@ function __secondary(screen) {
 
 function __tasks(p) { return p.widgets("org.kde.plasma.icontasks")[0]; }
 
-// the Raye taskbar: Raye Start, the Raye task list, the tray, the Raye clock
-function __rayeTaskbar(screen) {
+// the Slate taskbar: Slate Start, the Slate task list, the tray, the Slate clock
+function __slateTaskbar(screen) {
     var p = __panel(screen === undefined ? 0 : screen);
-    p.addWidget("org.raye.start");
-    var t = p.addWidget("org.raye.taskbar");
+    p.addWidget("org.slate.start");
+    var t = p.addWidget("org.slate.taskbar");
     t.set("General", "rowWidth", "176");
     var tray = p.addWidget("org.kde.plasma.systemtray");
     tray.set("General", "extraItems", "org.kde.plasma.volume,org.kde.plasma.notifications,org.kde.plasma.battery");
-    p.addWidget("org.raye.clock");
+    p.addWidget("org.slate.clock");
     p.addWidget("org.kde.plasma.showdesktop");
     __log = [];
     return p;

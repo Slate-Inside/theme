@@ -1,9 +1,9 @@
 // The taskbar's tasks on Hyprland: the model and the controller TaskBar.qml
-// (from the Raye taskbar applet) works with, made from Hyprland's client
+// (from the Slate taskbar applet) works with, made from Hyprland's client
 // list instead of Plasma's tasks model. One per taskbar.
 import QtQuick
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 
 import "hyprlogic.js" as Logic
 

@@ -64,7 +64,7 @@ QString SchemeManager::installedColorsDir()
 
 QString SchemeManager::fileName(Scheme scheme)
 {
-    return scheme == Scheme::Day ? QStringLiteral("RayeDay.colors") : QStringLiteral("RayeNight.colors");
+    return scheme == Scheme::Day ? QStringLiteral("SlateDay.colors") : QStringLiteral("SlateNight.colors");
 }
 
 QString SchemeManager::colorsDir() const
@@ -134,7 +134,7 @@ QString pickStyle(const QString &requested, const QStringList &available)
     if (!requested.isEmpty()) {
         return find(requested);
     }
-    for (const auto *name : {"Raye", "Breeze", "Fusion"}) {
+    for (const auto *name : {"Slate", "Breeze", "Fusion"}) {
         const QString key = find(QLatin1String(name));
         if (!key.isEmpty()) {
             return key;
@@ -146,8 +146,8 @@ QString pickStyle(const QString &requested, const QStringList &available)
 QString pickIconTheme(Scheme scheme, const QStringList &installed)
 {
     const bool night = scheme == Scheme::Night;
-    const QStringList order = night ? QStringList{QStringLiteral("Raye-Dark"), QStringLiteral("breeze-dark")}
-                                    : QStringList{QStringLiteral("Raye"), QStringLiteral("breeze")};
+    const QStringList order = night ? QStringList{QStringLiteral("Slate-Dark"), QStringLiteral("breeze-dark")}
+                                    : QStringList{QStringLiteral("Slate"), QStringLiteral("breeze")};
     for (const QString &name : order) {
         if (installed.contains(name)) {
             return name;
@@ -174,6 +174,6 @@ QStringList installedIconThemes()
 
 QString findQmlImportDir(const QString &startDir)
 {
-    const QString root = walkUpFor(startDir, QStringLiteral("qml/org/raye/ui"));
+    const QString root = walkUpFor(startDir, QStringLiteral("qml/org/slate/ui"));
     return root.isEmpty() ? QString() : QDir(root).filePath(QStringLiteral("qml"));
 }

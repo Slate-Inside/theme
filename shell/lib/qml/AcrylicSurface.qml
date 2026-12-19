@@ -1,4 +1,4 @@
-// The Raye acrylic of a shell surface (Start, quick settings, menus,
+// The Slate acrylic of a shell surface (Start, quick settings, menus,
 // flyouts): the Night or Day tint over a blur of what lies behind the
 // window, a 1 px light line inside the edge and, on the surface that has
 // the focus, a faint violet rim. Without blur (turned off, or a
@@ -8,7 +8,7 @@
 //
 // Its shadow comes from the window around it (Plasma's dialog frame).
 import QtQuick
-import org.raye.shell
+import org.slate.shell
 
 Item {
     id: surface

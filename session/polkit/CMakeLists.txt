@@ -1,15 +1,15 @@
-# raye-polkit-agent: the Raye admin prompt.
+# slate-polkit-agent: the Slate admin prompt.
 #
 #   src/       the agent (polkit listener on libpolkit-agent-1, PAM conversation,
 #              app lookup)
 #   qml/       the prompt, built into the binary
 #   tests/     app lookup and request logic (QtTest), the prompt (QML test)
 #
-# The prompt draws with the sign-in module org.raye.signin of raye-theme;
+# The prompt draws with the sign-in module org.slate.signin of slate-theme;
 # the tests take it from ../../signin.
 
 cmake_minimum_required(VERSION 3.22)
-project(raye-polkit-agent LANGUAGES CXX)
+project(slate-polkit-agent LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -24,47 +24,47 @@ qt_standard_project_setup(REQUIRES 6.8)
 
 include(CTest)
 
-add_library(raye-polkit-core STATIC src/appinfo.cpp src/request.cpp)
-target_include_directories(raye-polkit-core PUBLIC src)
-target_link_libraries(raye-polkit-core PUBLIC Qt6::Core)
+add_library(slate-polkit-core STATIC src/appinfo.cpp src/request.cpp)
+target_include_directories(slate-polkit-core PUBLIC src)
+target_link_libraries(slate-polkit-core PUBLIC Qt6::Core)
 
 # the windows and the QML prompt, shared by the agent and the preview
-qt_add_library(raye-polkit-ui STATIC src/prompt.cpp src/iconprovider.h)
-qt_add_resources(raye-polkit-ui prompt
-    PREFIX /qt/qml/org/raye/polkitagent
+qt_add_library(slate-polkit-ui STATIC src/prompt.cpp src/iconprovider.h)
+qt_add_resources(slate-polkit-ui prompt
+    PREFIX /qt/qml/org/slate/polkitagent
     BASE qml
     FILES qml/Prompt.qml qml/PromptButton.qml
 )
-target_link_libraries(raye-polkit-ui PUBLIC
-    raye-polkit-core
+target_link_libraries(slate-polkit-ui PUBLIC
+    slate-polkit-core
     Qt6::DBus Qt6::Gui Qt6::Qml Qt6::Quick
     LayerShellQt::Interface
 )
 
-add_executable(raye-polkit-agent src/main.cpp src/listener.cpp)
-target_link_libraries(raye-polkit-agent PRIVATE raye-polkit-ui PkgConfig::POLKIT_AGENT)
+add_executable(slate-polkit-agent src/main.cpp src/listener.cpp)
+target_link_libraries(slate-polkit-agent PRIVATE slate-polkit-ui PkgConfig::POLKIT_AGENT)
 # glib's headers use "signals" as a name
-target_compile_definitions(raye-polkit-agent PRIVATE QT_NO_KEYWORDS QT_NO_CAST_FROM_ASCII)
+target_compile_definitions(slate-polkit-agent PRIVATE QT_NO_KEYWORDS QT_NO_CAST_FROM_ASCII)
 
-install(TARGETS raye-polkit-agent DESTINATION libexec)
-install(FILES raye-polkit-agent.service DESTINATION lib/systemd/user)
+install(TARGETS slate-polkit-agent DESTINATION libexec)
+install(FILES slate-polkit-agent.service DESTINATION lib/systemd/user)
 install(FILES plasma-polkit-agent.conf DESTINATION lib/systemd/user/plasma-polkit-agent.service.d
-        RENAME raye-polkit-agent.conf)
+        RENAME slate-polkit-agent.conf)
 install(FILES plasma-workspace.conf DESTINATION lib/systemd/user/plasma-workspace.target.d
-        RENAME raye-polkit-agent.conf)
+        RENAME slate-polkit-agent.conf)
 
 if(BUILD_TESTING)
     find_package(Qt6 REQUIRED COMPONENTS Test QuickTest)
 
     foreach(t appinfo request)
         add_executable(tst_${t} tests/tst_${t}.cpp)
-        target_link_libraries(tst_${t} PRIVATE raye-polkit-core Qt6::Test)
+        target_link_libraries(tst_${t} PRIVATE slate-polkit-core Qt6::Test)
         add_test(NAME ${t} COMMAND tst_${t})
     endforeach()
 
     # the real windows with a pretend PAM, to look at (not a test)
     add_executable(preview tests/preview.cpp)
-    target_link_libraries(preview PRIVATE raye-polkit-ui)
+    target_link_libraries(preview PRIVATE slate-polkit-ui)
 
     # the prompt, with a stand-in for the agent's objects
     # HINTS, not PATHS. CMake searches HINTS BEFORE the system PATH and
@@ -73,7 +73,7 @@ if(BUILD_TESTING)
     #   qmltestrunner: could not exec '/usr/lib/qt5/bin/qmltestrunner'
     # Measured 2026-11-06 in the resolute chroot. With PATHS this test was
     # one Qt 5 tool away from running the wrapper instead of the runner, on
-    # the very platform Raye is built on. qml/CMakeLists.txt already had it
+    # the very platform Slate is built on. qml/CMakeLists.txt already had it
     # right; this file was the odd one out.
     # REQUIRED, and `if(QMLTESTRUNNER)` is gone with it. Without REQUIRED
     # a missing runner left QMLTESTRUNNER as QMLTESTRUNNER-NOTFOUND, the

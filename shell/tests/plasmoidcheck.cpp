@@ -20,7 +20,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace RayeShellCheck
+namespace SlateShellCheck
 {
 
 QString Problem::toString() const
@@ -578,8 +578,8 @@ QList<Problem> checkMetadata(const QString &appletDir)
         problems << Problem{file, 0, message};
     };
 
-    if (!folder.startsWith(QLatin1String("org.raye."))) {
-        add(QStringLiteral("the folder %1 is not an org.raye.* name").arg(folder), QString());
+    if (!folder.startsWith(QLatin1String("org.slate."))) {
+        add(QStringLiteral("the folder %1 is not an org.slate.* name").arg(folder), QString());
     }
 
     bool ok = false;
@@ -660,7 +660,7 @@ QList<Problem> checkTranslations(const QString &appletDir, const QString &poDir,
         const QString source = readText(appletDir + QLatin1Char('/') + file);
 
         for (int line : scanQtTranslateCalls(source)) {
-            problems << Problem{file, line, QStringLiteral("qsTr() is not read by the shell's translations: use i18nd(\"raye_shell_<part>\", ...)")};
+            problems << Problem{file, line, QStringLiteral("qsTr() is not read by the shell's translations: use i18nd(\"slate_shell_<part>\", ...)")};
         }
 
         for (const I18nCall &call : scanI18nCalls(source)) {
@@ -668,15 +668,15 @@ QList<Problem> checkTranslations(const QString &appletDir, const QString &poDir,
                 problems << Problem{file, call.line, message};
             };
             if (!call.hasDomain) {
-                add(QStringLiteral("%1() has no domain: use the d form, i18nd(\"raye_shell_<part>\", ...)").arg(call.function));
+                add(QStringLiteral("%1() has no domain: use the d form, i18nd(\"slate_shell_<part>\", ...)").arg(call.function));
                 continue;
             }
             if (!call.domainLiteral) {
                 add(QStringLiteral("the domain of %1() is not a plain string").arg(call.function));
                 continue;
             }
-            if (!call.domain.startsWith(QLatin1String("raye_shell_"))) {
-                add(QStringLiteral("the domain \"%1\" is not one of the shell (raye_shell_<part>)").arg(call.domain));
+            if (!call.domain.startsWith(QLatin1String("slate_shell_"))) {
+                add(QStringLiteral("the domain \"%1\" is not one of the shell (slate_shell_<part>)").arg(call.domain));
                 continue;
             }
             if (!call.textLiteral) {
@@ -829,4 +829,4 @@ QList<Problem> checkApplet(const QString &appletDir, const QString &poDir, QQmlE
     return problems;
 }
 
-} // namespace RayeShellCheck
+} // namespace SlateShellCheck

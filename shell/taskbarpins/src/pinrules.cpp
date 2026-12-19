@@ -2,7 +2,7 @@
 
 #include "pinrules.h"
 
-namespace RayePins
+namespace SlatePins
 {
 
 Buttons buttonsFrom(const QString &value)
@@ -56,4 +56,4 @@ QHash<QString, QStringList> afterChange(const QList<Bar> &bars, const QString &c
     return out;
 }
 
-} // namespace RayePins
+} // namespace SlatePins

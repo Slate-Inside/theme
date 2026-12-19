@@ -53,7 +53,7 @@ public:
 
     // a rectangle with rounded corners as a region (whole pixels)
     static QRegion roundedRegion(const QRect &rect, qreal radius);
-    // kdeglobals [Raye] TransparencyEffects, true when not set
+    // kdeglobals [Slate] TransparencyEffects, true when not set
     static bool transparencyEffects(const KSharedConfig::Ptr &config);
 
 protected:

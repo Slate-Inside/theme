@@ -47,7 +47,7 @@ private:
     QTemporaryDir m_dir;
     QString file() const
     {
-        return m_dir.filePath(QStringLiteral("raye-inputpanelstaterc"));
+        return m_dir.filePath(QStringLiteral("slate-inputpanelstaterc"));
     }
 
 private Q_SLOTS:

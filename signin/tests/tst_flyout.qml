@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "Setup.js" as Setup
 
 TestCase {
@@ -13,13 +13,13 @@ TestCase {
     visible: true
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
         Strings.lang = "en"
     }
 
     function cleanup() {
-        RayePalette.highContrast = false
-        RayePalette.largerText = false
+        SlatePalette.highContrast = false
+        SlatePalette.largerText = false
     }
 
     Component {
@@ -119,11 +119,11 @@ TestCase {
         a.open()
         tryCompare(a, "opened", true)
         a.pick(2)
-        verify(RayePalette.highContrast)
+        verify(SlatePalette.highContrast)
         verify(a.visible)
         compare(a.rows[2].checked, true)
         a.pick(1)
-        verify(RayePalette.largerText)
+        verify(SlatePalette.largerText)
         var toggled = []
         bar.keyboardToggled.connect(function (on) { toggled.push(on) })
         a.pick(0)

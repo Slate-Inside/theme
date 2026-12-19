@@ -6,10 +6,10 @@
 //
 // states: lock, signin, typed, caps, error, message, welcome, power,
 // access, network, keyboard, passwordless, noaccounts, secondary,
-// highcontrast, desktops (two Raye desktops), desktopmenu (their flyout)
+// highcontrast, desktops (two Slate desktops), desktopmenu (their flyout)
 import QtQuick
 import QtQuick.Window
-import org.raye.signin
+import org.slate.signin
 
 Window {
     id: window
@@ -30,10 +30,10 @@ Window {
     Component.onCompleted: {
         if (args.length > 1)
             Strings.lang = args[1]
-        RayePalette.assets = Qt.resolvedUrl("../../assets/signin/")
-        RayePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Raye/contents/images/")
-        RayePalette.eye = Qt.resolvedUrl("../../assets/logo/raye-eye.png")
-        loader.setSource(Qt.resolvedUrl("../raye/Main.qml"), {
+        SlatePalette.assets = Qt.resolvedUrl("../../assets/signin/")
+        SlatePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Slate/contents/images/")
+        SlatePalette.eye = Qt.resolvedUrl("../../assets/logo/slate-eye.png")
+        loader.setSource(Qt.resolvedUrl("../slate/Main.qml"), {
             greeter: greeter,
             users: state === "noaccounts" ? null : (state === "passwordless" ? kiosk : users),
             keyboardModel: keyboardModel,
@@ -73,7 +73,7 @@ Window {
         id: desktops
         property int lastIndex: 1
         ListElement { file: "/usr/share/wayland-sessions/plasma.desktop"; name: "Plasma (Wayland)" }
-        ListElement { file: "/usr/share/wayland-sessions/raye-hyprland.desktop"; name: "Raye (Hyprland)" }
+        ListElement { file: "/usr/share/wayland-sessions/slate-hyprland.desktop"; name: "Slate (Hyprland)" }
     }
 
     ListModel {
@@ -98,7 +98,7 @@ Window {
         onLoaded: {
             item.forceActiveFocus()
             if (window.state === "highcontrast")
-                RayePalette.highContrast = true
+                SlatePalette.highContrast = true
             if (window.state !== "lock" && window.state !== "secondary")
                 Qt.callLater(window.go)
         }

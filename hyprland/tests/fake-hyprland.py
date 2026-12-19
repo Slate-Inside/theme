@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A stand-in for Hyprland's two sockets, to run raye-hypr-shell on another
+"""A stand-in for Hyprland's two sockets, to run slate-hypr-shell on another
 Wayland compositor (a headless one in the tests, for pictures):
 
     fake-hyprland.py DIR [clients.json]

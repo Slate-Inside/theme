@@ -32,10 +32,10 @@ private:
     {
         auto v = std::make_unique<View>();
         v->engine = std::make_unique<QQmlEngine>();
-        v->engine->addImportPath(QStringLiteral(RAYE_THEME_QML_DIR));
-        v->engine->addImportPath(QStringLiteral(RAYE_SHELL_QML_DIR));
+        v->engine->addImportPath(QStringLiteral(SLATE_THEME_QML_DIR));
+        v->engine->addImportPath(QStringLiteral(SLATE_SHELL_QML_DIR));
         KLocalization::setupLocalizedContext(v->engine.get());
-        QQmlComponent c(v->engine.get(), QUrl::fromLocalFile(QStringLiteral(RAYE_PROJECT_TESTS "/fixture.qml")));
+        QQmlComponent c(v->engine.get(), QUrl::fromLocalFile(QStringLiteral(SLATE_PROJECT_TESTS "/fixture.qml")));
         QObject *o = c.create(v->engine->rootContext());
         if (!o) {
             qWarning() << c.errors();
@@ -180,7 +180,7 @@ private Q_SLOTS:
     void itSpeaksInItsOwnWords()
     {
         for (const QString &f : {u"ProjectPanel.qml"_s, u"Main.qml"_s}) {
-            QFile file(QStringLiteral(RAYE_PROJECT_QML "/") + f);
+            QFile file(QStringLiteral(SLATE_PROJECT_QML "/") + f);
             QVERIFY(file.open(QIODevice::ReadOnly));
             const QString code = QString::fromUtf8(file.readAll());
             QVERIFY(!code.contains(u"Only use external"_s));

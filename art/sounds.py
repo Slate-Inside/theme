@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 #
-# Composes the Raye sound theme from code and writes it to sounds/raye:
+# Composes the Slate sound theme from code and writes it to sounds/slate:
 #
-#   sounds/raye/index.theme
-#   sounds/raye/stereo/<name>.oga      one file per sound
-#   sounds/raye/stereo/<alias>.oga     links to the file a name shares
+#   sounds/slate/index.theme
+#   sounds/slate/stereo/<name>.oga      one file per sound
+#   sounds/slate/stereo/<alias>.oga     links to the file a name shares
 #
 #   python3 art/sounds.py [--wav DIR]
 #
@@ -14,7 +14,7 @@
 #
 # Every sound is 48 kHz mono: a soft "glass" tone (sine with a short FM
 # shimmer on the attack) over a small marimba body, with a little room
-# around it. Raye's motif is the eye opening: E5, B5, G#5.
+# around it. Slate's motif is the eye opening: E5, B5, G#5.
 
 import argparse
 import os
@@ -27,7 +27,7 @@ import wave
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "sounds", "raye")
+OUT = os.path.join(ROOT, "sounds", "slate")
 RATE = 48000
 
 # the loudest sample of any sound, in dBFS; the spec says -6, the half
@@ -54,7 +54,7 @@ def _attack(t: np.ndarray, attack: float) -> np.ndarray:
 
 def glass(freq: float, length: float, decay: float) -> np.ndarray:
     """Sine with a second and third partial, and an FM shimmer that dies
-    within the first 60 ms: the "glass" part of the Raye timbre."""
+    within the first 60 ms: the "glass" part of the Slate timbre."""
     t = _t(length)
     index = 1.1 * np.exp(-t / 0.02)
     mod = index * np.sin(2 * np.pi * 3.5 * freq * t)
@@ -393,9 +393,9 @@ ALIASES = {
 
 INDEX = """\
 [Sound Theme]
-Name=Raye
-Comment=The sounds of Raye Linux
-Comment[fr]=Les sons de Raye Linux
+Name=Slate
+Comment=The sounds of SlateOS
+Comment[fr]=Les sons de SlateOS
 Inherits=freedesktop
 Directories=stereo
 Example=theme-demo
@@ -426,7 +426,7 @@ def encode(wav: str, oga: str) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Compose the Raye sound theme.")
+    ap = argparse.ArgumentParser(description="Compose the Slate sound theme.")
     ap.add_argument("--wav", help="also keep the WAV files in this folder")
     args = ap.parse_args()
     if not shutil.which("oggenc"):

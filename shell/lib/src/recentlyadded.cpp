@@ -72,7 +72,7 @@ RecentlyAddedModel::RecentlyAddedModel(QObject *parent)
     , m_apps(&RecentlyAddedModel::installedApps)
     , m_launches(&RecentlyAddedModel::launchedApps)
     , m_clock([] { return QDateTime::currentSecsSinceEpoch(); })
-    , m_storePath(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/raye/shell/apps-seen"_s)
+    , m_storePath(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + u"/slate/shell/apps-seen"_s)
 {
     m_later.setSingleShot(true);
     m_later.setInterval(0);

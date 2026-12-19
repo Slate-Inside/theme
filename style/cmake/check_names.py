@@ -3,10 +3,10 @@
 # SPDX-FileCopyrightText: 2026 techoraye
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Checks that the style tree only answers to Raye names: no Breeze
+# Checks that the style tree only answers to Slate names: no Breeze
 # plugin id, config file, namespace or translation domain left over,
-# so installing raye-style can never shadow or change Breeze, and the
-# ids other parts of Raye rely on are there.
+# so installing slate-style can never shadow or change Breeze, and the
+# ids other parts of Slate rely on are there.
 #
 #   python3 style/cmake/check_names.py style
 
@@ -24,7 +24,7 @@ KEPT = re.compile(r'"_breeze_[a-z_]+"')
 WORD = re.compile(r"breeze", re.IGNORECASE)
 
 # Comments say where the code comes from, which is allowed and useful;
-# only code has to be Raye-only. Strip them before looking.
+# only code has to be Slate-only. Strip them before looking.
 BLOCK = re.compile(r"/\*.*?\*/", re.DOTALL)
 MARKUP = re.compile(r"<!--.*?-->", re.DOTALL)
 HASH_SUFFIXES = (".txt", ".cmake", ".py", ".sh", ".po", ".kcfgc", ".themerc")
@@ -41,18 +41,18 @@ KCFG_GROUP = re.compile(r'<group\s+name="([^"]+)"')
 
 # (file, text that must be in it, what it is)
 REQUIRED = [
-    ("kstyle/raye.kcfg", '<kcfgfile name="rayerc"/>', "style config file rayerc"),
-    ("kstyle/raye.themerc", "WidgetStyle=Raye", "style name in raye.themerc"),
-    ("kstyle/raye.themerc", "ConfigPage=kstyle_config/rayestyleconfig",
+    ("kstyle/slate.kcfg", '<kcfgfile name="slaterc"/>', "style config file slaterc"),
+    ("kstyle/slate.themerc", "WidgetStyle=Slate", "style name in slate.themerc"),
+    ("kstyle/slate.themerc", "ConfigPage=kstyle_config/slatestyleconfig",
      "Configure button of the style KCM"),
-    ("kstyle/config/CMakeLists.txt", "raye_style_config", "translation domain raye_style_config"),
-    ("kdecoration/CMakeLists.txt", "OUTPUT_NAME org.raye.decoration", "decoration plugin id org.raye.decoration"),
-    ("kdecoration/CMakeLists.txt", '"raye_decoration"', "translation domain raye_decoration"),
-    ("kdecoration/rayesettingsdata.kcfg", '<kcfgfile name="rayerc"/>', "decoration config file rayerc"),
-    ("kdecoration/rayesettingsprovider.cpp", '"rayerc"', "decoration reads rayerc"),
-    ("kdecoration/config/rayeconfigwidget.cpp", '"rayerc"', "decoration KCM writes rayerc"),
-    ("po/fr/raye_decoration.po", "msgid", "French catalog raye_decoration"),
-    ("po/fr/raye_style_config.po", "msgid", "French catalog raye_style_config"),
+    ("kstyle/config/CMakeLists.txt", "slate_style_config", "translation domain slate_style_config"),
+    ("kdecoration/CMakeLists.txt", "OUTPUT_NAME org.slate.decoration", "decoration plugin id org.slate.decoration"),
+    ("kdecoration/CMakeLists.txt", '"slate_decoration"', "translation domain slate_decoration"),
+    ("kdecoration/slatesettingsdata.kcfg", '<kcfgfile name="slaterc"/>', "decoration config file slaterc"),
+    ("kdecoration/slatesettingsprovider.cpp", '"slaterc"', "decoration reads slaterc"),
+    ("kdecoration/config/slateconfigwidget.cpp", '"slaterc"', "decoration KCM writes slaterc"),
+    ("po/fr/slate_decoration.po", "msgid", "French catalog slate_decoration"),
+    ("po/fr/slate_style_config.po", "msgid", "French catalog slate_style_config"),
 ]
 
 
@@ -180,23 +180,23 @@ def problems(root, binary=None):
         if text is None or needle not in text:
             found.append("%s: missing %s" % (rel, what))
 
-    text = _read(root, "kstyle/raye.json")
+    text = _read(root, "kstyle/slate.json")
     try:
         keys = json.loads(text)["Keys"] if text else None
     except (ValueError, KeyError, TypeError):
         keys = None
-    if keys != ["Raye"]:
-        found.append("kstyle/raye.json: style key must be exactly [\"Raye\"], found %r" % (keys,))
+    if keys != ["Slate"]:
+        found.append("kstyle/slate.json: style key must be exactly [\"Slate\"], found %r" % (keys,))
 
-    text = _read(root, "kdecoration/raye.json")
+    text = _read(root, "kdecoration/slate.json")
     try:
         meta = json.loads(text) if text else {}
     except ValueError:
         meta = {}
-    if meta.get("KPlugin", {}).get("Name") != "Raye":
-        found.append("kdecoration/raye.json: decoration theme name must be Raye")
-    if meta.get("X-KDE-ConfigModule") != "kcm_rayedecoration":
-        found.append("kdecoration/raye.json: config module must be kcm_rayedecoration")
+    if meta.get("KPlugin", {}).get("Name") != "Slate":
+        found.append("kdecoration/slate.json: decoration theme name must be Slate")
+    if meta.get("X-KDE-ConfigModule") != "kcm_slatedecoration":
+        found.append("kdecoration/slate.json: config module must be kcm_slatedecoration")
     found.extend(_split_groups(root))
     return found
 

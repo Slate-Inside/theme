@@ -15,7 +15,7 @@
 #include <csignal>
 #include <unistd.h>
 
-namespace RayeShellCheck
+namespace SlateShellCheck
 {
 
 QList<Problem> classifyRunLog(const QString &log, const QString &id)
@@ -72,7 +72,7 @@ QList<Problem> classifyRunLog(const QString &log, const QString &id)
 RunResult runApplet(const QString &id, const RunOptions &options)
 {
     RunResult result;
-    QTemporaryDir tmp(QDir::tempPath() + QStringLiteral("/raye-shell-run-XXXXXX"));
+    QTemporaryDir tmp(QDir::tempPath() + QStringLiteral("/slate-shell-run-XXXXXX"));
     if (!tmp.isValid()) {
         result.log = QStringLiteral("cannot make a temporary folder");
         return result;
@@ -203,4 +203,4 @@ QList<Problem> checkRun(const RunResult &result, const QString &id)
     return problems;
 }
 
-} // namespace RayeShellCheck
+} // namespace SlateShellCheck

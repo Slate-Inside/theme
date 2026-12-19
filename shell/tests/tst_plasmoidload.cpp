@@ -12,27 +12,27 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace RayeShellCheck;
+using namespace SlateShellCheck;
 
 namespace
 {
 
 QStringList appletIds()
 {
-    QStringList ids = QStringLiteral(RAYE_SHELL_PLASMOID_IDS).split(QLatin1Char(','), Qt::SkipEmptyParts);
+    QStringList ids = QStringLiteral(SLATE_SHELL_PLASMOID_IDS).split(QLatin1Char(','), Qt::SkipEmptyParts);
     ids.sort();
     return ids;
 }
 
 QString appletDir(const QString &id)
 {
-    return QStringLiteral(RAYE_SHELL_PLASMOIDS_DIR "/") + id;
+    return QStringLiteral(SLATE_SHELL_PLASMOIDS_DIR "/") + id;
 }
 
 int runMilliseconds()
 {
     bool ok = false;
-    const int ms = qEnvironmentVariableIntValue("RAYE_SHELL_LOAD_MS", &ok);
+    const int ms = qEnvironmentVariableIntValue("SLATE_SHELL_LOAD_MS", &ok);
     return ok && ms > 0 ? ms : 4000;
 }
 
@@ -72,8 +72,8 @@ private Q_SLOTS:
             }
         }
         m_engine = new QQmlEngine(this);
-        m_engine->addImportPath(QStringLiteral(RAYE_THEME_QML_DIR));
-        m_engine->addImportPath(QStringLiteral(RAYE_SHELL_BUILD_DIR "/qml"));
+        m_engine->addImportPath(QStringLiteral(SLATE_THEME_QML_DIR));
+        m_engine->addImportPath(QStringLiteral(SLATE_SHELL_BUILD_DIR "/qml"));
     }
 
     void staticChecks_data()
@@ -87,7 +87,7 @@ private Q_SLOTS:
         if (id.isEmpty()) {
             QSKIP("shell/plasmoids has no applet yet");
         }
-        const QList<Problem> problems = checkApplet(appletDir(id), QStringLiteral(RAYE_SHELL_PO_DIR), m_engine);
+        const QList<Problem> problems = checkApplet(appletDir(id), QStringLiteral(SLATE_SHELL_PO_DIR), m_engine);
         QVERIFY2(problems.isEmpty(), qPrintable(QStringLiteral("\n") + describe(problems)));
     }
 
@@ -114,9 +114,9 @@ private Q_SLOTS:
         }
         RunOptions options;
         // the build folder holds the compiled translations (locale/)
-        options.dataDirs = {m_data.path(), QStringLiteral(RAYE_SHELL_BUILD_DIR)};
-        options.pluginDirs = {QStringLiteral(RAYE_SHELL_BUILD_DIR "/bin")};
-        options.qmlDirs = {QStringLiteral(RAYE_SHELL_BUILD_DIR "/qml"), QStringLiteral(RAYE_THEME_QML_DIR)};
+        options.dataDirs = {m_data.path(), QStringLiteral(SLATE_SHELL_BUILD_DIR)};
+        options.pluginDirs = {QStringLiteral(SLATE_SHELL_BUILD_DIR "/bin")};
+        options.qmlDirs = {QStringLiteral(SLATE_SHELL_BUILD_DIR "/qml"), QStringLiteral(SLATE_THEME_QML_DIR)};
         options.language = language;
         options.milliseconds = runMilliseconds();
 

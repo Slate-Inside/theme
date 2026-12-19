@@ -1,13 +1,13 @@
 # SPDX-FileCopyrightText: 2026 techoraye
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Raye widget style and window decoration. The code under kstyle/,
-# kdecoration/ and libraye-common/ starts from KDE Breeze (version in
+# Slate widget style and window decoration. The code under kstyle/,
+# kdecoration/ and libslate-common/ starts from KDE Breeze (version in
 # UPSTREAM); this file replaces Breeze's top level and builds only
 # those parts, for Qt 6.
 
 cmake_minimum_required(VERSION 3.16)
-project(raye-style LANGUAGES CXX)
+project(slate-style LANGUAGES CXX)
 
 set(KF6_MIN_VERSION "6.22.0")
 set(QT_MIN_VERSION "6.10.0")
@@ -43,7 +43,7 @@ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
     IconThemes
     KCMUtils
     WindowSystem)
-# Breeze can build without KStyle; Raye always ships with it so both
+# Breeze can build without KStyle; Slate always ships with it so both
 # behave the same in KDE applications.
 find_package(KF6FrameworkIntegration ${KF6_MIN_VERSION} REQUIRED CONFIG)
 find_package(KDecoration3 REQUIRED)
@@ -52,14 +52,14 @@ if(Qt6Quick_FOUND)
 endif()
 
 set(HAVE_QTDBUS ${Qt6DBus_FOUND})
-set(RAYE_HAVE_KSTYLE ${KF6FrameworkIntegration_FOUND})
-set(RAYE_HAVE_QTQUICK ${Qt6Quick_FOUND})
+set(SLATE_HAVE_KSTYLE ${KF6FrameworkIntegration_FOUND})
+set(SLATE_HAVE_QTQUICK ${Qt6Quick_FOUND})
 
 # https://bugreports.qt.io/browse/QTBUG-114706
 add_library(Qt::Core ALIAS Qt6::Core)
 add_library(Qt::Gui ALIAS Qt6::Gui)
 
-add_subdirectory(libraye-common)
+add_subdirectory(libslate-common)
 add_subdirectory(kstyle)
 add_subdirectory(kdecoration)
 
@@ -67,9 +67,9 @@ ki18n_install(po)
 
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
-    add_test(NAME raye-names
+    add_test(NAME slate-names
         COMMAND Python3::Interpreter -I ${CMAKE_CURRENT_SOURCE_DIR}/cmake/check_names.py ${CMAKE_CURRENT_SOURCE_DIR})
-    add_test(NAME raye-import-tools
+    add_test(NAME slate-import-tools
         COMMAND Python3::Interpreter -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/cmake -p "test_*.py")
     add_subdirectory(autotests)
 endif()

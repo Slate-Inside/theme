@@ -6,8 +6,8 @@
 # These keys are names, not settings, and Plasma answers a name it
 # cannot resolve by quietly using Breeze. config/kdeglobals says so
 # itself, about widgetStyle: "Plasma falls back to Breeze when the style
-# is not installed." A new account would then look almost right -- Raye
-# colours, Raye icons, Breeze buttons -- and nothing anywhere would say
+# is not installed." A new account would then look almost right -- Slate
+# colours, Slate icons, Breeze buttons -- and nothing anywhere would say
 # which half was missing. test_lookandfeel.py pins the VALUES of these
 # keys; this file asks whether the values point at anything.
 #
@@ -35,8 +35,8 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LNF = os.path.join(ROOT, "lookandfeel")
-PACKAGES = {"night": "org.raye.night.desktop", "day": "org.raye.day.desktop"}
-STYLE = "Raye"
+PACKAGES = {"night": "org.slate.night.desktop", "day": "org.slate.day.desktop"}
+STYLE = "Slate"
 
 
 def parse(path):
@@ -75,13 +75,13 @@ def installed_sources(package):
     return [line.split(" ")[0] for line in out.stdout.splitlines() if line.strip()]
 
 
-THEME_SOURCES = installed_sources("raye-theme")
+THEME_SOURCES = installed_sources("slate-theme")
 
 
 def install_patterns(package):
     """The patterns debian/<package>.install LISTS, resolved or not.
 
-    ⚠️ raye-style's list cannot be resolved the way raye-theme's can: its
+    ⚠️ slate-style's list cannot be resolved the way slate-theme's can: its
     files are built, so install-built finds them in debian/tmp during a
     package build and nowhere at all outside one. Resolving it here would
     return an empty list and any check built on it would pass for the one
@@ -100,7 +100,7 @@ def install_patterns(package):
     return out
 
 
-STYLE_PATTERNS = install_patterns("raye-style")
+STYLE_PATTERNS = install_patterns("slate-style")
 
 
 def rules_text():
@@ -122,7 +122,7 @@ def test_each_look_and_feel_name_is_a_package_that_ships(key, mode):
     with open(os.path.join(LNF, named, "metadata.json"), encoding="utf-8") as f:
         assert json.load(f)["KPlugin"]["Id"] == named
     assert "lookandfeel/" + named in THEME_SOURCES, (
-        "%s=%s, but debian/raye-theme.install does not install it" % (key, named))
+        "%s=%s, but debian/slate-theme.install does not install it" % (key, named))
 
 
 def test_the_splash_each_package_names_is_its_own_package():
@@ -135,7 +135,7 @@ def test_the_splash_each_package_names_is_its_own_package():
     assert "lookandfeel/" + named in THEME_SOURCES
 
 
-# --- widgetStyle=Raye ---------------------------------------------------
+# --- widgetStyle=Slate ---------------------------------------------------
 
 def test_the_widget_style_is_named_in_all_three_places():
     assert KDEGLOBALS["[KDE]"]["widgetStyle"] == STYLE
@@ -145,42 +145,42 @@ def test_the_widget_style_is_named_in_all_three_places():
 
 def test_the_widget_style_name_is_a_style_this_repository_declares():
     """QStyleFactory resolves widgetStyle by the plugin's Keys."""
-    with open(os.path.join(ROOT, "style", "kstyle", "raye.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "style", "kstyle", "slate.json"), encoding="utf-8") as f:
         assert STYLE in json.load(f)["Keys"]
     # the json is only read if the plugin names it
-    with open(os.path.join(ROOT, "style", "kstyle", "rayestyleplugin.h"), encoding="utf-8") as f:
-        assert 'FILE "raye.json"' in f.read()
+    with open(os.path.join(ROOT, "style", "kstyle", "slatestyleplugin.h"), encoding="utf-8") as f:
+        assert 'FILE "slate.json"' in f.read()
     # and Settings lists the style by its .themerc
-    themerc = parse(os.path.join(ROOT, "style", "kstyle", "raye.themerc"))
+    themerc = parse(os.path.join(ROOT, "style", "kstyle", "slate.themerc"))
     assert themerc["[KDE]"]["WidgetStyle"] == STYLE
     assert themerc["[Misc]"]["Name"] == STYLE
 
 
 def test_the_widget_style_ships():
     plugins = [s for s in STYLE_PATTERNS if "/plugins/styles/" in s]
-    assert plugins, ("debian/raye-style.install lists no Qt style: "
+    assert plugins, ("debian/slate-style.install lists no Qt style: "
                      "widgetStyle=%s would fall back to Breeze" % STYLE)
-    assert all(re.search(r"/raye[^/]*\.so$", s) for s in plugins), plugins
+    assert all(re.search(r"/slate[^/]*\.so$", s) for s in plugins), plugins
 
 
 def test_the_style_tree_is_built_and_must_produce_the_style():
-    """What turns raye-style's "? " patterns into real files.
+    """What turns slate-style's "? " patterns into real files.
 
-    Every line of debian/raye-style.install is optional, so an empty
-    raye-style is a valid package as far as dh_install is concerned. Two
-    things stop that: the style tree is in RAYE_TREES and not held back,
+    Every line of debian/slate-style.install is optional, so an empty
+    slate-style is a valid package as far as dh_install is concerned. Two
+    things stop that: the style tree is in SLATE_TREES and not held back,
     and override_dh_install then lists the two plugins, which fails the
     build when the tree produced neither.
     """
     rules = rules_text()
-    trees = re.search(r"^RAYE_TREES := (.*)$", rules, re.M)
-    assert trees, "RAYE_TREES is gone from debian/rules"
+    trees = re.search(r"^SLATE_TREES := (.*)$", rules, re.M)
+    assert trees, "SLATE_TREES is gone from debian/rules"
     assert "style" in trees.group(1).split(), trees.group(0)
-    held = re.search(r"^RAYE_TREES_NOT_READY \?= *(.*)$", rules, re.M)
+    held = re.search(r"^SLATE_TREES_NOT_READY \?= *(.*)$", rules, re.M)
     assert held and "style" not in held.group(1).split(), held.group(0)
     body = rules.partition("override_dh_install:")[2].partition("\noverride_")[0]
-    assert "plugins/styles/raye*.so" in body, body
-    assert "org.raye.decoration.so" in body, body
+    assert "plugins/styles/slate*.so" in body, body
+    assert "org.slate.decoration.so" in body, body
 
 
 def test_the_decoration_library_each_package_names_ships():
@@ -220,18 +220,18 @@ def binary_packages():
     return out
 
 
-def test_raye_theme_cannot_be_installed_without_the_raye_style():
-    """config/kdeglobals ships with raye-theme; the style ships elsewhere.
+def test_slate_theme_cannot_be_installed_without_the_slate_style():
+    """config/kdeglobals ships with slate-theme; the style ships elsewhere.
 
-    ⚠️ Nothing warns when the two come apart. raye-theme writes
-    widgetStyle=Raye for every account; the plugin that answers that name
-    is in raye-style, a different binary package. Reached today through
-    raye-shell. Drop that link and every Raye desktop silently draws its
+    ⚠️ Nothing warns when the two come apart. slate-theme writes
+    widgetStyle=Slate for every account; the plugin that answers that name
+    is in slate-style, a different binary package. Reached today through
+    slate-shell. Drop that link and every Slate desktop silently draws its
     buttons with Breeze.
     """
     control = binary_packages()
-    assert "raye-theme" in control and "raye-style" in control
-    seen, queue = set(), ["raye-theme"]
+    assert "slate-theme" in control and "slate-style" in control
+    seen, queue = set(), ["slate-theme"]
     while queue:
         package = queue.pop()
         for dep in control.get(package, []):
@@ -240,9 +240,9 @@ def test_raye_theme_cannot_be_installed_without_the_raye_style():
             seen.add(dep)
             if dep in control:
                 queue.append(dep)
-    assert "raye-style" in seen, (
-        "raye-theme no longer requires raye-style (reached: %s)"
-        % sorted(d for d in seen if d.startswith("raye-")))
+    assert "slate-style" in seen, (
+        "slate-theme no longer requires slate-style (reached: %s)"
+        % sorted(d for d in seen if d.startswith("slate-")))
 
 
 # --- everything else the two packages name ------------------------------

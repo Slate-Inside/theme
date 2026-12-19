@@ -41,7 +41,7 @@ private:
     // one Update, sent the way an application sends it
     static void say(QDBusConnection &bus, const QString &appUri, const QVariantMap &properties)
     {
-        QDBusMessage m = QDBusMessage::createSignal(u"/org/raye/test/launcherentry"_s, u"com.canonical.Unity.LauncherEntry"_s, u"Update"_s);
+        QDBusMessage m = QDBusMessage::createSignal(u"/org/slate/test/launcherentry"_s, u"com.canonical.Unity.LauncherEntry"_s, u"Update"_s);
         m << appUri << properties;
         QVERIFY(bus.send(m));
     }
@@ -66,7 +66,7 @@ private Q_SLOTS:
         QCOMPARE(w.isAnnouncing(), false);
 
         QSignalSpy updates(&w, &LauncherEntryWatcher::entryUpdate);
-        const QString name = u"raye-test-sleeps"_s;
+        const QString name = u"slate-test-sleeps"_s;
         {
             QDBusConnection app = QDBusConnection::connectToBus(QDBusConnection::SessionBus, name);
             QVERIFY(app.isConnected());
@@ -86,7 +86,7 @@ private Q_SLOTS:
         QVERIFY(w.isAnnouncing());
 
         QSignalSpy updates(&w, &LauncherEntryWatcher::entryUpdate);
-        const QString name = u"raye-test-passes-on"_s;
+        const QString name = u"slate-test-passes-on"_s;
         {
             QDBusConnection app = QDBusConnection::connectToBus(QDBusConnection::SessionBus, name);
             QVERIFY(app.isConnected());
@@ -115,7 +115,7 @@ private Q_SLOTS:
 
         QSignalSpy updates(&w, &LauncherEntryWatcher::entryUpdate);
         QSignalSpy gone(&w, &LauncherEntryWatcher::entryGone);
-        const QString name = u"raye-test-goes-away"_s;
+        const QString name = u"slate-test-goes-away"_s;
         {
             QDBusConnection app = QDBusConnection::connectToBus(QDBusConnection::SessionBus, name);
             QVERIFY(app.isConnected());
@@ -139,7 +139,7 @@ private Q_SLOTS:
 
         QSignalSpy updates(&w, &LauncherEntryWatcher::entryUpdate);
         QSignalSpy gone(&w, &LauncherEntryWatcher::entryGone);
-        const QString name = u"raye-test-switch-off"_s;
+        const QString name = u"slate-test-switch-off"_s;
         {
             QDBusConnection app = QDBusConnection::connectToBus(QDBusConnection::SessionBus, name);
             say(app, s_mail, {{u"count"_s, 5}, {u"count-visible"_s, true}});
@@ -164,7 +164,7 @@ private Q_SLOTS:
         LauncherEntryWatcher w;
         w.setActive(true);
         QSignalSpy updates(&w, &LauncherEntryWatcher::entryUpdate);
-        const QString name = u"raye-test-empty-uri"_s;
+        const QString name = u"slate-test-empty-uri"_s;
         {
             QDBusConnection app = QDBusConnection::connectToBus(QDBusConnection::SessionBus, name);
             say(app, QString(), {{u"count"_s, 5}, {u"count-visible"_s, true}});
@@ -183,7 +183,7 @@ private Q_SLOTS:
         // and the signals still arrive: owning the name only wakes the
         // applications that wait for it, it is not how they are heard
         QSignalSpy updates(&w, &LauncherEntryWatcher::entryUpdate);
-        const QString name = u"raye-test-no-unity-name"_s;
+        const QString name = u"slate-test-no-unity-name"_s;
         {
             QDBusConnection app = QDBusConnection::connectToBus(QDBusConnection::SessionBus, name);
             say(app, s_mail, {{u"count"_s, 2}, {u"count-visible"_s, true}});

@@ -13,23 +13,23 @@
 namespace
 {
 
-// The names Windows users type in Run, and the Raye app behind each one.
+// The names Windows users type in Run, and the Slate app behind each one.
 struct Alias {
     const char *names;
     const char *desktopIds;
 };
 
 const Alias s_aliases[] = {
-    {"cmd powershell pwsh wt terminal", "org.raye.terminal org.kde.konsole"},
-    {"notepad wordpad write", "org.raye.notepad org.kde.kwrite org.kde.kate"},
-    {"calc", "org.raye.calculator org.kde.kcalc"},
-    {"control", "org.raye.controlpanel org.raye.settings"},
-    {"ms-settings:", "org.raye.settings"},
-    {"regedit regedt32", "org.raye.regedit"},
+    {"cmd powershell pwsh wt terminal", "org.slate.terminal org.kde.konsole"},
+    {"notepad wordpad write", "org.slate.notepad org.kde.kwrite org.kde.kate"},
+    {"calc", "org.slate.calculator org.kde.kcalc"},
+    {"control", "org.slate.controlpanel org.slate.settings"},
+    {"ms-settings:", "org.slate.settings"},
+    {"regedit regedt32", "org.slate.regedit"},
     {"explorer", "org.kde.dolphin"},
-    {"taskmgr resmon perfmon", "org.raye.taskmanager org.kde.plasma-systemmonitor"},
+    {"taskmgr resmon perfmon", "org.slate.taskmanager org.kde.plasma-systemmonitor"},
     {"mspaint", "org.kde.kolourpaint"},
-    {"snippingtool", "org.raye.snip org.kde.spectacle"},
+    {"snippingtool", "org.slate.snip org.kde.spectacle"},
     {"charmap", "org.kde.kcharselect"},
     {"diskmgmt.msc", "org.kde.partitionmanager"},
     {"eventvwr eventvwr.msc", "org.kde.ksystemlog"},
@@ -38,7 +38,7 @@ const Alias s_aliases[] = {
 };
 
 // Control Panel applets, Settings addresses and "control <name>" words
-// (written "control:<name>"), and the Raye Settings page behind each one.
+// (written "control:<name>"), and the Slate Settings page behind each one.
 struct Page {
     const char *names;
     const char *page;
@@ -232,7 +232,7 @@ QString windowsFolder(const QString &text, const RunParser::Environment &env)
 }
 
 // A program of that name, unless it only stands in for a Windows tool
-// that Raye has its own app for: "regedit" is Raye's, not the Windows layer's.
+// that Slate has its own app for: "regedit" is Slate's, not the Windows layer's.
 QString realProgram(const QString &name, const RunParser::Environment &env)
 {
     const QString program = env.findExecutable(name);
@@ -262,9 +262,9 @@ RunTarget RunParser::parse(const QString &input, const Environment &env)
         return t;
     }
 
-    const bool hasSettings = !env.installedApp({QStringLiteral("org.raye.settings")}).isEmpty();
+    const bool hasSettings = !env.installedApp({QStringLiteral("org.slate.settings")}).isEmpty();
 
-    // A Control Panel applet or a Settings address: its Raye Settings page.
+    // A Control Panel applet or a Settings address: its Slate Settings page.
     if (oneWord && hasSettings && env.findExecutable(text).isEmpty()) {
         const QString page = settingsPage(text);
         if (!page.isEmpty()) {
@@ -272,10 +272,10 @@ RunTarget RunParser::parse(const QString &input, const Environment &env)
             t.url = QUrl(QStringLiteral("settings:") + page);
             return t;
         }
-        // a Settings page Raye does not have: Settings itself
+        // a Settings page Slate does not have: Settings itself
         if (text.startsWith(QLatin1String("ms-settings:"), Qt::CaseInsensitive)) {
             t.kind = RunTarget::Application;
-            t.desktopId = QStringLiteral("org.raye.settings");
+            t.desktopId = QStringLiteral("org.slate.settings");
             return t;
         }
     }
@@ -422,7 +422,7 @@ bool RunParser::isWindowsLayerPath(const QString &canonicalPath)
 {
     if (canonicalPath.isEmpty())
         return false;
-    return canonicalPath.startsWith(QLatin1String("/usr/lib/raye/windows/")) || canonicalPath.startsWith(QLatin1String("/opt/raye-wine/"))
+    return canonicalPath.startsWith(QLatin1String("/usr/lib/slate/windows/")) || canonicalPath.startsWith(QLatin1String("/opt/slate-wine/"))
         || canonicalPath.contains(QLatin1String("/wine-")) || canonicalPath.contains(QLatin1String("/wine/"));
 }
 

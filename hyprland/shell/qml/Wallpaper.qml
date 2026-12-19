@@ -2,23 +2,23 @@
 import QtQuick
 import QtQuick.Window
 import org.kde.layershell as LayerShell
-import org.raye.hypr
+import org.slate.hypr
 
 Window {
     id: wall
 
     property int screenIndex: 0
     readonly property size pixels: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
-    // the picture or colour picked for the Plasma desktop, else Raye's own
+    // the picture or colour picked for the Plasma desktop, else Slate's own
     readonly property var picked: (Views.backgroundRevision, Views.background(screenIndex, pixels))
 
     width: screen ? screen.width : 1280
     height: screen ? screen.height : 800
-    color: picked.color !== undefined ? picked.color : "#0e0a17"
+    color: picked.color !== undefined ? picked.color : "#0c0c0c"
     flags: Qt.FramelessWindowHint
     visible: true
 
-    LayerShell.Window.scope: "raye-wallpaper"
+    LayerShell.Window.scope: "slate-wallpaper"
     // layer-shell-qt places the surface on the screen under the window's
     // position: `screen` alone (and LayerShell.Window.screen, which takes a
     // QScreen, not QML's screen info) left every taskbar on the first screen

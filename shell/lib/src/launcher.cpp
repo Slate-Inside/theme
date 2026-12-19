@@ -33,7 +33,7 @@ Launcher::Launcher(QObject *parent)
 void Launcher::forgetShellIntegration()
 {
     // whatever starts next inherits these: a closed one stops Electron apps
-    RayeStdio::mend();
+    SlateStdio::mend();
     if (qgetenv("QT_WAYLAND_SHELL_INTEGRATION").contains("layer-shell"))
         qunsetenv("QT_WAYLAND_SHELL_INTEGRATION");
 }
@@ -59,7 +59,7 @@ bool Launcher::launch(const QString &desktopId)
     });
     job->start();
     // what Plasma's own menus record, so "Most used" and "Recently added" know
-    KActivities::ResourceInstance::notifyAccessed(QUrl(u"applications:"_s + service->storageId()), u"org.raye.shell"_s);
+    KActivities::ResourceInstance::notifyAccessed(QUrl(u"applications:"_s + service->storageId()), u"org.slate.shell"_s);
     return true;
 }
 
@@ -106,9 +106,9 @@ bool Launcher::openSettings(const QString &page)
         return false;
     }
     forgetShellIntegration();
-    // no shell: the page goes to raye-settings as one argument
-    auto *job = new KIO::CommandLauncherJob(u"raye-settings"_s, settingsArguments(page));
-    job->setDesktopName(u"org.raye.settings"_s);
+    // no shell: the page goes to slate-settings as one argument
+    auto *job = new KIO::CommandLauncherJob(u"slate-settings"_s, settingsArguments(page));
+    job->setDesktopName(u"org.slate.settings"_s);
     job->setUiDelegate(new KNotificationJobUiDelegate(KJobUiDelegate::AutoErrorHandlingEnabled));
     connect(job, &KJob::result, this, [this, page](KJob *j) {
         if (j->error())

@@ -2,7 +2,7 @@
 // code, which account and session come first, and the lock picture.
 import QtQuick
 import QtTest
-import "../raye/status.js" as Status
+import "../slate/status.js" as Status
 
 TestCase {
     name: "Status"
@@ -149,30 +149,30 @@ TestCase {
         // only local files: the greeter never fetches anything
         compare(Status.picture("https://example.com/a.png"), "")
         compare(Status.picture("relative/a.png"), "")
-        // the stock picture of the other theme is not Raye's
+        // the stock picture of the other theme is not Slate's
         compare(Status.picture("/usr/share/wallpapers/Next/contents/images/5120x2880.png"), "")
     }
 
     // SDDM's session list: [{ file, name }] in model order
     readonly property var both: [
         { file: "/usr/share/wayland-sessions/sway.desktop", name: "Sway" },
-        { file: "/usr/share/wayland-sessions/raye-hyprland.desktop", name: "Raye (Hyprland)" },
+        { file: "/usr/share/wayland-sessions/slate-hyprland.desktop", name: "Slate (Hyprland)" },
         { file: "/usr/share/wayland-sessions/plasma.desktop", name: "Plasma (Wayland)" },
         { file: "/usr/share/xsessions/plasmax11.desktop", name: "Plasma (X11)" }
     ]
 
     function test_sessionKey() {
         compare(Status.sessionKey("/usr/share/wayland-sessions/plasma.desktop"), "plasma")
-        compare(Status.sessionKey("raye-hyprland.desktop"), "hyprland")
-        compare(Status.sessionKey("/usr/local/share/wayland-sessions/raye-hyprland.desktop"), "hyprland")
+        compare(Status.sessionKey("slate-hyprland.desktop"), "hyprland")
+        compare(Status.sessionKey("/usr/local/share/wayland-sessions/slate-hyprland.desktop"), "hyprland")
         compare(Status.sessionKey("/usr/share/wayland-sessions/hyprland.desktop"), "")
         compare(Status.sessionKey("/usr/share/xsessions/plasmax11.desktop"), "")
-        compare(Status.sessionKey("/usr/share/wayland-sessions/raye-plasma-standard.desktop"), "plasma-standard")
+        compare(Status.sessionKey("/usr/share/wayland-sessions/slate-plasma-standard.desktop"), "plasma-standard")
         compare(Status.sessionKey(""), "")
         compare(Status.sessionKey(undefined), "")
     }
 
-    function test_sessionChoicesAreRayesOnly() {
+    function test_sessionChoicesAreSlatesOnly() {
         var c = Status.sessionChoices(both)
         compare(c.length, 2)
         // Plasma first, whatever the order SDDM read the files in
@@ -180,7 +180,7 @@ TestCase {
         compare(c[0].index, 2)
         compare(c[1].key, "hyprland")
         compare(c[1].index, 1)
-        compare(c[1].file, "raye-hyprland.desktop")
+        compare(c[1].file, "slate-hyprland.desktop")
     }
 
     function test_sessionChoicesOne() {
@@ -194,8 +194,8 @@ TestCase {
     function test_pickSession() {
         var c = Status.sessionChoices(both)
         // what this account used last time
-        compare(Status.pickSession(c, "raye-hyprland.desktop", 2).key, "hyprland")
-        // never used: SDDM's last session, when it is one of Raye's
+        compare(Status.pickSession(c, "slate-hyprland.desktop", 2).key, "hyprland")
+        // never used: SDDM's last session, when it is one of Slate's
         compare(Status.pickSession(c, "", 1).key, "hyprland")
         compare(Status.pickSession(c, "", 2).key, "plasma")
         // a remembered session that is gone
@@ -203,16 +203,16 @@ TestCase {
         // SDDM's last is another desktop: leave it to SDDM
         compare(Status.pickSession(c, "", 0), null)
         compare(Status.pickSession(c, "", -1).key, "plasma")
-        compare(Status.pickSession([], "raye-hyprland.desktop", 1), null)
+        compare(Status.pickSession([], "slate-hyprland.desktop", 1), null)
     }
 
-    // KDE Plasma (standard), once installed: offered after the two Raye ones
+    // KDE Plasma (standard), once installed: offered after the two Slate ones
     function test_standardPlasmaComesLast() {
         var c = Status.sessionChoices(both.concat([
-            { file: "/usr/share/wayland-sessions/raye-plasma-standard.desktop", name: "KDE Plasma (standard)" }]))
+            { file: "/usr/share/wayland-sessions/slate-plasma-standard.desktop", name: "KDE Plasma (standard)" }]))
         compare(c.length, 3)
         compare(c[2].key, "plasma-standard")
         compare(c[2].index, 4)
-        compare(Status.pickSession(c, "raye-plasma-standard.desktop", 2).key, "plasma-standard")
+        compare(Status.pickSession(c, "slate-plasma-standard.desktop", 2).key, "plasma-standard")
     }
 }

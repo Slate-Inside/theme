@@ -24,14 +24,14 @@ class RenameText(unittest.TestCase):
         src = "namespace Breeze {\n#define BREEZE_HAVE_KSTYLE 1\nbreeze::Helper h;"
         self.assertEqual(
             imp.rename_text(src),
-            "namespace Raye {\n#define RAYE_HAVE_KSTYLE 1\nraye::Helper h;",
+            "namespace Slate {\n#define SLATE_HAVE_KSTYLE 1\nslate::Helper h;",
         )
 
     def test_includes_and_generated_headers(self):
         src = '#include "breezestyleconfigdata.h"\n#include "config-breeze.h"'
         self.assertEqual(
             imp.rename_text(src),
-            '#include "rayestyleconfigdata.h"\n#include "config-raye.h"',
+            '#include "slatestyleconfigdata.h"\n#include "config-slate.h"',
         )
 
     def test_app_facing_properties_are_kept(self):
@@ -42,56 +42,56 @@ class RenameText(unittest.TestCase):
     def test_only_quoted_property_names_are_kept(self):
         src = "set(kstyle_breeze_config_PART_SRCS a.cpp)"
         self.assertEqual(imp.rename_text(src),
-                         "set(kstyle_raye_config_PART_SRCS a.cpp)")
+                         "set(kstyle_slate_config_PART_SRCS a.cpp)")
 
     def test_internal_property_is_renamed(self):
         src = 'w->setProperty("breeze_has_toolsarea_palette", true);'
         self.assertEqual(
             imp.rename_text(src),
-            'w->setProperty("raye_has_toolsarea_palette", true);',
+            'w->setProperty("slate_has_toolsarea_palette", true);',
         )
 
     def test_decoration_plugin_id(self):
         src = "set_target_properties(breezedecoration PROPERTIES\n    OUTPUT_NAME org.kde.breeze\n)"
         self.assertEqual(
             imp.rename_text(src),
-            "set_target_properties(rayedecoration PROPERTIES\n    OUTPUT_NAME org.raye.decoration\n)",
+            "set_target_properties(slatedecoration PROPERTIES\n    OUTPUT_NAME org.slate.decoration\n)",
         )
 
     def test_dbus_names(self):
         src = 'createSignal("/BreezeDecoration", "org.kde.Breeze.Style", "reparseConfiguration")'
         self.assertEqual(
             imp.rename_text(src),
-            'createSignal("/RayeDecoration", "org.raye.Style", "reparseConfiguration")',
+            'createSignal("/SlateDecoration", "org.slate.Style", "reparseConfiguration")',
         )
 
     def test_style_and_decoration_share_one_config_file(self):
         # [Common] holds the shadow settings: the decoration KCM writes
         # them and the style reads them for menus and tooltips.
-        self.assertEqual(imp.rename_text('<kcfgfile name="breezerc"/>'), '<kcfgfile name="rayerc"/>')
+        self.assertEqual(imp.rename_text('<kcfgfile name="breezerc"/>'), '<kcfgfile name="slaterc"/>')
         self.assertEqual(
             imp.rename_text('openConfig(QStringLiteral("breezerc"))'),
-            'openConfig(QStringLiteral("rayerc"))',
+            'openConfig(QStringLiteral("slaterc"))',
         )
 
     def test_translation_domains(self):
         self.assertEqual(
             imp.rename_text('add_definitions(-DTRANSLATION_DOMAIN="breeze_kwin_deco")'),
-            'add_definitions(-DTRANSLATION_DOMAIN="raye_decoration")',
+            'add_definitions(-DTRANSLATION_DOMAIN="slate_decoration")',
         )
         self.assertEqual(
             imp.rename_text('setApplicationDomain("breeze_style_config");'),
-            'setApplicationDomain("raye_style_config");',
+            'setApplicationDomain("slate_style_config");',
         )
 
     def test_common_library(self):
         src = "include_directories(${CMAKE_SOURCE_DIR}/libbreezecommon)\ntarget_link_libraries(x breezecommon6)"
         self.assertEqual(
             imp.rename_text(src),
-            "include_directories(${CMAKE_SOURCE_DIR}/libraye-common)\ntarget_link_libraries(x rayecommon6)",
+            "include_directories(${CMAKE_SOURCE_DIR}/libslate-common)\ntarget_link_libraries(x slatecommon6)",
         )
 
-    def test_settings_tool_does_not_clash_with_raye_settings(self):
+    def test_settings_tool_does_not_clash_with_slate_settings(self):
         src = (
             'app.setApplicationName(i18n("Breeze Settings"));\n'
             'QIcon::fromTheme(QStringLiteral("breeze-settings"))\n'
@@ -99,48 +99,48 @@ class RenameText(unittest.TestCase):
         )
         self.assertEqual(
             imp.rename_text(src),
-            'app.setApplicationName(i18n("Raye Style Settings"));\n'
-            'QIcon::fromTheme(QStringLiteral("raye-style-settings"))\n'
-            "set_target_properties(raye-style-settings PROPERTIES OUTPUT_NAME raye-style-settings)",
+            'app.setApplicationName(i18n("Slate Style Settings"));\n'
+            'QIcon::fromTheme(QStringLiteral("slate-style-settings"))\n'
+            "set_target_properties(slate-style-settings PROPERTIES OUTPUT_NAME slate-style-settings)",
         )
 
     def test_french_catalog_strings(self):
         src = 'msgstr "Paramètres de Breeze"\nmsgstr "Nouvelle exception - Configuration de Breeze"'
         self.assertEqual(
             imp.rename_text(src),
-            'msgstr "Paramètres du style Raye"\nmsgstr "Nouvelle exception - Configuration du style Raye"',
+            'msgstr "Paramètres du style Slate"\nmsgstr "Nouvelle exception - Configuration du style Slate"',
         )
 
 
 class RenamePath(unittest.TestCase):
     def test_paths(self):
         self.assertEqual(imp.rename_path("libbreezecommon/breezeboxshadowrenderer.cpp"),
-                         "libraye-common/rayeboxshadowrenderer.cpp")
+                         "libslate-common/slateboxshadowrenderer.cpp")
         self.assertEqual(imp.rename_path("kdecoration/config/kcm_breezedecoration.json"),
-                         "kdecoration/config/kcm_rayedecoration.json")
+                         "kdecoration/config/kcm_slatedecoration.json")
         self.assertEqual(imp.rename_path("kstyle/config/sc-apps-breeze-settings.svgz"),
-                         "kstyle/config/sc-apps-raye-style-settings.svgz")
-        self.assertEqual(imp.rename_path("kstyle/config-breeze.h.cmake"), "kstyle/config-raye.h.cmake")
-        self.assertEqual(imp.rename_path("po/fr/breeze_kwin_deco.po"), "po/fr/raye_decoration.po")
+                         "kstyle/config/sc-apps-slate-style-settings.svgz")
+        self.assertEqual(imp.rename_path("kstyle/config-breeze.h.cmake"), "kstyle/config-slate.h.cmake")
+        self.assertEqual(imp.rename_path("po/fr/breeze_kwin_deco.po"), "po/fr/slate_decoration.po")
 
 
 class Metadata(unittest.TestCase):
     def test_json_keeps_english_and_french_only(self):
         data = {
             "KPlugin": {
-                "Name": "Raye", "Name[fr]": "Raye", "Name[ar]": "x", "Name[zh_CN]": "y",
+                "Name": "Slate", "Name[fr]": "Slate", "Name[ar]": "x", "Name[zh_CN]": "y",
                 "Description": "d", "Description[fr]": "f", "Description[de]": "g",
                 "EnabledByDefault": True,
             },
-            "X-KDE-Keywords": "raye", "X-KDE-Keywords[fr]": "raye", "X-KDE-Keywords[tr]": "z",
+            "X-KDE-Keywords": "slate", "X-KDE-Keywords[fr]": "slate", "X-KDE-Keywords[tr]": "z",
             "org.kde.kdecoration3": {"blur": False},
         }
         out = imp.trim_json_translations(data)
         self.assertEqual(out["KPlugin"], {
-            "Name": "Raye", "Name[fr]": "Raye", "Description": "d", "Description[fr]": "f",
+            "Name": "Slate", "Name[fr]": "Slate", "Description": "d", "Description[fr]": "f",
             "EnabledByDefault": True,
         })
-        self.assertEqual(out["X-KDE-Keywords[fr]"], "raye")
+        self.assertEqual(out["X-KDE-Keywords[fr]"], "slate")
         self.assertNotIn("X-KDE-Keywords[tr]", out)
         self.assertEqual(out["org.kde.kdecoration3"], {"blur": False})
         # the input is left alone
@@ -148,13 +148,13 @@ class Metadata(unittest.TestCase):
 
     def test_translated_style_name(self):
         # the French file calls Breeze by its French name
-        self.assertEqual(imp.rename_text("Name[fr]=Brise\n"), "Name[fr]=Raye\n")
+        self.assertEqual(imp.rename_text("Name[fr]=Brise\n"), "Name[fr]=Slate\n")
 
     def test_desktop_style_file(self):
-        src = "[Misc]\nName=Raye\nName[ar]=x\nName[fr]=Raye\nComment=c\nComment[de]=d\n\n[KDE]\nWidgetStyle=Raye\n"
+        src = "[Misc]\nName=Slate\nName[ar]=x\nName[fr]=Slate\nComment=c\nComment[de]=d\n\n[KDE]\nWidgetStyle=Slate\n"
         self.assertEqual(
             imp.trim_ini_translations(src),
-            "[Misc]\nName=Raye\nName[fr]=Raye\nComment=c\n\n[KDE]\nWidgetStyle=Raye\n",
+            "[Misc]\nName=Slate\nName[fr]=Slate\nComment=c\n\n[KDE]\nWidgetStyle=Slate\n",
         )
 
 
@@ -184,21 +184,21 @@ class ImportTree(unittest.TestCase):
 
             imp.import_tree(src, dst, "4:6.6.5-1")
 
-            self.assertEqual(json.loads(_read(os.path.join(dst, "kstyle/raye.json"))), {"Keys": ["Raye"]})
-            self.assertEqual(_read(os.path.join(dst, "kstyle/rayestyle.cpp")), "namespace Raye {}\n")
+            self.assertEqual(json.loads(_read(os.path.join(dst, "kstyle/slate.json"))), {"Keys": ["Slate"]})
+            self.assertEqual(_read(os.path.join(dst, "kstyle/slatestyle.cpp")), "namespace Slate {}\n")
             # an icon is text inside gzip: renamed, still gzipped, same bytes every run
-            icon = _read(os.path.join(dst, "kstyle/config/sc-apps-raye-style-settings.svgz"), "rb")
-            self.assertEqual(gzip.decompress(icon), b'<svg sodipodi:docname="raye-style-settings.svg"/>')
+            icon = _read(os.path.join(dst, "kstyle/config/sc-apps-slate-style-settings.svgz"), "rb")
+            self.assertEqual(gzip.decompress(icon), b'<svg sodipodi:docname="slate-style-settings.svg"/>')
             self.assertEqual(icon[4:8], b"\0\0\0\0")  # gzip mtime field
             # other binary files are copied byte for byte
-            self.assertEqual(_read(os.path.join(dst, "kstyle/raye-logo.png"), "rb"), b"\x89PNG\x00breeze")
+            self.assertEqual(_read(os.path.join(dst, "kstyle/slate-logo.png"), "rb"), b"\x89PNG\x00breeze")
             # string extraction for KDE's translation server is left behind
             self.assertFalse(os.path.exists(os.path.join(dst, "kstyle/config/Messages.sh")))
-            deco = json.loads(_read(os.path.join(dst, "kdecoration/raye.json")))
-            self.assertEqual(deco, {"KPlugin": {"Name": "Raye"}, "X-KDE-ConfigModule": "kcm_rayedecoration"})
-            self.assertTrue(os.path.exists(os.path.join(dst, "libraye-common/rayeboxshadowrenderer.h")))
+            deco = json.loads(_read(os.path.join(dst, "kdecoration/slate.json")))
+            self.assertEqual(deco, {"KPlugin": {"Name": "Slate"}, "X-KDE-ConfigModule": "kcm_slatedecoration"})
+            self.assertTrue(os.path.exists(os.path.join(dst, "libslate-common/slateboxshadowrenderer.h")))
             self.assertTrue(os.path.exists(os.path.join(dst, "LICENSES/MIT.txt")))
-            self.assertTrue(os.path.exists(os.path.join(dst, "po/fr/raye_decoration.po")))
+            self.assertTrue(os.path.exists(os.path.join(dst, "po/fr/slate_decoration.po")))
             self.assertFalse(os.path.exists(os.path.join(dst, "po/de")))
             self.assertFalse(os.path.exists(os.path.join(dst, "wallpapers")))
             upstream = _read(os.path.join(dst, "UPSTREAM"))
@@ -209,10 +209,10 @@ class ImportTree(unittest.TestCase):
         with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as dst:
             self._write(src, "CMakeLists.txt", 'set(PROJECT_VERSION "6.6.5")\n')
             self._write(src, "kstyle/breeze.h", "x\n")
-            self._write(dst, "kstyle/raye.h", "changed by hand\n")
+            self._write(dst, "kstyle/slate.h", "changed by hand\n")
             with self.assertRaises(SystemExit):
                 imp.import_tree(src, dst, "v")
-            self.assertEqual(_read(os.path.join(dst, "kstyle/raye.h")), "changed by hand\n")
+            self.assertEqual(_read(os.path.join(dst, "kstyle/slate.h")), "changed by hand\n")
 
 
 if __name__ == "__main__":

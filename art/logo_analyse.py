@@ -2,11 +2,11 @@
 """Measures the boot animation in the owner's source video, one number
 per element and per frame, and writes art/logo/curves.json.
 
-    python3 art/logo_analyse.py raye-linux-tiktok.mp4
+    python3 art/logo_analyse.py slateos-tiktok.mp4
 
 Elements: the four pieces of the triangle (dx, dy, scale), the halo
 (brightness, radius), the white sheen on each piece and on each letter,
-and the vertical jump of each letter of "Raye Linux". Needs numpy, scipy,
+and the vertical jump of each letter of "SlateOS". Needs numpy, scipy,
 opencv and ffmpeg. The video is 1080x1920 at 60 fps, 720 frames, and its
 last frame meets its first, so the curves are a loop.
 """

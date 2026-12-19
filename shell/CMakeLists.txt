@@ -1,4 +1,4 @@
-# Raye shell: taskbar, Start, quick settings, clock and the rest of the
+# Slate shell: taskbar, Start, quick settings, clock and the rest of the
 # desktop shell. This file finds every dependency once and picks up the
 # parts by folder, so adding a part never means editing this file.
 #
@@ -12,7 +12,7 @@
 
 cmake_minimum_required(VERSION 3.22)
 
-project(raye-shell LANGUAGES CXX)
+project(slate-shell LANGUAGES CXX)
 
 set(QT_MIN_VERSION "6.8.0")
 set(KF6_MIN_VERSION "6.18.0")
@@ -42,19 +42,19 @@ find_package(LibNotificationManager ${PLASMA_MIN_VERSION} REQUIRED)
 find_package(LibKWorkspace ${PLASMA_MIN_VERSION} REQUIRED)
 
 # Every QML module of the shell lands here in the build tree, so tests and
-# applets find org.raye.shell before it is installed. Parts must not set
+# applets find org.slate.shell before it is installed. Parts must not set
 # their own OUTPUT_DIRECTORY.
 set(QT_QML_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/qml")
 
-# The org.raye.ui primitives (theme/qml) when they are in the tree.
-set(RAYE_THEME_QML_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../qml")
+# The org.slate.ui primitives (theme/qml) when they are in the tree.
+set(SLATE_THEME_QML_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../qml")
 
-set(RAYE_SHELL_PLASMOIDS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/plasmoids")
-set(RAYE_SHELL_PO_DIR "${CMAKE_CURRENT_SOURCE_DIR}/po")
+set(SLATE_SHELL_PLASMOIDS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/plasmoids")
+set(SLATE_SHELL_PO_DIR "${CMAKE_CURRENT_SOURCE_DIR}/po")
 
 # Applet packages. Same destination and layout as plasma_install_package(),
 # but a tests/ folder or a README next to the QML never ends up installed.
-function(raye_shell_install_plasmoid dir id)
+function(slate_shell_install_plasmoid dir id)
     install(DIRECTORY ${dir}/
         DESTINATION ${PLASMA_DATA_INSTALL_DIR}/plasmoids/${id}
         PATTERN *.qmlc EXCLUDE
@@ -66,12 +66,12 @@ function(raye_shell_install_plasmoid dir id)
 endfunction()
 
 # Parts, by folder. Sorted so the build order never depends on the disk.
-set(_raye_shell_skip plasmoids po tests)
-file(GLOB _raye_shell_children LIST_DIRECTORIES true CONFIGURE_DEPENDS
+set(_slate_shell_skip plasmoids po tests)
+file(GLOB _slate_shell_children LIST_DIRECTORIES true CONFIGURE_DEPENDS
     RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/*)
-list(SORT _raye_shell_children)
-foreach(_child IN LISTS _raye_shell_children)
-    if(NOT IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/${_child} OR _child IN_LIST _raye_shell_skip)
+list(SORT _slate_shell_children)
+foreach(_child IN LISTS _slate_shell_children)
+    if(NOT IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/${_child} OR _child IN_LIST _slate_shell_skip)
         continue()
     endif()
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${_child}/CMakeLists.txt)
@@ -79,21 +79,21 @@ foreach(_child IN LISTS _raye_shell_children)
         continue()
     endif()
     # A group folder (kwin/, tabbox/): each part inside builds itself.
-    file(GLOB _raye_shell_parts LIST_DIRECTORIES true CONFIGURE_DEPENDS
+    file(GLOB _slate_shell_parts LIST_DIRECTORIES true CONFIGURE_DEPENDS
         RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${_child}/*/CMakeLists.txt)
-    list(SORT _raye_shell_parts)
-    foreach(_part IN LISTS _raye_shell_parts)
+    list(SORT _slate_shell_parts)
+    foreach(_part IN LISTS _slate_shell_parts)
         get_filename_component(_part_dir ${_part} DIRECTORY)
         add_subdirectory(${_part_dir})
     endforeach()
 endforeach()
 
 # Applets.
-set(RAYE_SHELL_PLASMOID_IDS "")
-file(GLOB _raye_shell_plasmoids LIST_DIRECTORIES true CONFIGURE_DEPENDS
-    ${RAYE_SHELL_PLASMOIDS_DIR}/*)
-list(SORT _raye_shell_plasmoids)
-foreach(_dir IN LISTS _raye_shell_plasmoids)
+set(SLATE_SHELL_PLASMOID_IDS "")
+file(GLOB _slate_shell_plasmoids LIST_DIRECTORIES true CONFIGURE_DEPENDS
+    ${SLATE_SHELL_PLASMOIDS_DIR}/*)
+list(SORT _slate_shell_plasmoids)
+foreach(_dir IN LISTS _slate_shell_plasmoids)
     if(NOT IS_DIRECTORY ${_dir})
         continue()
     endif()
@@ -101,26 +101,26 @@ foreach(_dir IN LISTS _raye_shell_plasmoids)
     if(EXISTS ${_dir}/CMakeLists.txt)
         add_subdirectory(${_dir} plasmoids/${_id})
     elseif(EXISTS ${_dir}/metadata.json)
-        raye_shell_install_plasmoid(${_dir} ${_id})
+        slate_shell_install_plasmoid(${_dir} ${_id})
     else()
-        message(STATUS "raye-shell: ${_id} has no metadata.json yet, not installed")
+        message(STATUS "slate-shell: ${_id} has no metadata.json yet, not installed")
         continue()
     endif()
-    list(APPEND RAYE_SHELL_PLASMOID_IDS ${_id})
+    list(APPEND SLATE_SHELL_PLASMOID_IDS ${_id})
     if(BUILD_TESTING AND EXISTS ${_dir}/tests/CMakeLists.txt)
         add_subdirectory(${_dir}/tests plasmoids/${_id}/tests)
     endif()
 endforeach()
 
-# Translations: shell/po/fr/raye_shell_<part>.po and so on.
-if(EXISTS ${RAYE_SHELL_PO_DIR})
-    ki18n_install(${RAYE_SHELL_PO_DIR})
+# Translations: shell/po/fr/slate_shell_<part>.po and so on.
+if(EXISTS ${SLATE_SHELL_PO_DIR})
+    ki18n_install(${SLATE_SHELL_PO_DIR})
 endif()
 
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
 
-message(STATUS "raye-shell applets: ${RAYE_SHELL_PLASMOID_IDS}")
+message(STATUS "slate-shell applets: ${SLATE_SHELL_PLASMOID_IDS}")
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)

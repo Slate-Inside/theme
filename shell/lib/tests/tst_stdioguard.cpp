@@ -44,14 +44,14 @@ private:
 private Q_SLOTS:
     void mendOpensTheClosedStreams()
     {
-        QCOMPARE(inClosedProcess([] { return RayeStdio::mend() == 3 && allOpen() ? 0 : 1; }), 0);
+        QCOMPARE(inClosedProcess([] { return SlateStdio::mend() == 3 && allOpen() ? 0 : 1; }), 0);
     }
 
     void mendLeavesOpenStreamsAlone()
     {
         QCOMPARE(inClosedProcess([] {
                      const int fd = ::open("/dev/null", O_RDONLY); // takes 0
-                     return (fd == 0 && RayeStdio::mend() == 2 && allOpen()) ? 0 : 1;
+                     return (fd == 0 && SlateStdio::mend() == 2 && allOpen()) ? 0 : 1;
                  }),
                  0);
     }
@@ -59,7 +59,7 @@ private Q_SLOTS:
     void mendedStreamsAreDevNull()
     {
         QCOMPARE(inClosedProcess([] {
-                     RayeStdio::mend();
+                     SlateStdio::mend();
                      char buf[8];
                      return (::read(0, buf, sizeof buf) == 0 && ::write(1, "x", 1) == 1 && ::write(2, "x", 1) == 1) ? 0 : 1;
                  }),
@@ -78,7 +78,7 @@ private Q_SLOTS:
             char *argv[] = {name, nullptr};
             int argc = 1;
             QCoreApplication app(argc, argv);
-            return RayeStdio::startDetached(QStringLiteral("/bin/sh"), {QStringLiteral("-c"), script}) ? 0 : 1;
+            return SlateStdio::startDetached(QStringLiteral("/bin/sh"), {QStringLiteral("-c"), script}) ? 0 : 1;
         });
         QCOMPARE(rc, 0);
         QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(out) && QFileInfo(out).size() > 0, 5000);

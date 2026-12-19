@@ -1,7 +1,7 @@
-// raye-inputpanel: emoji, kaomoji, symbols and clipboard history in one
+// slate-inputpanel: emoji, kaomoji, symbols and clipboard history in one
 // panel (Win+. and Win+V). One panel at a time: a second start asks the
 // running one to open.
-//   raye-inputpanel [--clipboard | --emoji | --kaomoji | --symbols]
+//   slate-inputpanel [--clipboard | --emoji | --kaomoji | --symbols]
 
 #include "panel.h"
 
@@ -21,7 +21,7 @@
 
 namespace
 {
-const QString s_service = QStringLiteral("org.raye.InputPanel");
+const QString s_service = QStringLiteral("org.slate.InputPanel");
 const QString s_path = QStringLiteral("/InputPanel");
 
 // Pinned clipboard items live in this file: only the user may read it.
@@ -29,7 +29,7 @@ KSharedConfigPtr openState()
 {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation);
     QDir().mkpath(dir);
-    const QString path = dir + QStringLiteral("/raye-inputpanelstaterc");
+    const QString path = dir + QStringLiteral("/slate-inputpanelstaterc");
     QFile file(path);
     if (file.open(QIODevice::ReadWrite))
         file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
@@ -40,18 +40,18 @@ KSharedConfigPtr openState()
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
-    KLocalizedString::setApplicationDomain("raye_shell_inputpanel");
-    app.setApplicationName(QStringLiteral("raye-inputpanel"));
-    app.setDesktopFileName(QStringLiteral("org.raye.inputpanel"));
-    app.setApplicationDisplayName(i18nd("raye_shell_inputpanel", "Emoji and clipboard"));
+    KLocalizedString::setApplicationDomain("slate_shell_inputpanel");
+    app.setApplicationName(QStringLiteral("slate-inputpanel"));
+    app.setDesktopFileName(QStringLiteral("org.slate.inputpanel"));
+    app.setApplicationDisplayName(i18nd("slate_shell_inputpanel", "Emoji and clipboard"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("face-smile")));
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    const QCommandLineOption clipboard(QStringLiteral("clipboard"), i18nd("raye_shell_inputpanel", "Open on the clipboard history"));
-    const QCommandLineOption emoji(QStringLiteral("emoji"), i18nd("raye_shell_inputpanel", "Open on the emoji"));
-    const QCommandLineOption kaomoji(QStringLiteral("kaomoji"), i18nd("raye_shell_inputpanel", "Open on the kaomoji"));
-    const QCommandLineOption symbols(QStringLiteral("symbols"), i18nd("raye_shell_inputpanel", "Open on the symbols"));
+    const QCommandLineOption clipboard(QStringLiteral("clipboard"), i18nd("slate_shell_inputpanel", "Open on the clipboard history"));
+    const QCommandLineOption emoji(QStringLiteral("emoji"), i18nd("slate_shell_inputpanel", "Open on the emoji"));
+    const QCommandLineOption kaomoji(QStringLiteral("kaomoji"), i18nd("slate_shell_inputpanel", "Open on the kaomoji"));
+    const QCommandLineOption symbols(QStringLiteral("symbols"), i18nd("slate_shell_inputpanel", "Open on the symbols"));
     parser.addOptions({clipboard, emoji, kaomoji, symbols});
     parser.addHelpOption();
     parser.process(app);
@@ -77,7 +77,7 @@ int main(int argc, char **argv)
         {QStringLiteral("panel"), QVariant::fromValue(&panel)},
         {QStringLiteral("shadowMargin"), shadowMargin},
     });
-    engine.loadFromModule("org.raye.shell.inputpanel", "Main");
+    engine.loadFromModule("org.slate.shell.inputpanel", "Main");
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().value(0));
     if (!window)
         return 1;

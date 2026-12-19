@@ -7,5 +7,5 @@ debian/files
 debian/*.substvars
 debian/*/
 !debian/source/
-grub/raye/*.pf2
+grub/slate/*.pf2
 __pycache__/

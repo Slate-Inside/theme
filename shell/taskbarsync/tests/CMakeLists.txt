@@ -1,6 +1,6 @@
 add_executable(tst_taskbarsync tst_taskbarsync.cpp)
 target_link_libraries(tst_taskbarsync PRIVATE Qt6::Test Qt6::Qml)
-target_compile_definitions(tst_taskbarsync PRIVATE RAYE_TASKBARSYNC_DIR="${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(tst_taskbarsync PRIVATE SLATE_TASKBARSYNC_DIR="${CMAKE_CURRENT_SOURCE_DIR}/..")
 add_test(NAME taskbarsync COMMAND tst_taskbarsync)
 set_tests_properties(taskbarsync PROPERTIES TIMEOUT 60)
 

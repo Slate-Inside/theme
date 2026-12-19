@@ -10,7 +10,7 @@ import org.kde.layershell as LayerShell
 Window {
     id: flyout
 
-    property string layerName: "raye-start"
+    property string layerName: "slate-start"
     // a click outside `content`
     signal outsideClicked()
     property Item content: null

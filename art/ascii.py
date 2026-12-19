@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 #
-# The Raye logo as half-block text, for fastfetch and anything else that
-# runs in a terminal. Drawn from art/logo/raye-logo-source.png, one
-# character per 1x2 pixels. $1 to $4 follow the logo's gradient, blue to
-# violet (fastfetch fills in the colours).
+# The Slate logo as half-block text, for fastfetch and anything else that
+# runs in a terminal. Drawn from art/logo/slate-logo-source.png, one
+# character per 1x2 pixels. $1 to $4 follow the logo's shading, dark grey to
+# light grey (fastfetch fills in the colours).
 #
-#   python3 art/ascii.py > fetch/raye.txt
+#   python3 art/ascii.py > fetch/slate.txt
 
 import os
 import sys
@@ -26,8 +26,8 @@ def picture(cols=COLS):
 
 
 def bands(im):
-    """Each inked pixel's place on the blue-to-violet gradient, 1 to 4:
-    the red channel is what grows from the logo's blue to its violet."""
+    """Each inked pixel's place on the dark-to-light shading, 1 to 4:
+    the red channel grows with the brightness of the grey."""
     px = im.load()
     reds = [px[x, y][0] for x in range(im.width) for y in range(im.height) if px[x, y][3] > INK]
     lo, hi = min(reds), max(reds)

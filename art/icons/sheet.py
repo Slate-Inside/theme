@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 #
-# Contact sheet of the Raye icon themes, drawn by Qt's own SVG renderer
-# (the one Plasma and Files use), at 16, 24, 32 and 48 px, on Raye Night
-# and on Raye Day:
+# Contact sheet of the Slate icon themes, drawn by Qt's own SVG renderer
+# (the one Plasma and Files use), at 16, 24, 32 and 48 px, on Slate Night
+# and on Slate Day:
 #
-#   python3 art/icons/sheet.py out.png [--display :N] [--theme Raye-Dark]
+#   python3 art/icons/sheet.py out.png [--display :N] [--theme Slate-Dark]
 #                              [--context places,devices]
 #
 # Needs Xvfb, qml6 and ImageMagick's import. Starts its own Xvfb on the
@@ -20,7 +20,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SIZES = (16, 24, 32, 48)
-NIGHT, DAY = "#141318", "#F5F4F7"
+NIGHT, DAY = "#131414", "#F4F4F4"
 ROW = 60
 LABEL = 230
 
@@ -63,10 +63,10 @@ def qml(theme_dir: str, icons: list[tuple[str, str]]) -> tuple[str, int, int]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Contact sheet of the Raye icons.")
+    ap = argparse.ArgumentParser(description="Contact sheet of the Slate icons.")
     ap.add_argument("out")
     ap.add_argument("--display", default=":99")
-    ap.add_argument("--theme", default="Raye")
+    ap.add_argument("--theme", default="Slate")
     ap.add_argument("--context", default="places,devices,mimetypes")
     args = ap.parse_args()
     theme_dir = os.path.join(ROOT, "icons", args.theme)

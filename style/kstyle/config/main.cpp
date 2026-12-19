@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////////////
-// rayeanimationconfigitem.h
+// slateanimationconfigitem.h
 // animation configuration item
 // -------------------
 //
@@ -19,16 +19,16 @@
 //__________________________________________
 int main(int argc, char *argv[])
 {
-    KLocalizedString::setApplicationDomain("raye_style_config");
+    KLocalizedString::setApplicationDomain("slate_style_config");
 
     QApplication app(argc, argv);
-    app.setApplicationName(i18n("Raye Style Settings"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("raye-style-settings")));
+    app.setApplicationName(i18n("Slate Style Settings"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("slate-style-settings")));
 
     KCMultiDialog dialog;
-    dialog.setWindowTitle(i18n("Raye Style Settings"));
-    dialog.addModule(KPluginMetaData(QStringLiteral("kstyle_config/rayestyleconfig")));
-    dialog.addModule(KPluginMetaData(QStringLiteral("org.kde.kdecoration3.kcm/kcm_rayedecoration.so")));
+    dialog.setWindowTitle(i18n("Slate Style Settings"));
+    dialog.addModule(KPluginMetaData(QStringLiteral("kstyle_config/slatestyleconfig")));
+    dialog.addModule(KPluginMetaData(QStringLiteral("org.kde.kdecoration3.kcm/kcm_slatedecoration.so")));
     dialog.show();
 
     const auto children = dialog.findChildren<QAbstractScrollArea *>();

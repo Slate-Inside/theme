@@ -32,7 +32,7 @@ KSharedConfigPtr openState()
 {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation);
     QDir().mkpath(dir);
-    const QString path = dir + QStringLiteral("/raye-runstaterc");
+    const QString path = dir + QStringLiteral("/slate-runstaterc");
     QFile file(path);
     if (file.open(QIODevice::ReadWrite))
         file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
@@ -76,7 +76,7 @@ void RunBox::run(const QString &text)
     case RunTarget::Empty:
         return;
     case RunTarget::NotFound:
-        setError(i18nd("raye_shell_run", "Raye can't find \"%1\". Make sure you typed the name correctly, and then try again.", target.name));
+        setError(i18nd("slate_shell_run", "Slate can't find \"%1\". Make sure you typed the name correctly, and then try again.", target.name));
         return;
     default:
         start(target, line);
@@ -107,7 +107,7 @@ void RunBox::start(const RunTarget &target, const QString &line)
     case RunTarget::Application: {
         const KService::Ptr service = KService::serviceByDesktopName(target.desktopId);
         if (!service) {
-            setError(i18nd("raye_shell_run", "Raye can't find \"%1\". Make sure you typed the name correctly, and then try again.", line));
+            setError(i18nd("slate_shell_run", "Slate can't find \"%1\". Make sure you typed the name correctly, and then try again.", line));
             return;
         }
         auto *launch = new KIO::ApplicationLauncherJob(service);
@@ -143,7 +143,7 @@ void RunBox::finished(const QString &line, int error, const QString &failure)
     }
     // "Open with" or "Run this program?" answered with Cancel: back to the box.
     if (error != KJob::KilledJobError && error != KIO::ERR_USER_CANCELED)
-        setError(i18nd("raye_shell_run", "Raye couldn't open \"%1\". %2", line, failure));
+        setError(i18nd("slate_shell_run", "Slate couldn't open \"%1\". %2", line, failure));
     if (m_window) {
         m_window->show();
         m_window->requestActivate();

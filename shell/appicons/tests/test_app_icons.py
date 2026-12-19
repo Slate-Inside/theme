@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""raye-app-icons against a made-up home and system folders."""
+"""slate-app-icons against a made-up home and system folders."""
 
 import importlib.machinery
 import importlib.util
@@ -10,8 +10,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 loader = importlib.machinery.SourceFileLoader(
-    "raye_app_icons", os.path.join(HERE, "..", "raye-app-icons"))
-spec = importlib.util.spec_from_loader("raye_app_icons", loader)
+    "slate_app_icons", os.path.join(HERE, "..", "slate-app-icons"))
+spec = importlib.util.spec_from_loader("slate_app_icons", loader)
 tool = importlib.util.module_from_spec(spec)
 loader.exec_module(tool)
 

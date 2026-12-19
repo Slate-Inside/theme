@@ -28,7 +28,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: i18nd("raye_shell_inputpanel", "Clipboard history")
+                text: i18nd("slate_shell_inputpanel", "Clipboard history")
                 font: Tokens.bodyStrong
                 color: Tokens.textPrimary
                 elide: Text.ElideRight
@@ -37,7 +37,7 @@ Item {
                 Layout.preferredHeight: 32
                 Layout.preferredWidth: implicitContentWidth + 2 * Tokens.s4
                 visible: page.panel.clipboardAvailable && list.count > 0
-                text: i18nd("raye_shell_inputpanel", "Clear all")
+                text: i18nd("slate_shell_inputpanel", "Clear all")
                 onClicked: page.panel.clearAll()
                 contentItem: Text {
                     text: parent.text
@@ -63,7 +63,7 @@ Item {
             boundsBehavior: Flickable.StopAtBounds
             Basic.ScrollBar.vertical: Basic.ScrollBar { policy: Basic.ScrollBar.AsNeeded }
             Accessible.role: Accessible.List
-            Accessible.name: i18nd("raye_shell_inputpanel", "Clipboard history")
+            Accessible.name: i18nd("slate_shell_inputpanel", "Clipboard history")
             Keys.onReturnPressed: if (currentItem) page.panel.pickClipboard(currentItem.modelData.text)
             Keys.onEnterPressed: if (currentItem) page.panel.pickClipboard(currentItem.modelData.text)
             Keys.onDeletePressed: if (currentItem) page.panel.remove(currentItem.modelData.text)
@@ -111,7 +111,7 @@ Item {
                         height: 26
                         visible: card.active || card.modelData.pinned
                         selected: card.modelData.pinned
-                        toolTip: card.modelData.pinned ? i18nd("raye_shell_inputpanel", "Unpin") : i18nd("raye_shell_inputpanel", "Pin")
+                        toolTip: card.modelData.pinned ? i18nd("slate_shell_inputpanel", "Unpin") : i18nd("slate_shell_inputpanel", "Pin")
                         onClicked: card.modelData.pinned ? page.panel.unpin(card.modelData.text) : page.panel.pin(card.modelData.text)
                         contentItem: Item {
                             // a push pin
@@ -149,7 +149,7 @@ Item {
                         visible: card.active
                         glyphClose: true
                         glyphColor: Tokens.textSecondary
-                        toolTip: i18nd("raye_shell_inputpanel", "Delete")
+                        toolTip: i18nd("slate_shell_inputpanel", "Delete")
                         onClicked: page.panel.remove(card.modelData.text)
                     }
                 }
@@ -165,8 +165,8 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: page.panel.clipboardAvailable ? i18nd("raye_shell_inputpanel", "Nothing here yet")
-                                                        : i18nd("raye_shell_inputpanel", "Clipboard history isn't available right now.")
+                    text: page.panel.clipboardAvailable ? i18nd("slate_shell_inputpanel", "Nothing here yet")
+                                                        : i18nd("slate_shell_inputpanel", "Clipboard history isn't available right now.")
                     font: Tokens.bodyStrong
                     color: Tokens.textPrimary
                     wrapMode: Text.Wrap
@@ -175,7 +175,7 @@ Item {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     visible: page.panel.clipboardAvailable
-                    text: i18nd("raye_shell_inputpanel", "Copy something and it will show up here.")
+                    text: i18nd("slate_shell_inputpanel", "Copy something and it will show up here.")
                     font: Tokens.body
                     color: Tokens.textSecondary
                     wrapMode: Text.Wrap

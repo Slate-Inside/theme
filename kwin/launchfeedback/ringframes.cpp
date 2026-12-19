@@ -8,15 +8,15 @@
 #include <QPainter>
 #include <QSvgRenderer>
 
-static const QString s_ring = QStringLiteral("cursors_scalable/raye-launch-ring");
+static const QString s_ring = QStringLiteral("cursors_scalable/slate-launch-ring");
 
 QStringList ringDirs(const QString &theme, const QStringList &iconRoots)
 {
     // the chosen theme first; a theme without the ring (one that is not
-    // Raye's) still gets Raye's ring rather than nothing
+    // Slate's) still gets Slate's ring rather than nothing
     QStringList names{theme};
-    if (theme != QLatin1String("Raye")) {
-        names << QStringLiteral("Raye");
+    if (theme != QLatin1String("Slate")) {
+        names << QStringLiteral("Slate");
     }
     QStringList out;
     for (const QString &name : std::as_const(names)) {

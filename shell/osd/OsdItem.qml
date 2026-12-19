@@ -1,4 +1,4 @@
-// What the Raye on-screen display shows: a pill of Raye acrylic, fully
+// What the Slate on-screen display shows: a pill of Slate acrylic, fully
 // round, 192 x 48. With a value (volume, brightness) it has the glyph, a
 // thin bar filled with the accent and the number; for a message (caps
 // lock, airplane mode, microphone muted, keyboard layout) the glyph and
@@ -13,8 +13,8 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.mpris as Mpris
-import org.raye.ui
-import org.raye.shell
+import org.slate.ui
+import org.slate.shell
 
 Item {
     id: root
@@ -220,21 +220,21 @@ Item {
                     MediaButton {
                         objectName: "osdPrevious"
                         iconName: "media-skip-backward"
-                        label: i18nd("raye_shell_osd", "Previous track")
+                        label: i18nd("slate_shell_osd", "Previous track")
                         enabled: root.player ? root.player.canGoPrevious : false
                         onClicked: root.player.Previous()
                     }
                     MediaButton {
                         objectName: "osdPlayPause"
                         iconName: root.playing ? "media-playback-pause" : "media-playback-start"
-                        label: root.playing ? i18nd("raye_shell_osd", "Pause") : i18nd("raye_shell_osd", "Play")
+                        label: root.playing ? i18nd("slate_shell_osd", "Pause") : i18nd("slate_shell_osd", "Play")
                         enabled: root.player ? (root.playing ? root.player.canPause : root.player.canPlay) : false
                         onClicked: root.player.PlayPause()
                     }
                     MediaButton {
                         objectName: "osdNext"
                         iconName: "media-skip-forward"
-                        label: i18nd("raye_shell_osd", "Next track")
+                        label: i18nd("slate_shell_osd", "Next track")
                         enabled: root.player ? root.player.canGoNext : false
                         onClicked: root.player.Next()
                     }

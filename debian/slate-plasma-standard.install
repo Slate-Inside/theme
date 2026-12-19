@@ -1,0 +1,13 @@
+#!/bin/sh
+# KDE Plasma (standard): its session. See debian/install-built.
+exec debian/install-built <<'LIST'
+session/standard/slate-plasma-standard-session usr/bin
+session/standard/slate-plasma-standard.desktop usr/share/wayland-sessions
+session/standard/slate-standard-defaults usr/libexec
+session/standard/slate-standard-defaults.desktop etc/xdg/autostart
+session/standard/slate-file-manager usr/libexec
+session/standard/slate-kde-dolphin.conf usr/lib/systemd/user/plasma-dolphin.service.d
+session/standard/plasma-welcome/intro-customization.desktop usr/share/plasma/plasma-welcome
+session/standard/plasma-welcome/extra-pages/10-slate.qml usr/share/plasma/plasma-welcome/extra-pages
+session/standard/slate-first-run-not-in-standard.conf usr/lib/systemd/user/app-slate\x2dfirst\x2drun@autostart.service.d
+LIST

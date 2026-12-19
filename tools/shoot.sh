@@ -1,8 +1,8 @@
 #!/bin/sh
-# Captures every page of the Raye gallery (tools/gallery) under Xvfb, in
+# Captures every page of the Slate gallery (tools/gallery) under Xvfb, in
 # each colour scheme, scale and screen size asked for, as PNG files:
 #   <page>-<scheme>-<scale in %>-<width>x<height>.png
-# These are the pictures the Raye style and QML pieces are compared with
+# These are the pictures the Slate style and QML pieces are compared with
 # the WinUI 3 Gallery by. They are never committed.
 #
 #   tools/shoot.sh                          every page, night and day, 100/125/150 %
@@ -18,8 +18,8 @@ repo=$(dirname "$here")
 usage() {
     cat <<USAGE
 Usage: tools/shoot.sh [options]
-  --gallery FILE     raye-gallery to run (default: build it in the cache folder)
-  --out DIR          where the pictures go (default: \${TMPDIR:-/tmp}/raye-gallery-shots)
+  --gallery FILE     slate-gallery to run (default: build it in the cache folder)
+  --out DIR          where the pictures go (default: \${TMPDIR:-/tmp}/slate-gallery-shots)
   --display :N       Xvfb display to start (default :99, must be free)
   --pages LIST       comma-separated page ids, or all (default all)
   --schemes LIST     night,day (default night,day)
@@ -35,7 +35,7 @@ die() {
 }
 
 gallery=""
-out="${TMPDIR:-/tmp}/raye-gallery-shots"
+out="${TMPDIR:-/tmp}/slate-gallery-shots"
 display=":99"
 pages="all"
 schemes="night,day"
@@ -85,13 +85,13 @@ check_list --sizes "$sizes" "[0-9]{3,4}x[0-9]{3,4}"
 command -v Xvfb >/dev/null 2>&1 || die "Xvfb is not installed"
 
 if [ -z "$gallery" ]; then
-    build="${XDG_CACHE_HOME:-${HOME:-/tmp}/.cache}/raye-gallery-build"
+    build="${XDG_CACHE_HOME:-${HOME:-/tmp}/.cache}/slate-gallery-build"
     generator=""
     command -v ninja >/dev/null 2>&1 && generator="-G Ninja"
     # shellcheck disable=SC2086
     cmake -S "$here/gallery" -B "$build" $generator -DBUILD_TESTING=OFF >/dev/null
     cmake --build "$build" -j"$(nproc 2>/dev/null || echo 2)" >/dev/null
-    gallery="$build/raye-gallery"
+    gallery="$build/slate-gallery"
 fi
 [ -x "$gallery" ] || die "no gallery program at $gallery"
 
@@ -155,7 +155,7 @@ for size in $(printf '%s' "$sizes" | tr ',' ' '); do
                 set -- --page "$page" --scheme "$scheme" --scale "$scale" --shoot "$file"
                 # this repo's colours and QML pieces, wherever the program was built
                 [ ! -d "$repo/colors" ] || set -- "$@" --colors-dir "$repo/colors"
-                [ ! -d "$repo/qml/org/raye/ui" ] || set -- "$@" --qml-import "$repo/qml"
+                [ ! -d "$repo/qml/org/slate/ui" ] || set -- "$@" --qml-import "$repo/qml"
                 [ -z "$style" ] || set -- "$@" --style "$style"
                 code=0
                 env DISPLAY="$display" QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME= \

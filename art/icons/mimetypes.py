@@ -1,4 +1,4 @@
-# File types of the Raye icon theme (theming 3.8, list 2): a sheet of
+# File types of the Slate icon theme (theming 3.8, list 2): a sheet of
 # paper with the mark of its kind, and a few that are their own picture
 # (pictures, archives, Windows programs). Drawn by lib.py.
 
@@ -26,10 +26,10 @@ DOC = ("#6E8BFF", "#3F5BE0")
 SHEET = ("#3FCB85", "#1C985A")
 SLIDES = ("#FFA35C", "#E5651E")
 WEB = ("#4FB4FF", "#2A7BE0")
-SCRIPT = ("#9A6BFF", VIOLET)
-SHELL = ("#3F3E45", "#1B1A20")
-SOUND = ("#E07BFF", GLOW)
-FILM = ("#5B22D6", "#2A1052")
+SCRIPT = ("#838894", VIOLET)
+SHELL = ("#3F3F3F", "#1A1B1B")
+SOUND = ("#A0A4AE", GLOW)
+FILM = ("#4D515A", "#1F2024")
 TOOL = GRAPHITE[:2]
 
 
@@ -81,18 +81,18 @@ def image(n: int) -> Svg:
     if n >= 32:
         s.shadow(frame, n / 40, 0.3, blur=n / 48)
     s.path(frame, fill="#FFFFFF")
-    s.path(frame, stroke="#B8B7BD", width=1)
+    s.path(frame, stroke="#B7B8B8", width=1)
     b = max(1, round(n * 0.06))
     x0, y0, x1, y1 = m + b, top + b, n - m - b, bot - b
     s.path(rrect(x0, y0, x1 - x0, y1 - y0, max(0.5, n / 32)),
-           fill=s.linear(0, y0, 0, y1, ("#C9A8FF", "#E7D4FF")))
+           fill=s.linear(0, y0, 0, y1, ("#B4B8BF", "#DADCDF")))
     sun = (x0 + (x1 - x0) * 0.72, y0 + (y1 - y0) * 0.3)
     s.path(circle(*sun, max(1, (y1 - y0) * 0.14)), fill="#FFD36B")
     w, h = x1 - x0, y1 - y0
     s.path(f"M{x0} {y1}L{x0 + w * 0.32} {y0 + h * 0.42}L{x0 + w * 0.58} {y1}Z",
-           fill=s.linear(0, y0, 0, y1, (VIOLET, "#5B22D6")))
+           fill=s.linear(0, y0, 0, y1, (VIOLET, "#4D515A")))
     s.path(f"M{x0 + w * 0.36} {y1}L{x0 + w * 0.66} {y0 + h * 0.55}L{x1} {y1}Z",
-           fill=s.linear(0, y0, 0, y1, (GLOW, "#8A2BD6")))
+           fill=s.linear(0, y0, 0, y1, (GLOW, "#5D616C")))
     return s
 
 
@@ -108,18 +108,18 @@ def archive(n: int) -> Svg:
     y, k = y0 + step / 2, 0
     while y < y1 - step / 2:
         x = cx - w / 2 - tooth if k % 2 == 0 else cx + w / 2
-        s.path(rrect(x, y, tooth, max(1, round(step * 0.5)), 0), fill="#716F7B")
+        s.path(rrect(x, y, tooth, max(1, round(step * 0.5)), 0), fill="#707071")
         y += step
         k += 1
     pull = rrect(cx - w * 0.9, y1 - 1, w * 1.8, round(n * 0.2), max(0.5, n / 40))
-    s.path(pull, fill=s.linear(0, y1, 0, y1 + n * 0.2, ("#B48CFF", VIOLET)))
+    s.path(pull, fill=s.linear(0, y1, 0, y1 + n * 0.2, ("#9DA1AB", VIOLET)))
     s.path(rrect(cx - w * 0.35, y1 + n * 0.06, w * 0.7, max(1, n * 0.08), n * 0.03),
            fill=INK, opacity=0.6)
     return s
 
 
 def windows_program(n: int) -> Svg:
-    """A program made for Windows: a window frame with the Raye logo, never
+    """A program made for Windows: a window frame with the Slate logo, never
     anybody's logo."""
     s = Svg(n)
     m = max(1, round(n * 0.08))
@@ -128,15 +128,15 @@ def windows_program(n: int) -> Svg:
     win = rrect(m, top, n - 2 * m, bot - top, r)
     if n >= 32:
         s.shadow(win, n / 40, 0.3, blur=n / 48)
-    s.path(win, fill=s.linear(m, top, n - m, bot, ("#FFFFFF", "#EDEDF0")))
-    s.path(win, stroke="#A2A0AA", width=1)
+    s.path(win, fill=s.linear(m, top, n - m, bot, ("#FFFFFF", "#EDEDEE")))
+    s.path(win, stroke="#A1A1A2", width=1)
     bar = max(2, round(n * 0.16))
     s.path(f"M{m} {top + r}A{r} {r} 0 0 1 {m + r} {top}H{n - m - r}A{r} {r} 0 0 1 {n - m} {top + r}"
            f"V{top + bar}H{m}Z", fill=s.linear(m, 0, n - m, 0, (VIOLET, GLOW)))
     cx, cy = n / 2, (top + bar + bot) / 2
     mw = min((n - 2 * m) * 0.6, (bot - top - bar) * 0.75)
     s.path(mark_path(cx, cy, mw), fill=s.linear(cx - mw / 2, cy - mw / 2, cx + mw / 2, cy + mw / 2,
-                                                  ("#3A5BFF", GLOW)))
+                                                  ("#A4A6AD", "#5C5E64")))
     return s
 
 

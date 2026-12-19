@@ -7,13 +7,13 @@
 add_executable(tst_osd tst_osd.cpp)
 target_link_libraries(tst_osd PRIVATE Qt6::Test Qt6::Qml Qt6::Quick KF6::I18n KF6::I18nQml)
 target_compile_definitions(tst_osd PRIVATE
-    RAYE_OSD_DIR="${CMAKE_CURRENT_SOURCE_DIR}/.."
-    RAYE_OSD_TESTS="${CMAKE_CURRENT_SOURCE_DIR}"
-    RAYE_SHELL_QML_DIR="${CMAKE_BINARY_DIR}/qml"
-    RAYE_SHELL_PO_DIR="${RAYE_SHELL_PO_DIR}"
-    RAYE_THEME_QML_DIR="${RAYE_THEME_QML_DIR}")
-# the display uses org.raye.shell
-add_dependencies(tst_osd rayeshellplugin)
+    SLATE_OSD_DIR="${CMAKE_CURRENT_SOURCE_DIR}/.."
+    SLATE_OSD_TESTS="${CMAKE_CURRENT_SOURCE_DIR}"
+    SLATE_SHELL_QML_DIR="${CMAKE_BINARY_DIR}/qml"
+    SLATE_SHELL_PO_DIR="${SLATE_SHELL_PO_DIR}"
+    SLATE_THEME_QML_DIR="${SLATE_THEME_QML_DIR}")
+# the display uses org.slate.shell
+add_dependencies(tst_osd slateshellplugin)
 add_test(NAME osd COMMAND tst_osd)
 add_test(NAME osd-window-type COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tst_osd_window_type.sh ${CMAKE_CURRENT_SOURCE_DIR}/..)
 set_tests_properties(osd PROPERTIES TIMEOUT 120 ENVIRONMENT

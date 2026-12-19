@@ -1,0 +1,7 @@
+#!/bin/sh
+# Drawn by art/icons/*.py into icons/Slate and icons/Slate-Dark; optional
+# until they land. See debian/install-built.
+exec debian/install-built <<'LIST'
+? icons/Slate usr/share/icons
+? icons/Slate-Dark usr/share/icons
+LIST

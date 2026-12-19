@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes every picture of the Raye logo from art/logo/raye-logo-source.png.
+"""Writes every picture of the Slate logo from art/logo/slate-logo-source.png.
 
     python3 art/logo.py [repo-root]
 
@@ -15,7 +15,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = os.path.join(HERE, "logo", "raye-logo-source.png")
+SRC = os.path.join(HERE, "logo", "slate-logo-source.png")
 
 
 def ink():
@@ -43,17 +43,17 @@ def save(im, *path):
 def main():
     sib = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(ROOT)
     for n in (16, 22, 24, 32, 48, 64, 96, 128, 256, 512):
-        save(square(n, 0.04 if n <= 32 else 0.06), ROOT, "assets", "icons", f"raye-eye-{n}.png")
-    save(square(1024), ROOT, "assets", "logo", "raye-eye.png")
-    save(square(0, canvas=(1000, 850)), ROOT, "assets", "logo", "raye-logo.png")
-    save(square(0, canvas=(1000, 850)), ROOT, "assets", "logo", "raye-logo-night.png")
+        save(square(n, 0.04 if n <= 32 else 0.06), ROOT, "assets", "icons", f"slate-eye-{n}.png")
+    save(square(1024), ROOT, "assets", "logo", "slate-eye.png")
+    save(square(0, canvas=(1000, 850)), ROOT, "assets", "logo", "slate-logo.png")
+    save(square(0, canvas=(1000, 850)), ROOT, "assets", "logo", "slate-logo-night.png")
     save(square(320), ROOT, "assets", "plymouth", "eye.png")
-    save(square(768), ROOT, "plymouth", "raye", "eye.png")
-    save(square(220, 0.04), ROOT, "grub", "raye", "logo.png")
-    save(square(32, 0.04), ROOT, "grub", "raye", "icons", "raye.png")
-    for rel, n in (("installer/etc/calamares/branding/raye/logo.png", 256),
+    save(square(768), ROOT, "plymouth", "slate", "eye.png")
+    save(square(220, 0.04), ROOT, "grub", "slate", "logo.png")
+    save(square(32, 0.04), ROOT, "grub", "slate", "icons", "slate.png")
+    for rel, n in (("installer/etc/calamares/branding/slate/logo.png", 256),
                    ("files/logo.png", 128),
-                   ("account/server/static/raye-eye.png", 96),
+                   ("account/server/static/slate-eye.png", 96),
                    ("settings/data/icons-avatars/eye.png", 256)):
         if os.path.isdir(os.path.join(sib, rel.split("/")[0])):
             save(square(n), sib, rel)

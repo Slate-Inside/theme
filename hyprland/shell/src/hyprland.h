@@ -30,7 +30,7 @@ class Hyprland : public QObject
 public:
     explicit Hyprland(QObject *parent = nullptr);
 
-    // the folder of the two sockets; RAYE_HYPR_SOCKET_DIR replaces it
+    // the folder of the two sockets; SLATE_HYPR_SOCKET_DIR replaces it
     static QString socketDir();
 
     bool available() const { return m_available; }

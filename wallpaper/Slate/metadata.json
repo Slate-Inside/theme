@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "techoraye"
+            }
+        ],
+        "Id": "Slate",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Slate Night",
+        "Name[fr]": "Slate Nuit"
+    }
+}

@@ -3,7 +3,7 @@
 // power, keyboard layout, a screen that is not the main one.
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 
 TestCase {
     id: test
@@ -68,7 +68,7 @@ TestCase {
             property var props: ({})
             anchors.fill: parent
             focus: true
-            Component.onCompleted: setSource(Qt.resolvedUrl("../raye/Main.qml"), props)
+            Component.onCompleted: setSource(Qt.resolvedUrl("../slate/Main.qml"), props)
         }
     }
 
@@ -100,14 +100,14 @@ TestCase {
 
     // the repo's pictures, as the installed ones
     function initTestCase() {
-        RayePalette.assets = Qt.resolvedUrl("../../assets/signin/")
-        RayePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Raye/contents/images/")
-        RayePalette.eye = Qt.resolvedUrl("../../assets/logo/raye-eye.png")
+        SlatePalette.assets = Qt.resolvedUrl("../../assets/signin/")
+        SlatePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Slate/contents/images/")
+        SlatePalette.eye = Qt.resolvedUrl("../../assets/logo/slate-eye.png")
     }
 
     function init() {
-        RayePalette.highContrast = false
-        RayePalette.largerText = false
+        SlatePalette.highContrast = false
+        SlatePalette.largerText = false
     }
 
     function test_startsOnLockView() {
@@ -264,7 +264,7 @@ TestCase {
         ListModel {
             property int lastIndex: 0
             ListElement { file: "/usr/share/wayland-sessions/plasma.desktop"; name: "Plasma (Wayland)" }
-            ListElement { file: "/usr/share/wayland-sessions/raye-hyprland.desktop"; name: "Raye (Hyprland)" }
+            ListElement { file: "/usr/share/wayland-sessions/slate-hyprland.desktop"; name: "Slate (Hyprland)" }
         }
     }
 
@@ -294,8 +294,8 @@ TestCase {
         mouseClick(button)
         tryVerify(function () { return bar.sessionFlyout.opened })
         compare(bar.sessionFlyout.rows.length, 2)
-        compare(bar.sessionFlyout.rows[0].text, "Raye")
-        compare(bar.sessionFlyout.rows[1].text, "Raye (Hyprland)")
+        compare(bar.sessionFlyout.rows[0].text, "Slate")
+        compare(bar.sessionFlyout.rows[1].text, "Slate (Hyprland)")
         verify(bar.sessionFlyout.rows[0].selected)
         keyClick(Qt.Key_Down)
         keyClick(Qt.Key_Return)
@@ -529,7 +529,7 @@ TestCase {
 
     function test_probesMissingAreHarmless() {
         var main = make({ statusProbes: true })
-        // whatever the probes find (or not), the names are Raye icons or empty
+        // whatever the probes find (or not), the names are Slate icons or empty
         var lock = part(main, "lockView")
         verify(lock.networkIcon === "" || lock.networkIcon.indexOf("network-") === 0)
         verify(lock.batteryIcon === "" || lock.batteryIcon.indexOf("battery-") === 0)
@@ -555,7 +555,7 @@ TestCase {
     }
 
     function test_pictureFromConfig() {
-        var file = Qt.resolvedUrl("../../wallpaper/Raye/contents/images/3840x2160.png").toString()
+        var file = Qt.resolvedUrl("../../wallpaper/Slate/contents/images/3840x2160.png").toString()
         var main = make({ themeConfig: { background: file } })
         compare(part(main, "lockView").picture.toString(), file)
         wait(300)
@@ -564,11 +564,11 @@ TestCase {
 
     function test_missingPictureFallsBack() {
         var main = make({ themeConfig: { background: "/srv/none/lake.jpg" } })
-        tryVerify(function () { return RayePalette.isDefaultPicture(part(main, "lockView").picture) })
+        tryVerify(function () { return SlatePalette.isDefaultPicture(part(main, "lockView").picture) })
     }
 
     function test_defaultPicture() {
         var main = make({})
-        verify(RayePalette.isDefaultPicture(part(main, "lockView").picture))
+        verify(SlatePalette.isDefaultPicture(part(main, "lockView").picture))
     }
 }

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks session/raye-first-login.sh, sourced the way the session sources it:
+# Checks session/slate-first-login.sh, sourced the way the session sources it:
 #
 #  - a new account gets the marker and the done file, once;
 #  - the next login takes the marker away and does not bring it back;
@@ -11,10 +11,10 @@
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
-script=$here/../raye-first-login.sh
+script=$here/../slate-first-login.sh
 assets=$here/../../assets/signin
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/raye-first.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/slate-first.XXXXXX")
 trap 'chmod -R u+rwx "$work"; rm -r -f -- "$work"' EXIT INT TERM
 
 fails=0
@@ -37,14 +37,14 @@ login() {
         unset XDG_CONFIG_HOME
         XDG_STATE_HOME=${2:-}
         [ -n "$XDG_STATE_HOME" ] || unset XDG_STATE_HOME
-        RAYE_SIGNIN_DIR=$assets
-        RAYE_CMDLINE=${3:-$cmdline}
-        export HOME RAYE_SIGNIN_DIR RAYE_CMDLINE
+        SLATE_SIGNIN_DIR=$assets
+        SLATE_CMDLINE=${3:-$cmdline}
+        export HOME SLATE_SIGNIN_DIR SLATE_CMDLINE
         . "$script"
         for v in state done_file marker; do
             eval "[ -z \"\${$v+x}\" ]" || echo "LEFT:$v"
         done
-        command -v raye_first_login >/dev/null && echo "LEFT:function"
+        command -v slate_first_login >/dev/null && echo "LEFT:function"
         exit 0
     )
 }
@@ -52,7 +52,7 @@ login() {
 h=$work/new
 mkdir -p "$h"
 out=$(login "$h")
-s=$h/.local/state/raye
+s=$h/.local/state/slate
 ok "first login prints nothing and leaves nothing" '[ -z "$out" ]'
 ok "first login makes the marker" '[ -s "$s/first-login.png" ]'
 ok "the marker is the picture we ship" 'cmp -s "$s/first-login.png" "$assets/first-login-marker.png"'
@@ -69,7 +69,7 @@ h=$work/upgrade
 mkdir -p "$h/.config"
 : > "$h/.config/plasma-org.kde.plasma.desktop-appletsrc"
 login "$h" >/dev/null
-s=$h/.local/state/raye
+s=$h/.local/state/slate
 ok "an account with a desktop is not greeted" '[ ! -e "$s/first-login.png" ]'
 ok "and it is not asked again" '[ -e "$s/first-login-done" ]'
 
@@ -77,13 +77,13 @@ h=$work/live
 mkdir -p "$h"
 echo "BOOT_IMAGE=/casper/vmlinuz boot=casper quiet" > "$work/live-cmdline"
 login "$h" "" "$work/live-cmdline" >/dev/null
-s=$h/.local/state/raye
+s=$h/.local/state/slate
 ok "the live session is not greeted" '[ ! -e "$s/first-login.png" ]'
 
 h=$work/xdg
 mkdir -p "$h"
 login "$h" "$work/xdg-state" >/dev/null
-ok "XDG_STATE_HOME is honoured" '[ -s "$work/xdg-state/raye/first-login.png" ]'
+ok "XDG_STATE_HOME is honoured" '[ -s "$work/xdg-state/slate/first-login.png" ]'
 ok "and the home is left alone" '[ ! -e "$h/.local" ]'
 
 # a home it cannot write to: root writes anywhere, so make the place a file

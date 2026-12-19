@@ -4,11 +4,11 @@
 # art/logo.py (the cut triangle); eye.py is the old eye, kept for the
 # icons of the Plasma style and not for the logo:
 #
-#   assets/icons/raye-eye-<n>.png      the eye alone, transparent, icon sizes
-#   assets/logo/raye-eye.png           eye with its scanlines, transparent
-#   assets/logo/raye-logo.png          eye + RAYE wordmark, transparent
-#   assets/logo/raye-logo-night.png    same on the night background
-#   assets/wallpapers/raye-night*.png  default wallpaper
+#   assets/icons/slate-eye-<n>.png      the eye alone, transparent, icon sizes
+#   assets/logo/slate-eye.png           eye with its scanlines, transparent
+#   assets/logo/slate-logo.png          eye + SLATE wordmark, transparent
+#   assets/logo/slate-logo-night.png    same on the night background
+#   assets/wallpapers/slate-night*.png  default wallpaper
 #   assets/plymouth/                   boot screen pictures, with the
 #                                      disk password field and its text
 #
@@ -69,9 +69,9 @@ def wallpaper(w: int = 3840, h: int = 2160) -> Image.Image:
     base = Image.new("RGB", (sw, sh), eye.NIGHT)
     glow = Image.new("RGB", (sw, sh), (0, 0, 0))
     d = ImageDraw.Draw(glow)
-    d.ellipse((-sw * 0.15, sh * 0.35, sw * 0.55, sh * 1.35), fill=(70, 30, 150))
-    d.ellipse((sw * 0.55, -sh * 0.45, sw * 1.2, sh * 0.55), fill=(120, 40, 140))
-    d.ellipse((sw * 0.30, sh * 0.30, sw * 0.70, sh * 0.80), fill=(40, 18, 80))
+    d.ellipse((-sw * 0.15, sh * 0.35, sw * 0.55, sh * 1.35), fill=(57, 59, 66))
+    d.ellipse((sw * 0.55, -sh * 0.45, sw * 1.2, sh * 0.55), fill=(74, 77, 85))
+    d.ellipse((sw * 0.30, sh * 0.30, sw * 0.70, sh * 0.80), fill=(31, 32, 36))
     glow = glow.filter(ImageFilter.GaussianBlur(sw * 0.12))
     return ImageChops.add(base, glow).resize((w, h), Image.BICUBIC)
 
@@ -84,13 +84,13 @@ def main() -> None:
     import logo
     logo.main()
 
-    wallpaper().save(out("wallpapers", "raye-night.png"), optimize=True)
-    wallpaper(1920, 1080).save(out("wallpapers", "raye-night-1080.png"),
+    wallpaper().save(out("wallpapers", "slate-night.png"), optimize=True)
+    wallpaper(1920, 1080).save(out("wallpapers", "slate-night-1080.png"),
                                optimize=True)
 
     # one dot for the boot spinner, drawn big for clean edges
     dot = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
-    ImageDraw.Draw(dot).ellipse((0, 0, 47, 47), fill=eye.LILAC + (255,))
+    ImageDraw.Draw(dot).ellipse((6, 7, 8, 47), fill=eye.LILAC + (255,))
     dot.resize((12, 12), Image.LANCZOS).save(out("plymouth", "dot.png"))
 
     password_field(font)
@@ -114,12 +114,12 @@ def password_field(font: str) -> None:
     field = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
     ImageDraw.Draw(field).rounded_rectangle(
         (k, k, w * k - k - 1, h * k - k - 1), radius=14 * k,
-        fill=(0x17, 0x11, 0x1f, 240), outline=eye.VIOLET + (255,), width=2 * k)
+        fill=(0x13, 0x14, 0x15, 240), outline=eye.VIOLET + (255,), width=2 * k)
     field.resize((w, h), Image.LANCZOS).save(out("plymouth", "field.png"))
 
     for lang, (title, hint) in PROMPTS.items():
         title_img = text_line(title, font, 20, eye.WHITE)
-        hint_img = text_line(hint, TEXT_FONT, 14, (0x9a, 0x8f, 0xae))
+        hint_img = text_line(hint, TEXT_FONT, 14, (0x93, 0x94, 0x97))
         title_img.save(out("plymouth", f"prompt-{lang}.png"))
         hint_img.save(out("plymouth", f"hint-{lang}.png"))
 

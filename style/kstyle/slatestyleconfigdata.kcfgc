@@ -1,0 +1,6 @@
+File=slate.kcfg
+ClassName=StyleConfigData
+NameSpace=Slate
+Singleton=true
+Mutators=true
+GlobalEnums=true

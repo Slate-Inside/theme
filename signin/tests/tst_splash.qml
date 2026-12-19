@@ -1,9 +1,9 @@
 // The login splash: the same frame as the "Welcome" of the sign-in screen,
 // or the first sign-in on the first login of an account. Which one comes
-// from a marker picture written by session/raye-first-login.sh.
+// from a marker picture written by session/slate-first-login.sh.
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "Setup.js" as Setup
 
 TestCase {
@@ -14,11 +14,11 @@ TestCase {
     when: windowShown
     visible: true
 
-    readonly property url splashUrl: Qt.resolvedUrl("../../lookandfeel/org.raye.night.desktop/contents/splash/Splash.qml")
+    readonly property url splashUrl: Qt.resolvedUrl("../../lookandfeel/org.slate.night.desktop/contents/splash/Splash.qml")
     readonly property url marker: Qt.resolvedUrl("../../assets/signin/first-login-marker.png")
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
     }
 
     function cleanup() {

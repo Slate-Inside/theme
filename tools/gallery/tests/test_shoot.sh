@@ -8,7 +8,7 @@ command -v Xvfb >/dev/null 2>&1 || { echo "no Xvfb: skipped"; exit 77; }
 
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT INT TERM
-display=${RAYE_GALLERY_TEST_DISPLAY:-:197}
+display=${SLATE_GALLERY_TEST_DISPLAY:-:197}
 
 sh "$shoot" --gallery "$gallery" --out "$out" --display "$display" \
     --pages w-buttons,q-menus --schemes night,day --scales 1 --sizes 1280x800

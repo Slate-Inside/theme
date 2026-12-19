@@ -1,6 +1,6 @@
 // A global shortcut for a part of the shell, declared in QML:
 //
-//   GlobalShortcut { name: "raye-quick-settings"; text: i18nd(...); sequence: "Meta+A"; onActivated: ... }
+//   GlobalShortcut { name: "slate-quick-settings"; text: i18nd(...); sequence: "Meta+A"; onActivated: ... }
 //
 // The action lives in the "plasmashell" component of kglobalaccel, so it
 // shows in Settings with Plasma's own and the user can change it there; a

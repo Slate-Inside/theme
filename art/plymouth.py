@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Pictures of the boot screen (plymouth/raye/):
+# Pictures of the boot screen (plymouth/slate/):
 #
 #   eye.png          the eye at rest, without the scanline slices: on a
 #                    still screen they read as a broken picture. Same box
@@ -34,17 +34,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eye  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "plymouth", "raye")
+OUT = os.path.join(ROOT, "plymouth", "slate")
 
-TOP = (0x0e, 0x0a, 0x17)
-BOTTOM = (0x1a, 0x10, 0x28)
-VIOLET = (0x7b, 0x3c, 0xff)
-GLOW = (0xc0, 0x40, 0xff)
-TEXT = (0xf3, 0xea, 0xff)
+TOP = (0x0c, 0x0c, 0x0c)
+BOTTOM = (0x14, 0x15, 0x16)
+VIOLET = (0x66, 0x6b, 0x77)
+GLOW = (0x7c, 0x82, 0x8e)
+TEXT = (0xed, 0xee, 0xef)
 
 # eye.png: the box goes as far left of the almond as the scanlines go
 # right of it, so the almond sits in the middle. The script needs the
-# share of the picture the almond takes: EYE_WIDTH in raye.script.in.
+# share of the picture the almond takes: EYE_WIDTH in slate.script.in.
 EYE_REACH = eye.A + 88
 EYE_PAD = 0.04
 EYE_WIDTH = 2 * eye.A / (2 * EYE_REACH * (1 + 2 * EYE_PAD))

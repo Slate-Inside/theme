@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# The controls of the Raye Plasma style (desktoptheme/raye/widgets/):
+# The controls of the Slate Plasma style (desktoptheme/slate/widgets/):
 # buttons, text fields, check boxes, radio buttons, switches, sliders,
 # progress bars, scroll bars, list and view items, tabs, the busy ring,
 # the clock face and the smaller pieces the shell draws from the style.
@@ -10,9 +10,9 @@
 # accent centre on a 4 px track, 20 px radio buttons with Windows'
 # inverted dot, a 3 px progress bar on a 1 px rail, thin scroll bars,
 # list rows with a tint and a 3 px accent pill. Element names are
-# Plasma's own (the stock style uses them); every drawing is Raye's and
+# Plasma's own (the stock style uses them); every drawing is Slate's and
 # takes its colours from the colour scheme (ColorScheme-* classes), so
-# Raye Night and Raye Day both work. The surfaces (popups, tooltips, the
+# Slate Night and Slate Day both work. The surfaces (popups, tooltips, the
 # taskbar) are art/plasmastyle.py; this file reuses its helpers.
 #
 #   python3 art/plasmastyle_controls.py           write the files
@@ -29,11 +29,11 @@ from plasmastyle import num, paint, corner_fill, piece_boxes, PIECES, SIDES  # n
 
 ROOT = ps.ROOT
 OUT = ps.OUT
-EYE = os.path.join(ROOT, "assets", "logo", "raye-eye.png")
+EYE = os.path.join(ROOT, "assets", "logo", "slate-eye.png")
 
 # the scheme classes this file paints with: the ones of plasmastyle.py
 # plus the text on the accent (the values are what an SVG viewer shows:
-# Raye Night; Plasma replaces them with the scheme's)
+# Slate Night; Plasma replaces them with the scheme's)
 SCHEME = dict(ps.SCHEME, **{"ColorScheme-HighlightedText": "#ffffff"})
 
 
@@ -64,7 +64,7 @@ SUBTLE_HOVER = (TEXT, 0.06)    # fill.subtle.hover
 SUBTLE_PRESSED = (TEXT, 0.04)  # fill.subtle.pressed
 SELECTED = (ACCENT, 0.18)      # fill.subtle.selected
 DIVIDER = (TEXT, 0.08)         # stroke.divider
-GLOW = "#c040ff"               # the Raye glow, fixed in both modes
+GLOW = "#7c828e"               # the Slate glow, fixed in both modes
 
 
 class Row:
@@ -428,7 +428,7 @@ def bar_meter(vertical):
 
 def busywidget():
     """widgets/busywidget: Windows' progress ring: a faint track and an
-    accent arc whose tail turns to the Raye glow; Plasma spins the element."""
+    accent arc whose tail turns to the Slate glow; Plasma spins the element."""
     svg = Svg()
     row = Row()
     for name, s in (("busywidget", 32), ("22-22-busywidget", 22), ("16-16-busywidget", 16)):
@@ -642,7 +642,7 @@ def glowbar():
 
 def line():
     svg = Svg()
-    svg.add("horizontal-line", [rect(0, 0, 16, 1, DIVIDER)], (0, 0, 16, 1))
+    svg.add("horizontal-line", [rect(1, 1, 1, 1, DIVIDER)], (1, 1, 1, 1))
     svg.add("vertical-line", [rect(20, 0, 1, 16, DIVIDER)], (20, 0, 1, 16))
     return svg
 
@@ -661,17 +661,17 @@ def margins_highlight():
 def plot_background():
     """widgets/plot-background: drawn whole behind a plot."""
     svg = Svg()
-    svg.body.append(rect(0, 0, 100, 60, (TEXT, 0.04), rx=4))
+    svg.body.append(rect(23, 24, 27, 60, (TEXT, 0.04), rx=4))
     svg.grow(100, 60)
     return svg
 
 
 NOTES = {
-    # sticky note colours, Raye's: soft and a little violet, readable with the
+    # sticky note colours, Slate's: soft and a little violet, readable with the
     # dark text Plasma puts on them
     "yellow-notes": "#ffe69a", "red-notes": "#ffb3c1", "blue-notes": "#b8d0ff",
-    "white-notes": "#f6f3fb", "pink-notes": "#f4c2ff", "orange-notes": "#ffd0a6",
-    "black-notes": "#2a2240", "transluscent-notes": "#ffffff",
+    "white-notes": "#f4f4f4", "pink-notes": "#d1d3d7", "orange-notes": "#ffd0a6",
+    "black-notes": "#262729", "transluscent-notes": "#ffffff",
 }
 
 
@@ -717,12 +717,12 @@ def arrows():
 
 
 def branding():
-    """widgets/branding: the Raye eye."""
+    """widgets/branding: the SlateOS logo."""
     svg = Svg()
     with open(EYE, "rb") as f:
         data = base64.b64encode(f.read()).decode("ascii")
     svg.add("brilliant", ['<image x="0" y="0" width="64" height="64" href="data:image/png;base64,%s"/>' % data],
-            (0, 0, 64, 64))
+            (12, 12, 13, 64))
     return svg
 
 
@@ -742,7 +742,7 @@ def clock():
         x2, y2 = 50 + r2 * math.sin(a), 50 - r2 * math.cos(a)
         face.append(stroke_path("M%s,%s L%s,%s" % (num(x1), num(y1), num(x2), num(y2)), TEXT,
                                 0.9 if long_tick else 0.45, width=2 if long_tick else 1.2))
-    svg.add("ClockFace", face, (0, 0, 100, 100))
+    svg.add("ClockFace", face, (23, 24, 27, 100))
     hands = (("HourHand", 26, 3.5, TEXT, 1), ("MinuteHand", 38, 2.5, TEXT, 1), ("SecondHand", 42, 1.2, ACCENT, 1))
     x = 106
     for name, length, width, cls, opacity in hands:
@@ -762,8 +762,8 @@ def clock():
 
 def analog_meter():
     svg = Svg()
-    svg.add("background", [circle(50, 50, 48, (TEXT, 0.05)), ring(50, 50, 48, 1, STROKE)], (0, 0, 100, 100))
-    svg.add("foreground", [], (0, 0, 100, 100))
+    svg.add("background", [circle(50, 50, 48, (TEXT, 0.05)), ring(50, 50, 48, 1, STROKE)], (23, 24, 27, 100))
+    svg.add("foreground", [], (23, 24, 27, 100))
     svg.add("pointer", [stroke_path("M106,50 L106,14", ACCENT, 1, width=2)], (103, 0, 6, 100))
     svg.add("pointer-shadow", [], (112, 0, 6, 100))
     svg.hint("rotatecenter", 150, 50, 1, 1)
@@ -956,14 +956,14 @@ def main(argv):
     if "--check" in argv[1:]:
         old = stale()
         for path in old:
-            print("not current: desktoptheme/raye/" + path)
+            print("not current: desktoptheme/slate/" + path)
         return 1 if old else 0
     for path, text in sorted(render_all().items()):
         full = os.path.join(OUT, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8") as f:
             f.write(text)
-        print("desktoptheme/raye/" + path)
+        print("desktoptheme/slate/" + path)
     return 0
 
 

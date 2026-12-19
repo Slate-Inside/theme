@@ -16,13 +16,13 @@ Window {
     height: 460 + 2 * shadowMargin
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     color: "transparent"
-    title: i18nd("raye_shell_inputpanel", "Emoji and clipboard")
+    title: i18nd("slate_shell_inputpanel", "Emoji and clipboard")
 
     readonly property var tabs: [
-        { mode: "emoji", glyph: "😊", label: i18nd("raye_shell_inputpanel", "Emoji") },
-        { mode: "kaomoji", glyph: ";-)", label: i18nd("raye_shell_inputpanel", "Kaomoji") },
-        { mode: "symbols", glyph: "Ω", label: i18nd("raye_shell_inputpanel", "Symbols") },
-        { mode: "clipboard", glyph: "📋", label: i18nd("raye_shell_inputpanel", "Clipboard history") },
+        { mode: "emoji", glyph: "😊", label: i18nd("slate_shell_inputpanel", "Emoji") },
+        { mode: "kaomoji", glyph: ";-)", label: i18nd("slate_shell_inputpanel", "Kaomoji") },
+        { mode: "symbols", glyph: "Ω", label: i18nd("slate_shell_inputpanel", "Symbols") },
+        { mode: "clipboard", glyph: "📋", label: i18nd("slate_shell_inputpanel", "Clipboard history") },
     ]
 
     Connections {
@@ -88,7 +88,7 @@ Window {
                 Layout.preferredWidth: 36
                 Layout.preferredHeight: 36
                 glyphClose: true
-                toolTip: i18nd("raye_shell_inputpanel", "Close")
+                toolTip: i18nd("slate_shell_inputpanel", "Close")
                 onClicked: root.panel.close()
             }
         }
@@ -108,15 +108,15 @@ Window {
                 columns: 3
                 textSize: 15
                 titles: ({
-                    happy: i18nd("raye_shell_inputpanel", "Happy"),
-                    greeting: i18nd("raye_shell_inputpanel", "Greetings"),
-                    love: i18nd("raye_shell_inputpanel", "Love"),
-                    sad: i18nd("raye_shell_inputpanel", "Sad"),
-                    angry: i18nd("raye_shell_inputpanel", "Angry"),
-                    surprised: i18nd("raye_shell_inputpanel", "Surprised"),
-                    shrug: i18nd("raye_shell_inputpanel", "Shrug"),
-                    animals: i18nd("raye_shell_inputpanel", "Animals"),
-                    classic: i18nd("raye_shell_inputpanel", "Classic")
+                    happy: i18nd("slate_shell_inputpanel", "Happy"),
+                    greeting: i18nd("slate_shell_inputpanel", "Greetings"),
+                    love: i18nd("slate_shell_inputpanel", "Love"),
+                    sad: i18nd("slate_shell_inputpanel", "Sad"),
+                    angry: i18nd("slate_shell_inputpanel", "Angry"),
+                    surprised: i18nd("slate_shell_inputpanel", "Surprised"),
+                    shrug: i18nd("slate_shell_inputpanel", "Shrug"),
+                    animals: i18nd("slate_shell_inputpanel", "Animals"),
+                    classic: i18nd("slate_shell_inputpanel", "Classic")
                 })
             }
             CharPage {
@@ -125,14 +125,14 @@ Window {
                 columns: 8
                 textSize: 20
                 titles: ({
-                    punctuation: i18nd("raye_shell_inputpanel", "Punctuation"),
-                    currency: i18nd("raye_shell_inputpanel", "Currency"),
-                    latin: i18nd("raye_shell_inputpanel", "Latin"),
-                    geometric: i18nd("raye_shell_inputpanel", "Shapes"),
-                    math: i18nd("raye_shell_inputpanel", "Math"),
-                    arrows: i18nd("raye_shell_inputpanel", "Arrows"),
-                    greek: i18nd("raye_shell_inputpanel", "Greek"),
-                    other: i18nd("raye_shell_inputpanel", "Other")
+                    punctuation: i18nd("slate_shell_inputpanel", "Punctuation"),
+                    currency: i18nd("slate_shell_inputpanel", "Currency"),
+                    latin: i18nd("slate_shell_inputpanel", "Latin"),
+                    geometric: i18nd("slate_shell_inputpanel", "Shapes"),
+                    math: i18nd("slate_shell_inputpanel", "Math"),
+                    arrows: i18nd("slate_shell_inputpanel", "Arrows"),
+                    greek: i18nd("slate_shell_inputpanel", "Greek"),
+                    other: i18nd("slate_shell_inputpanel", "Other")
                 })
             }
             ClipboardPage {

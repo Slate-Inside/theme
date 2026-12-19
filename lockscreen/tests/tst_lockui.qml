@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "../../signin/tests/Setup.js" as Setup
 import ".."
 
@@ -13,7 +13,7 @@ TestCase {
     visible: true
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
         Strings.lang = "en"
         Motion.reducedMotion = true
     }
@@ -221,10 +221,10 @@ TestCase {
 
     function test_defaultPictureWhenNoneSet() {
         var ui = make()
-        verify(RayePalette.isDefaultPicture(ui.picture))
+        verify(SlatePalette.isDefaultPicture(ui.picture))
         var other = make({ wallpaperImage: "/no/such/picture.jpg" })
-        // a picture that does not load falls back to Raye's own
-        tryVerify(function () { return RayePalette.isDefaultPicture(other.picture) })
+        // a picture that does not load falls back to Slate's own
+        tryVerify(function () { return SlatePalette.isDefaultPicture(other.picture) })
     }
 
     function test_customPictureWhenItLoads() {
@@ -530,7 +530,7 @@ TestCase {
         compare(adapter.arms, ["restart"])
         compare(ui.arming, true)
         compare(adapter.restarts, 0)
-        // a second click while Raye Update works does nothing
+        // a second click while Slate Update works does nothing
         ui.cornerBar.updateAndRestartRequested()
         compare(adapter.arms, ["restart"])
     }
@@ -629,7 +629,7 @@ TestCase {
 
     function addPlayer(status) {
         players.clear()
-        players.append({ track: "Night Drive", artist: "Raye Band", identity: "Player",
+        players.append({ track: "Night Drive", artist: "Slate Band", identity: "Player",
                          artUrl: "", playbackStatus: status, canControl: true,
                          canGoPrevious: true, canGoNext: false, container: "player-1" })
     }
@@ -643,7 +643,7 @@ TestCase {
         tryCompare(ui.mediaCard, "shown", true)
         var title = findChild(ui.mediaCard, "mediaTitle")
         compare(title.text, "Night Drive")
-        compare(findChild(ui.mediaCard, "mediaArtist").text, "Raye Band")
+        compare(findChild(ui.mediaCard, "mediaArtist").text, "Slate Band")
         players.setProperty(0, "playbackStatus", 1)   // stopped
         tryCompare(ui.mediaCard, "shown", false)
         players.setProperty(0, "playbackStatus", 3)   // paused

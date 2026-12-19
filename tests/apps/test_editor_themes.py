@@ -1,5 +1,5 @@
 # The text editor themes (colors/editor/): current, picked by KTextEditor
-# for the Raye colour schemes, and readable.
+# for the Slate colour schemes, and readable.
 #   python3 -m pytest -q -p no:cacheprovider tests/apps/
 
 import importlib.util
@@ -13,7 +13,7 @@ spec = importlib.util.spec_from_file_location("editor", os.path.join(ROOT, "colo
 editor = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(editor)
 
-FILES = {"night": "colors/editor/RayeNight.theme", "day": "colors/editor/RayeDay.theme"}
+FILES = {"night": "colors/editor/SlateNight.theme", "day": "colors/editor/SlateDay.theme"}
 
 # Every colour role KSyntaxHighlighting 6 knows; a theme missing one gets
 # the role's built-in default, which is Breeze's.
@@ -95,7 +95,7 @@ def test_every_role_is_set(mode):
 
 
 @pytest.mark.parametrize("mode", FILES)
-def test_names_are_raye(mode):
+def test_names_are_slate(mode):
     assert load(mode)["metadata"]["name"] == editor.MODES[mode][0]
 
 

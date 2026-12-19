@@ -1,4 +1,4 @@
-# Tests of the Raye pointers: the drawings art/cursors.py makes, the
+# Tests of the Slate pointers: the drawings art/cursors.py makes, the
 # Xcursor writer, and the files committed in cursors/.
 #
 #   python3 -m pytest art/test_cursors.py
@@ -321,8 +321,8 @@ def test_busy_ring_turns_smoothly(theme):
 
 
 @pytest.mark.parametrize("theme", THEMES)
-def test_busy_pointers_are_raye(theme):
-    # the turning arc goes from the Raye violet to the magenta glow
+def test_busy_pointers_are_slate(theme):
+    # the turning arc goes from the Slate grey to the magenta glow
     for name in ("progress", "wait"):
         text = cursors.svg(name, cursors.THEMES[theme], 0).upper()
         assert cursors.ACCENT.upper() in text and cursors.GLOW.upper() in text, name

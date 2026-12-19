@@ -10,7 +10,7 @@
 // larger text; --reduced turns animations off.
 import QtQuick
 import QtQuick.Window
-import org.raye.signin
+import org.slate.signin
 
 Window {
     id: window
@@ -36,15 +36,15 @@ Window {
     width: Screen.width
     height: Screen.height
     color: "#000000"
-    title: "org.raye.signin gallery"
+    title: "org.slate.signin gallery"
 
     Component.onCompleted: {
-        RayePalette.assets = Qt.resolvedUrl("../../assets/signin/")
-        RayePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Raye/contents/images/")
-        RayePalette.eye = Qt.resolvedUrl("../../assets/logo/raye-eye.png")
+        SlatePalette.assets = Qt.resolvedUrl("../../assets/signin/")
+        SlatePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Slate/contents/images/")
+        SlatePalette.eye = Qt.resolvedUrl("../../assets/logo/slate-eye.png")
         Strings.lang = arg("--lang", "")
-        RayePalette.highContrast = flag("--contrast")
-        RayePalette.largerText = flag("--larger")
+        SlatePalette.highContrast = flag("--contrast")
+        SlatePalette.largerText = flag("--larger")
         Motion.reducedMotion = flag("--reduced")
         ready = true
     }
@@ -90,7 +90,7 @@ Window {
                 Text {
                     y: grid.cellHeight + 2
                     text: cell.modelData
-                    color: "#b5b3bc"
+                    color: "#b4b4b5"
                     font.pixelSize: 12
                 }
             }

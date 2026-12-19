@@ -1,0 +1,5 @@
+# Win+R for the Run box: see slate-run-shortcut.sh
+Version=6
+
+Id=slate-run-shortcut-1
+Script=slate-run-shortcut.sh

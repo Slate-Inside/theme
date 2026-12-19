@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "SlateOS"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "A window being maximised opens out to its new size, always sharp",
+        "Description[fr]": "Une fenêtre qu'on agrandit s'ouvre jusqu'à sa nouvelle taille, toujours nette",
+        "EnabledByDefault": true,
+        "Id": "slate_maximize",
+        "License": "GPL",
+        "Name": "Slate maximise",
+        "Name[fr]": "Agrandissement Slate"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript"
+}

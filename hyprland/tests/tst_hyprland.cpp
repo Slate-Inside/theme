@@ -54,7 +54,7 @@ private Q_SLOTS:
     void init()
     {
         QVERIFY(m_dir.isValid());
-        qputenv("RAYE_HYPR_SOCKET_DIR", m_dir.path().toUtf8());
+        qputenv("SLATE_HYPR_SOCKET_DIR", m_dir.path().toUtf8());
         m_fake = std::make_unique<FakeHyprland>(m_dir.path());
         m_fake->answers.insert("j/clients",
                                R"([{"address":"0xa","class":"firefox","title":"Web","workspace":{"id":2,"name":"2"},"mapped":true}])");
@@ -139,7 +139,7 @@ private Q_SLOTS:
     void noHyprland()
     {
         QTemporaryDir empty;
-        qputenv("RAYE_HYPR_SOCKET_DIR", empty.path().toUtf8());
+        qputenv("SLATE_HYPR_SOCKET_DIR", empty.path().toUtf8());
         Hyprland h;
         QTest::qWait(200);
         QVERIFY(!h.available());

@@ -2,7 +2,7 @@
 // pointer is), asked each time, so a window shown for a moment (the
 // on-screen display) opens there and not on the screen it opened on last.
 //
-//   import org.raye.shell
+//   import org.slate.shell
 //   const area = ActiveOutput.geometry()     // a rect in desktop coordinates
 //
 // Without KWin (a test, another compositor) it is the primary screen.

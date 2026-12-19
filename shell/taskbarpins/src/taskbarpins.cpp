@@ -27,25 +27,25 @@ K_PLUGIN_CLASS_WITH_JSON(TaskbarPins, "metadata.json")
 
 static const QStringList s_taskManagers = {u"org.kde.plasma.icontasks"_s, u"org.kde.plasma.taskmanager"_s};
 // applets of the taskbar whose Plasma settings stay out of their menus
-// (including Raye's own taskbar applets such as Start, so Plasma never
+// (including Slate's own taskbar applets such as Start, so Plasma never
 // shows "Configure 'Start'…" or "Show Alternatives…" on the taskbar)
 static const QStringList s_noSettings = {u"org.kde.plasma.icontasks"_s, u"org.kde.plasma.taskmanager"_s,
                                          u"org.kde.plasma.systemtray"_s, u"org.kde.plasma.digitalclock"_s,
                                          u"org.kde.plasma.kickoff"_s, u"org.kde.plasma.showdesktop"_s,
-                                         u"org.raye.start"_s, u"org.raye.taskbar"_s,
-                                         u"org.raye.clock"_s, u"org.raye.quicksettings"_s,
-                                         u"org.raye.devices"_s};
-static const char s_lastPins[] = "_rayeLastLaunchers";
-static const char s_watched[] = "_rayeWatched";
-static const char s_noSettingsWatched[] = "_rayeNoSettingsWatched";
-static const char s_queued[] = "_rayeQueued";
-static const char s_reading[] = "_rayeReading";
+                                         u"org.slate.start"_s, u"org.slate.taskbar"_s,
+                                         u"org.slate.clock"_s, u"org.slate.quicksettings"_s,
+                                         u"org.slate.devices"_s};
+static const char s_lastPins[] = "_slateLastLaunchers";
+static const char s_watched[] = "_slateWatched";
+static const char s_noSettingsWatched[] = "_slateNoSettingsWatched";
+static const char s_queued[] = "_slateQueued";
+static const char s_reading[] = "_slateReading";
 
 // The stock task manager names itself in its menu ("Pin to Task
 // Manager"). Its menu is made of QML each time it opens; just before it
 // shows, the words are swapped for the taskbar's, in the user's language.
 // The same way, the "Configure..." entry of an item of the tray (network,
-// sound, battery...) becomes the Raye Settings page Windows opens there.
+// sound, battery...) becomes the Slate Settings page Windows opens there.
 
 namespace
 {
@@ -67,7 +67,7 @@ const SettingsEntry s_settingsEntries[] = {
     {"plasma_applet_org.kde.plasma.notifications", nullptr, "&Configure Event Notifications and Actions…", "system/notifications"},
 };
 
-// what the Raye entry says for a page
+// what the Slate entry says for a page
 QString settingsText(const QString &page)
 {
     if (page == u"network"_s)
@@ -122,12 +122,12 @@ protected:
         for (QAction *a : actions) {
             const QString text = plain(a->text());
             if (const QString page = settingsPage(text); !page.isEmpty() && a->isVisible()) {
-                // the stock entry runs its own module: a Raye one takes its place
-                auto *raye = new QAction(QIcon::fromTheme(u"configure"_s), settingsText(page), menu);
-                connect(raye, &QAction::triggered, raye, [page] {
-                    QProcess::startDetached(u"raye-settings"_s, {u"--page"_s, page});
+                // the stock entry runs its own module: a Slate one takes its place
+                auto *slate = new QAction(QIcon::fromTheme(u"configure"_s), settingsText(page), menu);
+                connect(slate, &QAction::triggered, slate, [page] {
+                    QProcess::startDetached(u"slate-settings"_s, {u"--page"_s, page});
                 });
-                menu->insertAction(a, raye);
+                menu->insertAction(a, slate);
                 a->setVisible(false);
                 continue;
             }
@@ -334,7 +334,7 @@ static void tell(QObject *map, const QString &key)
 
 static bool isCopy(Plasma::Containment *c)
 {
-    return c->config().group(u"Raye"_s).readEntry("Role", QString()) == u"secondary"_s;
+    return c->config().group(u"Slate"_s).readEntry("Role", QString()) == u"secondary"_s;
 }
 
 void TaskbarPins::share(Plasma::Applet *source)
@@ -345,7 +345,7 @@ void TaskbarPins::share(Plasma::Applet *source)
 
     // the bars: the task manager of every copy, and of the main taskbar
     // (the user's own panel with one, on the main screen when there are several)
-    QList<RayePins::Bar> bars;
+    QList<SlatePins::Bar> bars;
     QHash<QString, Plasma::Applet *> byId;
     Plasma::Applet *main = nullptr;
     int mainScreen = -2;
@@ -375,11 +375,11 @@ void TaskbarPins::share(Plasma::Applet *source)
         byId.insert(id, main);
     }
 
-    KSharedConfigPtr rc = KSharedConfig::openConfig(u"raye-taskbarrc"_s);
+    KSharedConfigPtr rc = KSharedConfig::openConfig(u"slate-taskbarrc"_s);
     rc->reparseConfiguration();
-    const auto buttons = RayePins::buttonsFrom(rc->group(u"Taskbar"_s).readEntry("MultiDisplayButtons", QString()));
+    const auto buttons = SlatePins::buttonsFrom(rc->group(u"Taskbar"_s).readEntry("MultiDisplayButtons", QString()));
 
-    const auto writes = RayePins::afterChange(bars, QString::number(source->id()), buttons);
+    const auto writes = SlatePins::afterChange(bars, QString::number(source->id()), buttons);
     for (auto it = writes.cbegin(); it != writes.cend(); ++it) {
         Plasma::Applet *target = byId.value(it.key());
         KConfigLoader *scheme = target ? target->configScheme() : nullptr;

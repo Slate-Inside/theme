@@ -7,15 +7,15 @@
 # Build the tree first (the gallery is a developer tool and is in no
 # package, so nothing builds it for you):
 #
-#   cmake -S tools/gallery -B ~/.cache/raye-gallery-build
-#   cmake --build ~/.cache/raye-gallery-build -j
+#   cmake -S tools/gallery -B ~/.cache/slate-gallery-build
+#   cmake --build ~/.cache/slate-gallery-build -j
 #
 # Why this exists. tools/gallery registers FOUR ctest tests -- options,
 # scheme, pages (23 QtTest cases between them) and shoot, which captures
 # every page under Xvfb -- and until 2026-11-06 nothing ran any of them.
-# Not iso/tools/raye-tests, which never builds; and not the package build,
+# Not iso/tools/slate-tests, which never builds; and not the package build,
 # because debian/rules builds only style, qml, shell and session/polkit:
-# the gallery is not in RAYE_TREES and is part of no package. Twenty-four
+# the gallery is not in SLATE_TREES and is part of no package. Twenty-four
 # tests with nowhere to run. Measured the day this was written: all four
 # pass, shoot included.
 #
@@ -26,7 +26,7 @@ set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 cache=${XDG_CACHE_HOME:-${HOME:+$HOME/.cache}}
-BUILD=${RAYE_GALLERY_BUILD:-${cache:-/var/tmp/raye-src}/raye-gallery-build}
+BUILD=${SLATE_GALLERY_BUILD:-${cache:-/var/tmp/slate-src}/slate-gallery-build}
 
 usable() { [ -f "$BUILD/CTestTestfile.cmake" ]; }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
-# Writes the text editor colours of Raye: colors/editor/RayeNight.theme
-# and colors/editor/RayeDay.theme, KSyntaxHighlighting themes used by
+# Writes the text editor colours of Slate: colors/editor/SlateNight.theme
+# and colors/editor/SlateDay.theme, KSyntaxHighlighting themes used by
 # Kate, KWrite and every program that shows text with KTextEditor.
 #
 #   python3 colors/editor.py          write them
@@ -10,13 +10,13 @@
 #
 # Nothing has to name these themes: KTextEditor picks, among the
 # installed themes, the one whose background is the window's text area
-# colour (View BackgroundNormal of the colour scheme). So Raye Night
-# windows get Raye Night text and Raye Day windows get Raye Day text,
+# colour (View BackgroundNormal of the colour scheme). So Slate Night
+# windows get Slate Night text and Slate Day windows get Slate Day text,
 # and the editor follows when Settings switches between the two.
 #
 # Every colour comes from files the tokens already make: the colour
-# schemes (colors/Raye*.colors) for the surfaces and the selection, and
-# the terminal schemes (konsole/Raye*.colorscheme) for the syntax, so
+# schemes (colors/Slate*.colors) for the surfaces and the selection, and
+# the terminal schemes (konsole/Slate*.colorscheme) for the syntax, so
 # code reads the same in the editor and in the terminal. The output is
 # the same byte for byte on every run.
 
@@ -27,8 +27,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODES = {
-    "night": ("Raye Night", "colors/RayeNight.colors", "konsole/RayeNight.colorscheme"),
-    "day": ("Raye Day", "colors/RayeDay.colors", "konsole/RayeDay.colorscheme"),
+    "night": ("Slate Night", "colors/SlateNight.colors", "konsole/SlateNight.colorscheme"),
+    "day": ("Slate Day", "colors/SlateDay.colors", "konsole/SlateDay.colorscheme"),
 }
 OUT = "colors/editor/%s.theme"
 
@@ -192,7 +192,7 @@ def theme(mode):
 
 
 def outputs():
-    return {OUT % ("RayeNight" if m == "night" else "RayeDay"): theme(m) for m in MODES}
+    return {OUT % ("SlateNight" if m == "night" else "SlateDay"): theme(m) for m in MODES}
 
 
 def stale():

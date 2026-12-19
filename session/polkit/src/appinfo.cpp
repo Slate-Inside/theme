@@ -413,22 +413,22 @@ QString releaseOrigin(const QString &release)
 QString publisherFor(const QString &package, const QStringList &sources, const QStringList &origins,
                      const QString &maintainer)
 {
-    static const QString raye = QStringLiteral("Raye Linux");
+    static const QString slate = QStringLiteral("SlateOS");
     if (package.isEmpty())
         return QString();
 
     static const QStringList ourHosts = {
         QStringLiteral("archive.ubuntu.com"), QStringLiteral("security.ubuntu.com"),
-        QStringLiteral("ports.ubuntu.com"),   QStringLiteral("dl.rayelinux.com"),
-        QStringLiteral("raye-linux.github.io"),
+        QStringLiteral("ports.ubuntu.com"),   QStringLiteral("dl.slateos.invalid"),
+        QStringLiteral("slate-inside.github.io"),
     };
     for (qsizetype i = 0; i < sources.size(); ++i) {
         const QString host = QUrl(sources.at(i).section(QLatin1Char(' '), 0, 0)).host();
         const QString origin = i < origins.size() ? origins.at(i) : QString();
         if (ourHosts.contains(host) || host.endsWith(QLatin1String(".archive.ubuntu.com"))
             || origin.compare(QLatin1String("Ubuntu"), Qt::CaseInsensitive) == 0
-            || origin.compare(QLatin1String("Raye"), Qt::CaseInsensitive) == 0)
-            return raye;
+            || origin.compare(QLatin1String("Slate"), Qt::CaseInsensitive) == 0)
+            return slate;
     }
     if (!sources.isEmpty()) {
         QString origin = origins.value(0);
@@ -440,14 +440,14 @@ QString publisherFor(const QString &package, const QStringList &sources, const Q
     }
 
     // Not in any archive apt knows: installed from the install image, or a
-    // .deb opened by hand. Only Raye's and Ubuntu's own builds count.
+    // .deb opened by hand. Only Slate's and Ubuntu's own builds count.
     static const QStringList ours = {
         QStringLiteral("lists.ubuntu.com"), QStringLiteral("@ubuntu.com"),
         QStringLiteral("@canonical.com"),   QStringLiteral("techoraye"),
     };
     for (const QString &mark : ours) {
         if (maintainer.contains(mark, Qt::CaseInsensitive))
-            return raye;
+            return slate;
     }
     return QString();
 }

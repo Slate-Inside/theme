@@ -21,7 +21,7 @@ class KlipperBackend;
 class Panel : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.raye.InputPanel")
+    Q_CLASSINFO("D-Bus Interface", "org.slate.InputPanel")
     Q_PROPERTY(QString mode READ mode WRITE setMode NOTIFY modeChanged)
     Q_PROPERTY(EmojiModel *emoji READ emoji CONSTANT)
     Q_PROPERTY(bool emojiLoaded READ emojiLoaded CONSTANT)

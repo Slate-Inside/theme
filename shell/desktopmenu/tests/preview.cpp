@@ -40,7 +40,7 @@ int main(int argc, char **argv)
     if (panel)
         c->setFormFactor(Plasma::Types::Horizontal);
     auto result = KPluginFactory::instantiatePlugin<Plasma::ContainmentActions>(
-        KPluginMetaData(QStringLiteral(RAYE_DESKTOPMENU_PLUGIN)), nullptr);
+        KPluginMetaData(QStringLiteral(SLATE_DESKTOPMENU_PLUGIN)), nullptr);
     if (!result)
         return 1;
     result.plugin->setContainment(c);

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Slate tray defaults
+Exec=/usr/libexec/slate-tray-defaults
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

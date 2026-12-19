@@ -1,16 +1,16 @@
-// raye-hypr-shell: the Raye taskbar, Start, quick settings, notifications
+// slate-hypr-shell: the Slate taskbar, Start, quick settings, notifications
 // and wallpaper on Hyprland. Plasma's own shell cannot run there, so this
-// host loads the same Raye views (from the installed applets) into
+// host loads the same Slate views (from the installed applets) into
 // layer-shell windows and feeds them from Hyprland instead of KWin.
 //
-//   raye-hypr-shell                     run the shell
-//   raye-hypr-shell --toggle WHAT       start, search, quick, centre, quicklinks
-//   raye-hypr-shell --snap DIR          left, right, up, down (Win+arrows)
-//   raye-hypr-shell --desktop           Win+D
-//   raye-hypr-shell --task N            Win+1...9
-//   raye-hypr-shell --launch ID         start an app by its desktop id
-//   raye-hypr-shell --close-desktop     Win+Ctrl+F4
-//   raye-hypr-shell --osd WHAT          volume, microphone, brightness
+//   slate-hypr-shell                     run the shell
+//   slate-hypr-shell --toggle WHAT       start, search, quick, centre, quicklinks
+//   slate-hypr-shell --snap DIR          left, right, up, down (Win+arrows)
+//   slate-hypr-shell --desktop           Win+D
+//   slate-hypr-shell --task N            Win+1...9
+//   slate-hypr-shell --launch ID         start an app by its desktop id
+//   slate-hypr-shell --close-desktop     Win+Ctrl+F4
+//   slate-hypr-shell --osd WHAT          volume, microphone, brightness
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -41,11 +41,11 @@ int callShell(const QString &method, const QVariantList &args)
 {
     QDBusMessage call = QDBusMessage::createMethodCall(QString::fromLatin1(ShellBus::service),
                                                        QString::fromLatin1(ShellBus::path),
-                                                       QStringLiteral("org.raye.HyprShell"), method);
+                                                       QStringLiteral("org.slate.HyprShell"), method);
     call.setArguments(args);
     const QDBusMessage reply = QDBusConnection::sessionBus().call(call, QDBus::Block, 2000);
     if (reply.type() == QDBusMessage::ErrorMessage) {
-        qWarning("raye-hypr-shell: the shell is not running (%s)", qPrintable(reply.errorMessage()));
+        qWarning("slate-hypr-shell: the shell is not running (%s)", qPrintable(reply.errorMessage()));
         return 1;
     }
     return 0;
@@ -58,7 +58,7 @@ int launch(QGuiApplication &app, const QString &desktopId)
         name.chop(8);
     const KService::Ptr service = KService::serviceByDesktopName(name);
     if (!service) {
-        qWarning("raye-hypr-shell: no app %s", qPrintable(desktopId));
+        qWarning("slate-hypr-shell: no app %s", qPrintable(desktopId));
         return 1;
     }
     auto *job = new KIO::ApplicationLauncherJob(service);
@@ -76,10 +76,10 @@ int launch(QGuiApplication &app, const QString &desktopId)
 int main(int argc, char **argv)
 {
     // apps started from here inherit these; a closed one stops Electron apps
-    RayeStdio::mend();
+    SlateStdio::mend();
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("raye-hypr-shell"));
-    app.setDesktopFileName(QStringLiteral("org.raye.hyprshell"));
+    app.setApplicationName(QStringLiteral("slate-hypr-shell"));
+    app.setDesktopFileName(QStringLiteral("org.slate.hyprshell"));
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
@@ -121,7 +121,7 @@ int main(int argc, char **argv)
             QString::fromLatin1(ShellBus::service), QDBusConnectionInterface::DontQueueService,
             QDBusConnectionInterface::DontAllowReplacement);
         if (!taken.isValid() || taken.value() != QDBusConnectionInterface::ServiceRegistered) {
-            qWarning("raye-hypr-shell: already running");
+            qWarning("slate-hypr-shell: already running");
             return 0;
         }
     }
@@ -137,6 +137,6 @@ int main(int argc, char **argv)
     if (parser.isSet(qml))
         engine.load(QUrl::fromUserInput(parser.value(qml), QDir::currentPath()));
     else
-        engine.loadFromModule("org.raye.hypr", "Shell");
+        engine.loadFromModule("org.slate.hypr", "Shell");
     return app.exec();
 }

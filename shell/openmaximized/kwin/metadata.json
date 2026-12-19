@@ -3,17 +3,17 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "Raye Linux"
+                "Name": "SlateOS"
             }
         ],
         "Description": "Apps open maximized",
         "Description[fr]": "Les applis s'ouvrent agrandies",
         "EnabledByDefault": true,
         "Icon": "window-maximize",
-        "Id": "org.raye.openmaximized",
+        "Id": "org.slate.openmaximized",
         "License": "GPL-3.0-or-later",
-        "Name": "Raye open maximized",
-        "Name[fr]": "Ouverture agrandie Raye",
+        "Name": "Slate open maximized",
+        "Name[fr]": "Ouverture agrandie Slate",
         "Version": "1.0"
     },
     "X-Plasma-API": "javascript",

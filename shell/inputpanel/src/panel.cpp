@@ -27,13 +27,13 @@ constexpr int s_restoreMs = 600; // then the clipboard gets its old text back
 constexpr int s_idleMs = 5 * 60 * 1000;
 constexpr int s_taskbarHeight = 48;
 const QSize s_panelSize(360, 460);
-const QString s_kwinScriptName = QStringLiteral("raye-inputpanel-query");
+const QString s_kwinScriptName = QStringLiteral("slate-inputpanel-query");
 
 // Run once by KWin: tells the panel where the pointer is and which window
 // has the keyboard, so it opens next to it and pastes the right way.
 const char s_kwinScript[] =
     "var w = workspace.activeWindow;\n"
-    "callDBus(\"org.raye.InputPanel\", \"/InputPanel\", \"org.raye.InputPanel\", \"placeAt\",\n"
+    "callDBus(\"org.slate.InputPanel\", \"/InputPanel\", \"org.slate.InputPanel\", \"placeAt\",\n"
     "    String(workspace.cursorPos.x), String(workspace.cursorPos.y), w ? String(w.resourceClass) : \"\");\n";
 
 bool onWayland()
@@ -83,8 +83,8 @@ Panel::Panel(KSharedConfigPtr state, QObject *parent)
     m_dictLoaded = m_dict.load(dirs, locales);
     m_emojiModel.reload();
 
-    m_kaomoji = parseCharGroups(readResource(QStringLiteral(":/raye-inputpanel/kaomoji.txt")), CharSplit::Lines);
-    m_symbols = parseCharGroups(readResource(QStringLiteral(":/raye-inputpanel/symbols.txt")), CharSplit::Spaces);
+    m_kaomoji = parseCharGroups(readResource(QStringLiteral(":/slate-inputpanel/kaomoji.txt")), CharSplit::Lines);
+    m_symbols = parseCharGroups(readResource(QStringLiteral(":/slate-inputpanel/symbols.txt")), CharSplit::Spaces);
 
     const KConfigGroup emojiGroup = m_state->group(QStringLiteral("Emoji"));
     m_emojiModel.setTone(emojiGroup.readEntry("Tone", 0));
@@ -112,7 +112,7 @@ Panel::Panel(KSharedConfigPtr state, QObject *parent)
     // The script KWin runs at each opening; private to this user.
     const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
     if (!runtime.isEmpty()) {
-        QFile file(runtime + QStringLiteral("/raye-inputpanel-query.js"));
+        QFile file(runtime + QStringLiteral("/slate-inputpanel-query.js"));
         if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
             file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
             file.write(s_kwinScript);
@@ -263,7 +263,7 @@ void Panel::showAt(const QPoint &pointer, bool known)
         if (!screen)
             screen = QGuiApplication::primaryScreen();
         // clear of the taskbar, on whichever edge it sits ([Taskbar] Position, BarHeight)
-        KSharedConfigPtr shellrc = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+        KSharedConfigPtr shellrc = KSharedConfig::openConfig(QStringLiteral("slateshellrc"));
         shellrc->reparseConfiguration();
         const KConfigGroup bar = shellrc->group(QStringLiteral("Taskbar"));
         const int thickness = qBound(40, bar.readEntry("BarHeight", s_taskbarHeight), 72);
@@ -272,7 +272,7 @@ void Panel::showAt(const QPoint &pointer, bool known)
                                     : Placement::corner(area, s_panelSize, 0);
         m_window->setScreen(screen);
         auto *layer = LayerShellQt::Window::get(m_window);
-        layer->setScope(QStringLiteral("raye-inputpanel"));
+        layer->setScope(QStringLiteral("slate-inputpanel"));
         layer->setLayer(LayerShellQt::Window::LayerTop);
         layer->setWantsToBeOnActiveScreen(false);
         layer->setScreen(screen);

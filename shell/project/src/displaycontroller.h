@@ -14,7 +14,7 @@
 class DisplayController : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.raye.Project")
+    Q_CLASSINFO("D-Bus Interface", "org.slate.Project")
     // "pc-only", "duplicate", "extend", "second-only", or "" when it is none of them
     Q_PROPERTY(QString currentMode READ currentMode NOTIFY changed)
     Q_PROPERTY(bool canChoose READ canChoose NOTIFY changed)

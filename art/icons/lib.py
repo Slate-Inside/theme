@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 #
-# The Raye icon themes, drawn from code:
+# The Slate icon themes, drawn from code:
 #
-#   icons/Raye/index.theme            light theme (Raye Day)
-#   icons/Raye-Dark/index.theme       dark theme (Raye Night)
-#   icons/Raye/<context>/<size>/*.svg the drawings
-#   icons/Raye-Dark/<context>/...     links to the Raye files, unless a
+#   icons/Slate/index.theme            light theme (Slate Day)
+#   icons/Slate-Dark/index.theme       dark theme (Slate Night)
+#   icons/Slate/<context>/<size>/*.svg the drawings
+#   icons/Slate-Dark/<context>/...     links to the Slate files, unless a
 #                                     drawing has a dark version
 #
 #   python3 art/icons/lib.py
@@ -39,14 +39,14 @@ SCALABLE = 64
 MODULES = ("places", "mimetypes", "apps", "symbolic", "actions")
 
 THEMES = {
-    "Raye": {
-        "name": "Raye", "name_fr": "Raye",
-        "comment": "Raye Linux icons, light", "comment_fr": "Icônes de Raye Linux, claires",
+    "Slate": {
+        "name": "Slate", "name_fr": "Slate",
+        "comment": "SlateOS icons, light", "comment_fr": "Icônes de SlateOS, claires",
         "inherits": "breeze,Papirus,hicolor",
     },
-    "Raye-Dark": {
-        "name": "Raye Dark", "name_fr": "Raye sombre",
-        "comment": "Raye Linux icons, dark", "comment_fr": "Icônes de Raye Linux, sombres",
+    "Slate-Dark": {
+        "name": "Slate Dark", "name_fr": "Slate sombre",
+        "comment": "SlateOS icons, dark", "comment_fr": "Icônes de SlateOS, sombres",
         "inherits": "breeze-dark,Papirus-Dark,hicolor",
     },
 }
@@ -56,7 +56,7 @@ CONTEXTS = {"places": "Places", "devices": "Devices", "mimetypes": "MimeTypes",
 
 
 def _brand() -> dict:
-    with open(os.path.join(ROOT, "tokens", "raye-tokens.json")) as f:
+    with open(os.path.join(ROOT, "tokens", "slate-tokens.json")) as f:
         return json.load(f)["brand"]
 
 
@@ -66,13 +66,13 @@ _B = _brand()
 VIOLET = _B["violet"]          # folder body
 GLOW = _B["magenta"]
 INK = _B["night.to"]
-FOLDER_BODY = (VIOLET, "#9A6BFF")
-FOLDER_BACK = ("#5B22D6", "#6A2EEB")
-FLAP = ("#A27BFF", "#9A70FF", "#9264FF")
-PAPER = ("#FFFFFF", "#F2F2F4")
-PAPER_EDGE = "#B8B7BD"
-GRAPHITE = ("#5E5C66", "#3F3E45", "#302F35")
-METAL = ("#F3F2F5", "#CBCAD0")
+FOLDER_BODY = (VIOLET, "#838894")
+FOLDER_BACK = ("#4D515A", "#595D68")
+FLAP = ("#8E939E", "#868B97", "#7D828F")
+PAPER = ("#FFFFFF", "#F2F2F2")
+PAPER_EDGE = "#B7B8B8"
+GRAPHITE = ("#5D5D5E", "#3F3F3F", "#2F3030")
+METAL = ("#F2F2F2", "#CACBCB")
 
 
 # ------------------------------------------------------------------ SVG
@@ -288,7 +288,7 @@ def folder_box(n: int) -> FolderBox:
 
 def folder(n: int, mark: str | None = None, opened: bool = False,
            flap: tuple[str, ...] = FLAP) -> Svg:
-    """The Raye folder: violet back with a tab, a sheet of paper, the
+    """The Slate folder: violet back with a tab, a sheet of paper, the
     lighter front flap, and a glyph on the flap."""
     s = Svg(n)
     b = folder_box(n)
@@ -374,7 +374,7 @@ def page(n: int, lines: bool = False) -> tuple[Svg, PageBox]:
     fold = poly((p.right - c, p.top), (p.right - c, p.top + c - r), (p.right - c + r, p.top + c),
                 (p.right, p.top + c))
     s.path(fold, fill=s.linear(p.right - c, p.top + c, p.right - c / 2, p.top + c / 2,
-                               ("#DBDAE0", "#F6F6F8")))
+                               ("#DADBDB", "#F6F6F6")))
     s.path(f"M{f(p.right - c + 0.5)} {f(p.top + 0.5)}V{f(p.top + c - r)}"
            f"A{f(r)} {f(r)} 0 0 0 {f(p.right - c + r)} {f(p.top + c - 0.5)}H{f(p.right - 0.5)}",
            stroke=PAPER_EDGE, width=1, opacity=0.9)
@@ -383,7 +383,7 @@ def page(n: int, lines: bool = False) -> tuple[Svg, PageBox]:
     return s, p
 
 
-def text_lines(s: Svg, p: PageBox, count: int, colour: str = "#918F9A") -> None:
+def text_lines(s: Svg, p: PageBox, count: int, colour: str = "#909091") -> None:
     n = s.n
     gap = max(2, round(n / 10))
     x0 = p.left + max(2, round(n / 8)) - (1 if n == 16 else 0)
@@ -417,8 +417,8 @@ class IconSet:
     """What a module draws: context -> {name: drawing(n) -> Svg}, the
     aliases (name -> another name, maybe in another context as
     "context/name"), and the drawings that need a dark version
-    (name -> drawing used in Raye-Dark; a drawing that returns None at a
-    size links to Raye there)."""
+    (name -> drawing used in Slate-Dark; a drawing that returns None at a
+    size links to Slate there)."""
     icons: dict[str, dict[str, Callable[[int], Svg]]]
     aliases: dict[str, dict[str, str]] = field(default_factory=dict)
     dark: dict[str, dict[str, Callable[[int], Svg]]] = field(default_factory=dict)
@@ -460,10 +460,10 @@ def index_theme(theme: str, dirs: list[str]) -> str:
 
 
 def write(out: str = OUT) -> dict[str, int]:
-    """Draws every set into out/Raye and links or draws out/Raye-Dark.
+    """Draws every set into out/Slate and links or draws out/Slate-Dark.
     Returns a count of files per context."""
     sets = load_sets()
-    light, dark = os.path.join(out, "Raye"), os.path.join(out, "Raye-Dark")
+    light, dark = os.path.join(out, "Slate"), os.path.join(out, "Slate-Dark")
     contexts = sorted({c for st in sets for c in st.icons})
     for theme_dir in (light, dark):
         for c in contexts:
@@ -488,7 +488,7 @@ def write(out: str = OUT) -> dict[str, int]:
                         with open(dpath, "w") as fh:
                             fh.write(dark_svg.text())
                     else:
-                        os.symlink(f"../../../Raye/{ctx}/{sd}/{name}.svg", dpath)
+                        os.symlink(f"../../../Slate/{ctx}/{sd}/{name}.svg", dpath)
         for ctx, aliases in st.aliases.items():
             for sd in size_dirs():
                 for theme_dir in (light, dark):
@@ -496,7 +496,7 @@ def write(out: str = OUT) -> dict[str, int]:
                         tctx, tname = target.split("/") if "/" in target else (ctx, target)
                         rel = f"{tname}.svg" if tctx == ctx else f"../../{tctx}/{sd}/{tname}.svg"
                         os.symlink(rel, os.path.join(theme_dir, ctx, sd, alias + ".svg"))
-    for theme, theme_dir in (("Raye", light), ("Raye-Dark", dark)):
+    for theme, theme_dir in (("Slate", light), ("Slate-Dark", dark)):
         dirs = sorted(f"{c}/{sd}" for c in contexts for sd in size_dirs()
                       if os.path.isdir(os.path.join(theme_dir, c, sd)))
         with open(os.path.join(theme_dir, "index.theme"), "w") as fh:

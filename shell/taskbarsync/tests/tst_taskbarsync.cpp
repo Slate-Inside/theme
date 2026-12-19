@@ -9,7 +9,7 @@
 
 using namespace Qt::StringLiterals;
 
-static const QString QS_SCENE = u"knownWidgetTypes.push('org.raye.quicksettings'); var m = __rayeTaskbar();"
+static const QString QS_SCENE = u"knownWidgetTypes.push('org.slate.quicksettings'); var m = __slateTaskbar();"
                                 "m.applets.forEach(function (w) { w.geometry = m.geometryOf(w); });"_s;
 
 class TaskbarSyncTest : public QObject
@@ -29,8 +29,8 @@ private:
     static QString run(const QString &scene, const QString &check, int runs = 1)
     {
         QJSEngine engine;
-        const QString mockPath = QStringLiteral(RAYE_TASKBARSYNC_DIR "/tests/mock.js");
-        const QString syncPath = QStringLiteral(RAYE_TASKBARSYNC_DIR "/sync.js");
+        const QString mockPath = QStringLiteral(SLATE_TASKBARSYNC_DIR "/tests/mock.js");
+        const QString syncPath = QStringLiteral(SLATE_TASKBARSYNC_DIR "/sync.js");
         QJSValue r = engine.evaluate(read(mockPath), mockPath);
         if (r.isError())
             return QStringLiteral("mock: ") + r.toString();
@@ -58,12 +58,12 @@ private:
     static QString runSwitch(const QString &scene, const QString &mode, const QString &check)
     {
         QJSEngine engine;
-        const QString mockPath = QStringLiteral(RAYE_TASKBARSYNC_DIR "/tests/mock.js");
-        const QString switchPath = QStringLiteral(RAYE_TASKBARSYNC_DIR "/switch.js");
+        const QString mockPath = QStringLiteral(SLATE_TASKBARSYNC_DIR "/tests/mock.js");
+        const QString switchPath = QStringLiteral(SLATE_TASKBARSYNC_DIR "/switch.js");
         QJSValue r = engine.evaluate(read(mockPath), mockPath);
         if (r.isError())
             return QStringLiteral("mock: ") + r.toString();
-        r = engine.evaluate(scene + QStringLiteral("; var RAYE_SWITCH_MODE = '") + mode + QStringLiteral("';"));
+        r = engine.evaluate(scene + QStringLiteral("; var SLATE_SWITCH_MODE = '") + mode + QStringLiteral("';"));
         if (r.isError())
             return QStringLiteral("scene: ") + r.toString();
         r = engine.evaluate(read(switchPath), switchPath);
@@ -112,7 +112,7 @@ private Q_SLOTS:
     void secondRunChangesNothing()
     {
         QCOMPARE(run(u"screenCount = 2; __mainTaskbar();"_s, u"__log.length + ' ' + __panels.length"_s, 2), u"0 2"_s);
-        QCOMPARE(run(u"screenCount = 3; __files['raye-taskbarrc'] = {Taskbar: {MultiDisplayButtons: 'window-only'}}; __mainTaskbar();"_s,
+        QCOMPARE(run(u"screenCount = 3; __files['slate-taskbarrc'] = {Taskbar: {MultiDisplayButtons: 'window-only'}}; __mainTaskbar();"_s,
                      u"__log.join(';')"_s, 3),
                  QString());
     }
@@ -120,21 +120,21 @@ private Q_SLOTS:
     void allDisplaysOffRemovesThem()
     {
         QCOMPARE(run(u"screenCount = 2; __mainTaskbar(); var s = __secondary(1);"
-                     "__files['raye-taskbarrc'] = {Taskbar: {AllDisplays: 'false'}};"_s,
+                     "__files['slate-taskbarrc'] = {Taskbar: {AllDisplays: 'false'}};"_s,
                      u"__panels.length + ' ' + s.removed"_s),
                  u"1 true"_s);
     }
 
     void buttonsOnWindowScreenOnly()
     {
-        const QString scene = u"screenCount = 2; var m = __mainTaskbar(); __files['raye-taskbarrc'] = {Taskbar: {MultiDisplayButtons: 'window-only'}};"_s;
+        const QString scene = u"screenCount = 2; var m = __mainTaskbar(); __files['slate-taskbarrc'] = {Taskbar: {MultiDisplayButtons: 'window-only'}};"_s;
         QCOMPARE(run(scene, u"var t = __tasks(__secondaries()[0]); __tasks(m).get('General','showOnlyCurrentScreen') + ' ' + t.get('General','showOnlyCurrentScreen') + ' [' + (t.get('General','launchers') || '') + ']'"_s),
                  u"true true []"_s);
     }
 
     void buttonsOnMainAndWindowScreen()
     {
-        const QString scene = u"screenCount = 2; var m = __mainTaskbar(); __files['raye-taskbarrc'] = {Taskbar: {MultiDisplayButtons: 'main-and-window'}};"_s;
+        const QString scene = u"screenCount = 2; var m = __mainTaskbar(); __files['slate-taskbarrc'] = {Taskbar: {MultiDisplayButtons: 'main-and-window'}};"_s;
         QCOMPARE(run(scene, u"var t = __tasks(__secondaries()[0]); __tasks(m).get('General','showOnlyCurrentScreen') + ' ' + t.get('General','showOnlyCurrentScreen') + ' [' + (t.get('General','launchers') || '') + ']'"_s),
                  u"false true []"_s);
     }
@@ -149,7 +149,7 @@ private Q_SLOTS:
 
     void unknownValuesFallBackToDefaults()
     {
-        QCOMPARE(run(u"screenCount = 2; var m = __mainTaskbar(); __files['raye-taskbarrc'] = {Taskbar: {AllDisplays: 'maybe', MultiDisplayButtons: 'odd'}};"_s,
+        QCOMPARE(run(u"screenCount = 2; var m = __mainTaskbar(); __files['slate-taskbarrc'] = {Taskbar: {AllDisplays: 'maybe', MultiDisplayButtons: 'odd'}};"_s,
                      u"__secondaries().length + ' ' + __tasks(__secondaries()[0]).get('General','showOnlyCurrentScreen')"_s),
                  u"1 false"_s);
     }
@@ -206,17 +206,17 @@ private Q_SLOTS:
     {
         const QString scene = u"screenCount = 3; var m = __mainTaskbar();"_s;
         QCOMPARE(run(scene, u"var k = __secondaries()[0].widgets('org.kde.plasma.kickoff')[0]; k.get('General','icon') + ' ' + k.get('General','favoritesPortedToKAstats')"_s),
-                 u"raye-eye true"_s);
+                 u"slate-eye true"_s);
         // the wrapper is told every Start button, the main one first
         QCOMPARE(run(scene, u"var ids = [m.widgets('org.kde.plasma.kickoff')[0].id].concat(__secondaries().map(function (p) { return p.widgets('org.kde.plasma.kickoff')[0].id; }));"
-                            "__printed.join('').indexOf('raye-taskbar-starts: ' + ids.join(' ') + '\\n') >= 0"_s),
+                            "__printed.join('').indexOf('slate-taskbar-starts: ' + ids.join(' ') + '\\n') >= 0"_s),
                  u"true"_s);
     }
 
     void olderSecondaryIsMadeAgain()
     {
         // made before Start was on every taskbar: apps, tray and clock only
-        QCOMPARE(run(u"screenCount = 2; __mainTaskbar(); var old = __panel(1); old.set('Raye','Role','secondary');"
+        QCOMPARE(run(u"screenCount = 2; __mainTaskbar(); var old = __panel(1); old.set('Slate','Role','secondary');"
                      "['org.kde.plasma.panelspacer','org.kde.plasma.icontasks','org.kde.plasma.panelspacer','org.kde.plasma.systemtray',"
                      "'org.kde.plasma.digitalclock','org.kde.plasma.showdesktop'].forEach(function (w) { old.addWidget(w); });"_s,
                      u"old.removed + ' ' + __secondaries().length + ' ' + __secondaries()[0].widgets('org.kde.plasma.kickoff').length + ' ' + __secondaries()[0].screen"_s),
@@ -242,42 +242,42 @@ private Q_SLOTS:
     void copyWithATrayIsMadeAgain()
     {
         // made when copies still had a tray: made again without it
-        QCOMPARE(run(u"screenCount = 2; __mainTaskbar(); var old = __panel(1); old.set('Raye','Role','secondary');"
+        QCOMPARE(run(u"screenCount = 2; __mainTaskbar(); var old = __panel(1); old.set('Slate','Role','secondary');"
                      "['org.kde.plasma.panelspacer','org.kde.plasma.kickoff','org.kde.plasma.icontasks','org.kde.plasma.panelspacer',"
                      "'org.kde.plasma.systemtray','org.kde.plasma.digitalclock','org.kde.plasma.showdesktop'].forEach(function (w) { old.addWidget(w); });"_s,
                      u"old.removed + ' ' + __secondaries().length + ' ' + __secondaries()[0].widgets('org.kde.plasma.systemtray').length"_s),
                  u"true 1 0"_s);
     }
 
-    void rayeTaskbarIsCopied()
+    void slateTaskbarIsCopied()
     {
-        const QString scene = u"screenCount = 2; var m = __rayeTaskbar();"_s;
+        const QString scene = u"screenCount = 2; var m = __slateTaskbar();"_s;
         QCOMPARE(run(scene, u"__secondaries()[0].applets.map(function (a) { return a.plugin; }).join(',')"_s),
-                 u"org.raye.start,org.raye.taskbar,org.raye.clock,org.kde.plasma.showdesktop"_s);
-        // the Raye task list keeps its own pins and filter (rayeshellrc):
+                 u"org.slate.start,org.slate.taskbar,org.slate.clock,org.kde.plasma.showdesktop"_s);
+        // the Slate task list keeps its own pins and filter (slateshellrc):
         // the script writes neither, nor the width it publishes
-        QCOMPARE(run(scene, u"var t = __secondaries()[0].widgets('org.raye.taskbar')[0]; [t.get('General','launchers'), t.get('General','showOnlyCurrentScreen'), t.get('General','rowWidth'), m.widgets('org.raye.taskbar')[0].get('General','showOnlyCurrentScreen')].map(String).join(' ')"_s),
+        QCOMPARE(run(scene, u"var t = __secondaries()[0].widgets('org.slate.taskbar')[0]; [t.get('General','launchers'), t.get('General','showOnlyCurrentScreen'), t.get('General','rowWidth'), m.widgets('org.slate.taskbar')[0].get('General','showOnlyCurrentScreen')].map(String).join(' ')"_s),
                  u"undefined undefined undefined undefined"_s);
         QCOMPARE(run(scene, u"__log.join(';')"_s, 2), QString());
     }
 
-    void rayeClockTakesTheBellOutOfTheTray()
+    void slateClockTakesTheBellOutOfTheTray()
     {
         // the clock draws the toasts: the stock applet leaves the tray,
         // or every notification pops up twice
-        QCOMPARE(run(u"var m = __rayeTaskbar();"_s,
+        QCOMPARE(run(u"var m = __slateTaskbar();"_s,
                      u"var t = m.widgets('org.kde.plasma.systemtray')[0]; '[' + t.get('General','hiddenItems') + '] ' + t.get('General','extraItems')"_s),
                  u"[undefined] org.kde.plasma.volume,org.kde.plasma.battery"_s);
-        QCOMPARE(run(u"var m = __rayeTaskbar(); var t = m.widgets('org.kde.plasma.systemtray')[0]; t.set('General','hiddenItems','org.kde.kscreen,org.kde.plasma.notifications'); t.set('General','shownItems','org.kde.plasma.notifications,a');"_s,
+        QCOMPARE(run(u"var m = __slateTaskbar(); var t = m.widgets('org.kde.plasma.systemtray')[0]; t.set('General','hiddenItems','org.kde.kscreen,org.kde.plasma.notifications'); t.set('General','shownItems','org.kde.plasma.notifications,a');"_s,
                      u"var t = m.widgets('org.kde.plasma.systemtray')[0]; t.get('General','hiddenItems') + ' ' + t.get('General','shownItems')"_s),
                  u"org.kde.kscreen a"_s);
         // a second run changes nothing
-        QCOMPARE(run(u"__rayeTaskbar();"_s, u"__log.join(';')"_s, 2), QString());
+        QCOMPARE(run(u"__slateTaskbar();"_s, u"__log.join(';')"_s, 2), QString());
         // the stock clock keeps the tray as it is
         QCOMPARE(run(u"var m = __mainTaskbar();"_s, u"m.widgets('org.kde.plasma.systemtray')[0].get('General','hiddenItems')"_s),
                  u"org.kde.kscreen,org.kde.plasma.clipboard"_s);
-        // and it comes back when the Raye clock is gone, if it was taken here
-        const QString taken = u"var m = __mainTaskbar(); var t = m.widgets('org.kde.plasma.systemtray')[0]; t.set('General','extraItems','org.kde.plasma.volume'); t.set('Raye','BellTaken','true');"_s;
+        // and it comes back when the Slate clock is gone, if it was taken here
+        const QString taken = u"var m = __mainTaskbar(); var t = m.widgets('org.kde.plasma.systemtray')[0]; t.set('General','extraItems','org.kde.plasma.volume'); t.set('Slate','BellTaken','true');"_s;
         QCOMPARE(run(taken, u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
                  u"org.kde.plasma.volume,org.kde.plasma.notifications"_s);
         const QString byChoice = u"var m = __mainTaskbar(); var t = m.widgets('org.kde.plasma.systemtray')[0]; t.set('General','extraItems','org.kde.plasma.volume');"_s;
@@ -289,16 +289,16 @@ private Q_SLOTS:
     {
         // the owner's taskbar: centred, Firefox pinned as "default browser"
         QCOMPARE(runSwitch(u"var m = __mainTaskbar();"_s, u"read"_s, u"__printed.join('')"_s),
-                 u"raye-taskbar-pins: org.kde.dolphin.desktop,firefox.desktop,org.raye.store.desktop\nraye-taskbar-alignment: center\n"
-                 "raye-taskbar-start: "_s + QString::number(3) + u"\n"_s);
+                 u"slate-taskbar-pins: org.kde.dolphin.desktop,firefox.desktop,org.slate.store.desktop\nslate-taskbar-alignment: center\n"
+                 "slate-taskbar-start: "_s + QString::number(3) + u"\n"_s);
         // Start first: left aligned
         QCOMPARE(runSwitch(u"var m = __mainTaskbar(); m.set('General','AppletOrder', [m.applets[1].id, m.applets[2].id, m.applets[0].id].join(';'));"_s,
                            u"read"_s, u"__printed.join('').split('\\n')[1]"_s),
-                 u"raye-taskbar-alignment: left"_s);
+                 u"slate-taskbar-alignment: left"_s);
         // another browser: the browser pin is dropped, never a blank one
         QCOMPARE(runSwitch(u"var m = __mainTaskbar(); __defaultBrowser = 'google-chrome.desktop';"_s, u"read"_s,
                            u"__printed.join('').split('\\n')[0]"_s),
-                 u"raye-taskbar-pins: org.kde.dolphin.desktop,org.raye.store.desktop"_s);
+                 u"slate-taskbar-pins: org.kde.dolphin.desktop,org.slate.store.desktop"_s);
         // nothing changed by reading
         QCOMPARE(runSwitch(u"var m = __mainTaskbar();"_s, u"read"_s, u"__log.join(';')"_s), QString());
     }
@@ -306,64 +306,64 @@ private Q_SLOTS:
     void switchReadsStartFavourites()
     {
         // the stock Start's order of favourites, apps that are gone dropped
-        QCOMPARE(runSwitch(u"var RAYE_START_ORDER = 'preferred://browser,applications:org.kde.dolphin.desktop,"
+        QCOMPARE(runSwitch(u"var SLATE_START_ORDER = 'preferred://browser,applications:org.kde.dolphin.desktop,"
                            "applications:org.kde.discover.desktop,org.kde.konsole,applications:org.kde.dolphin.desktop';"
                            "__apps.push('org.kde.konsole.desktop');"_s,
                            u"start"_s, u"__printed.join('')"_s),
-                 u"raye-start-pins: firefox.desktop,org.kde.dolphin.desktop,org.kde.konsole.desktop\n"_s);
+                 u"slate-start-pins: firefox.desktop,org.kde.dolphin.desktop,org.kde.konsole.desktop\n"_s);
     }
 
-    void switchMakesTheRayeTaskbar()
+    void switchMakesTheSlateTaskbar()
     {
         const QString scene = u"screenCount = 2; var m = __mainTaskbar(); m.height = 52; m.hiding = 'autohide'; var s = __secondary(1);"_s;
         QCOMPARE(runSwitch(scene, u"apply"_s,
                            u"[m.removed, s.removed, __panels.length].join(' ') + ' ' + __panels[0].applets.map(function (a) { return a.plugin; }).join(',')"_s),
-                 u"true true 1 org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.clock"_s);
+                 u"true true 1 org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.clock"_s);
         // same screen, size, auto-hide; the tray keeps its settings
         QCOMPARE(runSwitch(scene, u"apply"_s,
                            u"var p = __panels[0]; [p.screen, p.height, p.hiding, p.widgets('org.kde.plasma.systemtray')[0].get('General','hiddenItems')].join(' ')"_s),
                  u"0 52 autohide org.kde.kscreen,org.kde.plasma.clipboard"_s);
-        QCOMPARE(runSwitch(scene, u"apply"_s, u"__printed.join('')"_s), u"raye-taskbar-switch: switched 1\n"_s);
+        QCOMPARE(runSwitch(scene, u"apply"_s, u"__printed.join('')"_s), u"slate-taskbar-switch: switched 1\n"_s);
     }
 
-    void switchNeedsTheRayeApplets()
+    void switchNeedsTheSlateApplets()
     {
-        QCOMPARE(runSwitch(u"var m = __mainTaskbar(); knownWidgetTypes = ['org.raye.taskbar'];"_s, u"apply"_s,
+        QCOMPARE(runSwitch(u"var m = __mainTaskbar(); knownWidgetTypes = ['org.slate.taskbar'];"_s, u"apply"_s,
                            u"__printed.join('') + m.removed + ' ' + __log.length"_s),
-                 u"raye-taskbar-switch: not installed: org.raye.start org.raye.clock\nfalse 0"_s);
-        // a Raye taskbar already: nothing to do
-        QCOMPARE(runSwitch(u"__rayeTaskbar();"_s, u"apply"_s, u"__printed.join('') + __log.length"_s),
-                 u"raye-taskbar-switch: nothing to switch\n0"_s);
+                 u"slate-taskbar-switch: not installed: org.slate.start org.slate.clock\nfalse 0"_s);
+        // a Slate taskbar already: nothing to do
+        QCOMPARE(runSwitch(u"__slateTaskbar();"_s, u"apply"_s, u"__printed.join('') + __log.length"_s),
+                 u"slate-taskbar-switch: nothing to switch\n0"_s);
     }
 
-    void rayeDevicesTakeThePlaceOfTheStockOne()
+    void slateDevicesTakeThePlaceOfTheStockOne()
     {
-        const QString scene = u"knownWidgetTypes.push('org.raye.devices'); var m = __mainTaskbar();"
+        const QString scene = u"knownWidgetTypes.push('org.slate.devices'); var m = __mainTaskbar();"
                               "m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.volume,org.kde.plasma.devicenotifier');"_s;
         QCOMPARE(run(scene, u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
-                 u"org.kde.plasma.volume,org.raye.devices"_s);
+                 u"org.kde.plasma.volume,org.slate.devices"_s);
         QCOMPARE(run(scene, u"__log.join(';')"_s, 2), QString());
         // not installed: the stock one stays
         QCOMPARE(run(u"var m = __mainTaskbar(); m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.devicenotifier');"_s,
                      u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
                  u"org.kde.plasma.devicenotifier"_s);
-        // the Raye one removed again: the stock one comes back
-        QCOMPARE(run(u"var m = __mainTaskbar(); m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.volume,org.raye.devices');"_s,
+        // the Slate one removed again: the stock one comes back
+        QCOMPARE(run(u"var m = __mainTaskbar(); m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.volume,org.slate.devices');"_s,
                      u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
                  u"org.kde.plasma.volume,org.kde.plasma.devicenotifier"_s);
     }
 
-    void rayeKeyboardTakesThePlaceOfTheStockOne()
+    void slateKeyboardTakesThePlaceOfTheStockOne()
     {
-        const QString scene = u"knownWidgetTypes.push('org.raye.touchkeyboard'); var m = __mainTaskbar();"
+        const QString scene = u"knownWidgetTypes.push('org.slate.touchkeyboard'); var m = __mainTaskbar();"
                               "m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.volume,org.kde.plasma.manage-inputmethod');"_s;
         QCOMPARE(run(scene, u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
-                 u"org.kde.plasma.volume,org.raye.touchkeyboard"_s);
+                 u"org.kde.plasma.volume,org.slate.touchkeyboard"_s);
         QCOMPARE(run(scene, u"__log.join(';')"_s, 2), QString());
         // a tray without the stock one gets it too
-        QCOMPARE(run(u"knownWidgetTypes.push('org.raye.touchkeyboard'); var m = __mainTaskbar(); m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.volume');"_s,
+        QCOMPARE(run(u"knownWidgetTypes.push('org.slate.touchkeyboard'); var m = __mainTaskbar(); m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.volume');"_s,
                      u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
-                 u"org.kde.plasma.volume,org.raye.touchkeyboard"_s);
+                 u"org.kde.plasma.volume,org.slate.touchkeyboard"_s);
         // not installed: the stock one stays
         QCOMPARE(run(u"var m = __mainTaskbar(); m.widgets('org.kde.plasma.systemtray')[0].set('General','extraItems','org.kde.plasma.manage-inputmethod');"_s,
                      u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
@@ -375,7 +375,7 @@ private Q_SLOTS:
     void quickSettingsGoesBetweenTheTrayAndTheClock()
     {
         QCOMPARE(run(QS_SCENE, u"__shown(m)"_s),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
     }
 
     void quickSettingsTakesItsItemsOutOfTheTray()
@@ -394,7 +394,7 @@ private Q_SLOTS:
     void quickSettingsIsDroppedBeforeTheClockOnABarOnScreen()
     {
         QCOMPARE(run(QS_SCENE, u"m.widgets().map(function (w) { return w.plugin; }).join(',')"_s),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
     }
 
     // The first sign-in: the bar was not laid out when the pill came, so it
@@ -403,19 +403,19 @@ private Q_SLOTS:
     void quickSettingsShownAfterTheClockIsDroppedAgainBeforeIt()
     {
         const QString scene = QS_SCENE
-            + u"var c = m.widgets('org.raye.clock')[0];"
-              "var q = m.addWidget('org.raye.quicksettings'); q.set('General','x','1');"
+            + u"var c = m.widgets('org.slate.clock')[0];"
+              "var q = m.addWidget('org.slate.quicksettings'); q.set('General','x','1');"
               "m.applets.forEach(function (w) { w.geometry = m.geometryOf(w); });"_s;
         const QString live = u"m.widgets().filter(function (w) { return !w.destroyed; }).map(function (w) { return w.plugin; }).join(',')"_s;
         QCOMPARE(run(scene, live),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
-        QCOMPARE(run(scene, u"var p = m.widgets('org.raye.quicksettings').filter(function (w) { return !w.destroyed; });"
-                            "p.length + ' ' + (p[0] !== q) + ' ' + p[0].get('General','x') + ' ' + (m.widgets('org.raye.clock')[0] === c)"_s),
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
+        QCOMPARE(run(scene, u"var p = m.widgets('org.slate.quicksettings').filter(function (w) { return !w.destroyed; });"
+                            "p.length + ' ' + (p[0] !== q) + ' ' + p[0].get('General','x') + ' ' + (m.widgets('org.slate.clock')[0] === c)"_s),
                  u"1 true 1 true"_s);
         QCOMPARE(run(scene, u"__log.filter(function (l) { return l.split('|')[1] == 'remove'; }).join(';')"_s),
-                 QString::number(1) + u"|remove|org.raye.quicksettings"_s);
+                 QString::number(1) + u"|remove|org.slate.quicksettings"_s);
         QCOMPARE(run(scene, live, 2),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
         QCOMPARE(run(scene, u"__log.join(';')"_s, 2), QString());
     }
 
@@ -425,9 +425,9 @@ private Q_SLOTS:
     {
         const QString scene = QS_SCENE + u"m.dropIgnored = true;"_s;
         QCOMPARE(run(scene, u"__shown(m)"_s),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
         QCOMPARE(run(scene, u"__shown(m)"_s, 2),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
     }
 
     // The first sign-in with two screens. Making the clock again left the
@@ -439,11 +439,11 @@ private Q_SLOTS:
         const QString scene = QS_SCENE + u"screenCount = 2;"_s;
         QCOMPARE(run(scene, u"__log.filter(function (l) { return / remove/.test(l.replace('|', ' ')); }).join(';')"_s), QString());
         QCOMPARE(run(scene, u"__shown(m)"_s),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
         QCOMPARE(run(scene, u"__shown(__secondaries()[0])"_s),
-                 u"org.raye.start,org.raye.taskbar,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.slate.clock,org.kde.plasma.showdesktop"_s);
         QCOMPARE(run(scene, u"__shown(__secondaries()[0])"_s, 2),
-                 u"org.raye.start,org.raye.taskbar,org.raye.clock,org.kde.plasma.showdesktop"_s);
+                 u"org.slate.start,org.slate.taskbar,org.slate.clock,org.kde.plasma.showdesktop"_s);
     }
 
     // An account made by the image of 2026-11-08 has the pill after the
@@ -452,14 +452,14 @@ private Q_SLOTS:
     void quickSettingsAfterTheClockMovesInFrontOfIt()
     {
         const QString scene = QS_SCENE
-            + u"var c = m.widgets('org.raye.clock')[0]; c.set('General','focusMinutes','45'); c.set('General/Popup','x','1');"
-              "m.addWidget('org.raye.quicksettings');"
+            + u"var c = m.widgets('org.slate.clock')[0]; c.set('General','focusMinutes','45'); c.set('General/Popup','x','1');"
+              "m.addWidget('org.slate.quicksettings');"
               "m.set('General','AppletOrder', m.applets.map(function (a) { return a.id; }).join(';'));"_s;
         QCOMPARE(run(scene, u"__shown(m)"_s),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop"_s);
-        QCOMPARE(run(scene, u"var k = m.widgets('org.raye.clock'); (k[0] === c) + ' ' + k[0].get('General','focusMinutes') + ' ' + k[0].get('General/Popup','x')"_s),
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop"_s);
+        QCOMPARE(run(scene, u"var k = m.widgets('org.slate.clock'); (k[0] === c) + ' ' + k[0].get('General','focusMinutes') + ' ' + k[0].get('General/Popup','x')"_s),
                  u"true 45 1"_s);
-        QCOMPARE(run(scene, u"m.widgets('org.raye.clock').length + ' ' + m.widgets('org.raye.quicksettings').length"_s), u"1 1"_s);
+        QCOMPARE(run(scene, u"m.widgets('org.slate.clock').length + ' ' + m.widgets('org.slate.quicksettings').length"_s), u"1 1"_s);
         // the bar re-reads the setting it lays itself out from
         QCOMPARE(run(scene, u"__log.filter(function (l) { return l == m.id + '|reload'; }).length"_s), u"1"_s);
     }
@@ -470,11 +470,11 @@ private Q_SLOTS:
     void startGoesBackBeforeTheTaskbar()
     {
         const QString after = QS_SCENE + u"var a = m.applets; m.set('General','AppletOrder', [a[1], a[0]].concat(a.slice(2)).map(function (w) { return w.id; }).join(';'));"_s;
-        QCOMPARE(run(after, u"__shown(m).split(',').slice(0, 2).join(',')"_s), u"org.raye.start,org.raye.taskbar"_s);
-        const QString gone = QS_SCENE + u"m.widgets('org.raye.start')[0].remove(); __settle();"_s;
-        QCOMPARE(run(gone, u"__shown(m).split(',').slice(0, 2).join(',')"_s), u"org.raye.start,org.raye.taskbar"_s);
+        QCOMPARE(run(after, u"__shown(m).split(',').slice(0, 2).join(',')"_s), u"org.slate.start,org.slate.taskbar"_s);
+        const QString gone = QS_SCENE + u"m.widgets('org.slate.start')[0].remove(); __settle();"_s;
+        QCOMPARE(run(gone, u"__shown(m).split(',').slice(0, 2).join(',')"_s), u"org.slate.start,org.slate.taskbar"_s);
         const QString kde = gone + u"m.addWidget('org.kde.plasma.kickoff');"_s;
-        QCOMPARE(run(kde, u"m.widgets('org.raye.start').length"_s), u"0"_s);
+        QCOMPARE(run(kde, u"m.widgets('org.slate.start').length"_s), u"0"_s);
     }
 
     // A launcher icon behind the clock stays the same widget: Plasma
@@ -484,17 +484,17 @@ private Q_SLOTS:
     {
         const QString scene = QS_SCENE
             + u"var tv = m.addWidget('org.kde.plasma.icon');"
-              "tv.set('', 'url', 'file:///usr/share/applications/org.raye.taskview.desktop');"
-              "tv.set('', 'localPath', '/home/u/.local/share/plasma_icons/org.raye.taskview.desktop');"_s;
+              "tv.set('', 'url', 'file:///usr/share/applications/org.slate.taskview.desktop');"
+              "tv.set('', 'localPath', '/home/u/.local/share/plasma_icons/org.slate.taskview.desktop');"_s;
         QCOMPARE(run(scene, u"var c = m.widgets('org.kde.plasma.icon'); c.length + ' ' + (c[0] === tv) + ' ' + c[0].get('', 'localPath')"_s),
-                 u"1 true /home/u/.local/share/plasma_icons/org.raye.taskview.desktop"_s);
+                 u"1 true /home/u/.local/share/plasma_icons/org.slate.taskview.desktop"_s);
         QCOMPARE(run(scene, u"__shown(m)"_s),
-                 u"org.raye.start,org.raye.taskbar,org.kde.plasma.systemtray,org.raye.quicksettings,org.raye.clock,org.kde.plasma.showdesktop,org.kde.plasma.icon"_s);
+                 u"org.slate.start,org.slate.taskbar,org.kde.plasma.systemtray,org.slate.quicksettings,org.slate.clock,org.kde.plasma.showdesktop,org.kde.plasma.icon"_s);
     }
 
     void quickSettingsIsAddedOnceAndASecondRunChangesNothing()
     {
-        QCOMPARE(run(QS_SCENE, u"m.widgets('org.raye.quicksettings').length"_s, 2), u"1"_s);
+        QCOMPARE(run(QS_SCENE, u"m.widgets('org.slate.quicksettings').length"_s, 2), u"1"_s);
         QCOMPARE(run(QS_SCENE, u"__log.join(';')"_s, 2), QString());
     }
 
@@ -503,40 +503,40 @@ private Q_SLOTS:
     {
         const QString scene = QS_SCENE + u"screenCount = 2;"_s;
         QCOMPARE(run(scene, u"panels().length"_s), u"2"_s);
-        QCOMPARE(run(scene, u"panels().filter(function (p) { return p !== m; })[0].widgets('org.raye.quicksettings').length"_s), u"0"_s);
-        QCOMPARE(run(scene, u"panels().filter(function (p) { return p !== m; })[0].widgets('org.raye.clock').length"_s), u"1"_s);
+        QCOMPARE(run(scene, u"panels().filter(function (p) { return p !== m; })[0].widgets('org.slate.quicksettings').length"_s), u"0"_s);
+        QCOMPARE(run(scene, u"panels().filter(function (p) { return p !== m; })[0].widgets('org.slate.clock').length"_s), u"1"_s);
     }
 
-    // the applet not installed, or a bar without the Raye clock: nothing moves
+    // the applet not installed, or a bar without the Slate clock: nothing moves
     void withoutTheAppletTheTrayKeepsItsItems()
     {
-        const QString scene = u"var m = __rayeTaskbar();"_s;
+        const QString scene = u"var m = __slateTaskbar();"_s;
         QCOMPARE(run(scene, u"m.widgets('org.kde.plasma.systemtray')[0].get('General','extraItems')"_s),
                  u"org.kde.plasma.volume,org.kde.plasma.battery"_s);
-        QCOMPARE(run(scene, u"m.widgets('org.raye.quicksettings').length"_s), u"0"_s);
+        QCOMPARE(run(scene, u"m.widgets('org.slate.quicksettings').length"_s), u"0"_s);
     }
 
     void aStockBarDoesNotGetQuickSettings()
     {
-        const QString scene = u"knownWidgetTypes.push('org.raye.quicksettings'); var m = __mainTaskbar();"_s;
-        QCOMPARE(run(scene, u"m.widgets('org.raye.quicksettings').length"_s), u"0"_s);
+        const QString scene = u"knownWidgetTypes.push('org.slate.quicksettings'); var m = __mainTaskbar();"_s;
+        QCOMPARE(run(scene, u"m.widgets('org.slate.quicksettings').length"_s), u"0"_s);
     }
 
     void launcherIconKeepsItsOwnFile()
     {
         // Task view is a launcher icon: same target, its own copy of the file
         const QString scene = u"screenCount = 2; var m = __mainTaskbar(); var tv = m.addWidget('org.kde.plasma.icon');"
-                              "tv.set('', 'url', 'file:///usr/share/applications/org.raye.taskview.desktop');"
-                              "tv.set('', 'localPath', '/home/u/.local/share/plasma_icons/org.raye.taskview.desktop');"_s;
+                              "tv.set('', 'url', 'file:///usr/share/applications/org.slate.taskview.desktop');"
+                              "tv.set('', 'localPath', '/home/u/.local/share/plasma_icons/org.slate.taskview.desktop');"_s;
         QCOMPARE(run(scene, u"var c = __secondaries()[0].widgets('org.kde.plasma.icon')[0]; c.get('', 'url') + ' ' + c.get('', 'localPath')"_s),
-                 u"file:///usr/share/applications/org.raye.taskview.desktop undefined"_s);
+                 u"file:///usr/share/applications/org.slate.taskview.desktop undefined"_s);
     }
 
     void firefoxPinReplacesBrowserPin()
     {
         QCOMPARE(run(u"var m = __mainTaskbar(); __defaultBrowser = 'userapp-Firefox-W0ZBY3.desktop';"_s,
                      u"__tasks(m).get('General','launchers')"_s),
-                 u"applications:org.kde.dolphin.desktop,applications:firefox.desktop,applications:org.raye.store.desktop"_s);
+                 u"applications:org.kde.dolphin.desktop,applications:firefox.desktop,applications:org.slate.store.desktop"_s);
     }
 
     void firefoxPinIsNotDoubled()

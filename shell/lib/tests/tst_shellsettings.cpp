@@ -1,4 +1,4 @@
-// ShellSettings: the defaults of /etc/xdg/rayeshellrc, the checks on what
+// ShellSettings: the defaults of /etc/xdg/slateshellrc, the checks on what
 // a user file may say, what the shell writes, and live changes.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -32,7 +32,7 @@ private:
     {
         const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
         QDir().mkpath(dir);
-        const QString name = u"rayeshelltest-%1-%2rc"_s.arg(QCoreApplication::applicationPid()).arg(++m_n);
+        const QString name = u"slateshelltest-%1-%2rc"_s.arg(QCoreApplication::applicationPid()).arg(++m_n);
         QFile f(dir + u'/' + name);
         if (!f.open(QIODevice::WriteOnly))
             qFatal("cannot write the test config");
@@ -40,7 +40,7 @@ private:
         f.close();
         m_files << f.fileName();
         auto c = KSharedConfig::openConfig(name, KConfig::SimpleConfig);
-        c->addConfigSources({QStringLiteral(RAYE_SHELLRC)});
+        c->addConfigSources({QStringLiteral(SLATE_SHELLRC)});
         c->reparseConfiguration();
         return c;
     }
@@ -48,7 +48,7 @@ private:
 private Q_SLOTS:
     void initTestCase()
     {
-        QVERIFY(QFile::exists(QStringLiteral(RAYE_SHELLRC)));
+        QVERIFY(QFile::exists(QStringLiteral(SLATE_SHELLRC)));
         // never the real home
         QVERIFY(qEnvironmentVariableIsSet("XDG_CONFIG_HOME"));
     }
@@ -79,8 +79,8 @@ private Q_SLOTS:
         QVERIFY(!s.endTask());
         QCOMPARE(s.taskbarPinned(),
                  QStringList({u"org.kde.dolphin.desktop"_s, u"firefox.desktop"_s,
-                              u"org.raye.store.desktop"_s, u"org.raye.settings.desktop"_s,
-                              u"raye-community.desktop"_s}));
+                              u"org.slate.store.desktop"_s, u"org.slate.settings.desktop"_s,
+                              u"slate-community.desktop"_s}));
         QVERIFY(s.trayHiddenMenu());
         QVERIFY(s.trayShown().isEmpty());
         QVERIFY(s.trayHidden().isEmpty());
@@ -172,7 +172,7 @@ private Q_SLOTS:
     // file and the table must list the same keys with the same defaults
     void fileAndTableAgree()
     {
-        KConfig shipped(QStringLiteral(RAYE_SHELLRC), KConfig::SimpleConfig);
+        KConfig shipped(QStringLiteral(SLATE_SHELLRC), KConfig::SimpleConfig);
         QStringList inFile;
         for (const QString &group : shipped.groupList()) {
             if (group == u"JumpLists"_s)
@@ -271,7 +271,7 @@ private Q_SLOTS:
         QCOMPARE(text.toastSeconds(), 5);
     }
 
-    // the names Raye Settings' first plan used for some values
+    // the names Slate Settings' first plan used for some values
     void valueAliases()
     {
         ShellSettings s(config("[Taskbar]\nSearch=iconLabel\nCombine=whenFull\nSmallButtons=whenFull\n"
@@ -395,8 +395,8 @@ private Q_SLOTS:
         QVERIFY(!ShellSettings::isToken(u""_s));
     }
 
-    // Raye Settings writes with KConfig::Notify: the shell follows at once
-    // Settings > Personalization > Text input writes kwinrc; Raye on
+    // Slate Settings writes with KConfig::Notify: the shell follows at once
+    // Settings > Personalization > Text input writes kwinrc; Slate on
     // Hyprland shows its keyboard button from the same switch
     void onScreenKeyboardFollowsKwinrc()
     {

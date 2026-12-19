@@ -1,4 +1,4 @@
-// UpdateState: reading Raye Update's state file (the fixtures are the
+// UpdateState: reading Slate Update's state file (the fixtures are the
 // ones of the update repo, copied), following it when it is replaced, and
 // "Update and restart" / "Update and shut down".
 //
@@ -19,7 +19,7 @@ using namespace Qt::StringLiterals;
 
 static QByteArray fixture(const char *name)
 {
-    QFile f(QStringLiteral(RAYE_STATE_FIXTURES) + u'/' + QLatin1String(name) + u".json"_s);
+    QFile f(QStringLiteral(SLATE_STATE_FIXTURES) + u'/' + QLatin1String(name) + u".json"_s);
     if (!f.open(QIODevice::ReadOnly))
         qFatal("missing fixture %s", name);
     return f.readAll();
@@ -43,10 +43,10 @@ class TestUpdateState : public QObject
 private:
     QTemporaryDir m_dir;
 
-    // a stand-in for raye-update: records its arguments, exits with the code
+    // a stand-in for slate-update: records its arguments, exits with the code
     QString fakeTool(int code)
     {
-        const QString path = m_dir.filePath(u"raye-update-%1"_s.arg(code));
+        const QString path = m_dir.filePath(u"slate-update-%1"_s.arg(code));
         QFile f(path);
         if (!f.open(QIODevice::WriteOnly))
             qFatal("cannot write the fake tool");
@@ -134,7 +134,7 @@ private Q_SLOTS:
         QCOMPARE(UpdateInfo::parse(fixture("install-failed")).errorCode, u"install-failed"_s);
     }
 
-    // a file written by a Raye Update older than schema version 2
+    // a file written by a Slate Update older than schema version 2
     void versionOne()
     {
         const UpdateInfo i = UpdateInfo::parse(fixture("v1-ready"));
@@ -273,7 +273,7 @@ private Q_SLOTS:
         QVERIFY(mine);
         s.setAdminGroup(QByteArray(mine->gr_name));
         QVERIFY(s.armsWithoutPassword());
-        s.setAdminGroup(QByteArrayLiteral("raye-no-such-group"));
+        s.setAdminGroup(QByteArrayLiteral("slate-no-such-group"));
         QVERIFY(!s.armsWithoutPassword());
     }
 };

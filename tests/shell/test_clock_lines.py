@@ -37,7 +37,7 @@ import subprocess
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CLOCK = os.path.join(ROOT, "shell", "plasmoids", "org.raye.clock", "contents", "ui")
+CLOCK = os.path.join(ROOT, "shell", "plasmoids", "org.slate.clock", "contents", "ui")
 BUTTON = os.path.join(CLOCK, "ClockButton.qml")
 LOGIC = os.path.join(CLOCK, "clocklogic.js")
 TOKENS = os.path.join(ROOT, "shell", "lib", "qml", "ShellTokens.qml")
@@ -137,7 +137,7 @@ def button_height():
     m3 = re.search(r'property\s+\w+\s+%s:\s*Math\.min\(taskbarHeight - (\d+), (\d+)\)' % re.escape(token),
                    text(TOKENS))
     assert m3, "ShellTokens.%s is gone or is no longer a plain number" % token
-    shipped = int(re.search(r'^BarHeight=(\d+)', text(os.path.join(ROOT, "shell/lib/rayeshellrc")), re.M).group(1))
+    shipped = int(re.search(r'^BarHeight=(\d+)', text(os.path.join(ROOT, "shell/lib/slateshellrc")), re.M).group(1))
     return min(shipped - int(m3.group(1)), int(m3.group(2)))
 
 
@@ -221,9 +221,9 @@ Item {
         d.visible = false
         col.forceLayout()
         out.hidden = { spacing: col.spacing, columnH: col.height, lineH: t.implicitHeight }
-        console.log("RAYE_PROBE " + JSON.stringify(out))
+        console.log("SLATE_PROBE " + JSON.stringify(out))
       } catch (e) {
-        console.log("RAYE_PROBE_ERROR " + e)
+        console.log("SLATE_PROBE_ERROR " + e)
       }
       Qt.exit(0)
     }
@@ -241,10 +241,10 @@ Item {
     except subprocess.TimeoutExpired:
         raise AssertionError("qml6 never came back on %s" % path)
     for line in (r.stdout + r.stderr).splitlines():
-        if "RAYE_PROBE_ERROR " in line:
-            raise AssertionError(line.split("RAYE_PROBE_ERROR ", 1)[1])
-        if "RAYE_PROBE " in line:
-            return json.loads(line.split("RAYE_PROBE ", 1)[1])
+        if "SLATE_PROBE_ERROR " in line:
+            raise AssertionError(line.split("SLATE_PROBE_ERROR ", 1)[1])
+        if "SLATE_PROBE " in line:
+            return json.loads(line.split("SLATE_PROBE ", 1)[1])
     raise AssertionError("the probe printed nothing usable.\nstdout:\n%s\nstderr:\n%s"
                          % (r.stdout, r.stderr))
 

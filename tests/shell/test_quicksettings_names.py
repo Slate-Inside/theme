@@ -7,8 +7,8 @@ import json
 import pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent.parent / "shell"
-po = (root / "po/fr/raye_shell_quicksettings.po").read_text(encoding="utf-8")
-meta = json.loads((root / "plasmoids/org.raye.quicksettings/metadata.json").read_text(encoding="utf-8"))["KPlugin"]
+po = (root / "po/fr/slate_shell_quicksettings.po").read_text(encoding="utf-8")
+meta = json.loads((root / "plasmoids/org.slate.quicksettings/metadata.json").read_text(encoding="utf-8"))["KPlugin"]
 
 
 def msgstr(msgid):

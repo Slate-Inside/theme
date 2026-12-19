@@ -17,7 +17,7 @@ import generate as g  # noqa: E402
 
 TOKENS = g.load()
 TOOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "accent.py")
-SWATCHES = ["#9450F0", "#2672D9", "#3F8F3A", "#D63C3C", "#8F7A0E", "#5F6B7D"]
+SWATCHES = ["#717784", "#2672D9", "#3F8F3A", "#D63C3C", "#8F7A0E", "#5F6B7D"]
 
 
 def ini(text):
@@ -36,7 +36,7 @@ def shipped(mode):
 
 @pytest.mark.parametrize("value, want", [
     ("#2672d9", "#2672D9"), ("2672D9", "#2672D9"), ("38,114,217", "#2672D9"),
-    ("38, 114, 217", "#2672D9"), ("123,60,255,255", "#7B3CFF"),
+    ("38, 114, 217", "#2672D9"), ("102,107,119,255", "#666B77"),
     ("blue", None), ("300,0,0", None), ("", None)])
 def test_colours_are_read_as_kde_and_qt_write_them(value, want):
     assert a.normalise(value) == want
@@ -74,7 +74,7 @@ def test_a_picked_accent_takes_every_shade_from_the_rule(accent, mode):
 
 
 @pytest.mark.parametrize("mode", g.MODES)
-@pytest.mark.parametrize("accent", SWATCHES + ["#FFB900", "#7B3CFF"])
+@pytest.mark.parametrize("accent", SWATCHES + ["#FFB900", "#666B77"])
 def test_text_on_a_selection_stays_readable(accent, mode):
     """The bug Plasma's blend left: the selection's link colour on the
     selection itself."""
@@ -103,39 +103,39 @@ GLOBALS = """\
 update_info=filepicker.upd:filepicker-remove-old-previews-entry
 
 [General]
-AccentColor=123,60,255
-ColorScheme=RayeNight
-TerminalApplication[$e]=raye-terminal
+AccentColor=102,107,119
+ColorScheme=SlateNight
+TerminalApplication[$e]=slate-terminal
 font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [Colors:Selection]
-BackgroundNormal=94,48,190
-ForegroundLink=94,0,213
+BackgroundNormal=77,81,90
+ForegroundLink=72,76,84
 
 [Colors:Header][Inactive]
 BackgroundNormal=1,2,3
 
 [Icons]
-Theme=Raye-Dark
+Theme=Slate-Dark
 """
 
 
 def test_applying_puts_the_scheme_in_and_keeps_the_rest():
-    name, text = a.scheme(TOKENS, "#7B3CFF", "night")
+    name, text = a.scheme(TOKENS, "#666B77", "night")
     out = a.apply(GLOBALS, name, text)
     got, want = ini(out), ini(text)
     assert "AccentColor" not in got["[General]"]
-    assert got["[General]"]["ColorScheme"] == "RayeNight"
+    assert got["[General]"]["ColorScheme"] == "SlateNight"
     assert len(got["[General]"]["ColorSchemeHash"]) == 40
     assert got["[General]"]["font"].startswith("Inter,10")
-    assert got["[General]"]["TerminalApplication"] == "raye-terminal"
-    assert "TerminalApplication[$e]=raye-terminal" in out
-    assert got["[Icons]"] == {"Theme": "Raye-Dark"}
+    assert got["[General]"]["TerminalApplication"] == "slate-terminal"
+    assert "TerminalApplication[$e]=slate-terminal" in out
+    assert got["[Icons]"] == {"Theme": "Slate-Dark"}
     assert got["[$Version]"]["update_info"].startswith("filepicker.upd")
     for header, keys in want.items():
         if header.startswith(("[Colors:", "[ColorEffects:", "[WM]")):
             assert got[header] == keys, header
-    assert got["[Colors:Selection]"]["BackgroundNormal"] == "123,60,255"
+    assert got["[Colors:Selection]"]["BackgroundNormal"] == "102,107,119"
 
 
 def test_applying_twice_changes_nothing_more():
@@ -145,14 +145,14 @@ def test_applying_twice_changes_nothing_more():
 
 
 @pytest.mark.parametrize("text, mode, want", [
-    (GLOBALS, "night", "#7B3CFF"),
-    ("[General]\nAccentColor=#2672d9\nColorScheme=RayeDay\n", "day", "#2672D9"),
+    (GLOBALS, "night", "#666B77"),
+    ("[General]\nAccentColor=#2672d9\nColorScheme=SlateDay\n", "day", "#2672D9"),
     ("[General]\nAccentColor=38,114,217\naccentColorFromWallpaper=true\n", "night", None),
     ("[General]\nAccentColor=38,114,217\nColorScheme=BreezeDark\n", None, None),
     # the blend made from the system file's AccentColor, none in the account
-    (GLOBALS.replace("AccentColor=123,60,255\n", ""), "night", "#7B3CFF"),
-    ("[General]\nColorScheme=RayeNight\n", "night", None),
-    ("[General]\nColorScheme=RayeNight\n\n[Colors:Selection]\nBackgroundNormal=123,60,255\n",
+    (GLOBALS.replace("AccentColor=102,107,119\n", ""), "night", "#666B77"),
+    ("[General]\nColorScheme=SlateNight\n", "night", None),
+    ("[General]\nColorScheme=SlateNight\n\n[Colors:Selection]\nBackgroundNormal=102,107,119\n",
      "night", None),
     ("", "night", None)])
 def test_repair_only_touches_an_accent_plasma_blends(text, mode, want):
@@ -160,9 +160,9 @@ def test_repair_only_touches_an_accent_plasma_blends(text, mode, want):
 
 
 @pytest.mark.parametrize("name, want", [
-    ("RayeNight", "night"), ("RayeDay", "day"), ("RayeNightAccent", "night"),
-    ("RayeDayAccent", "day"), ("BreezeDark", None), ("", None)])
-def test_only_raye_schemes_are_rewritten(name, want):
+    ("SlateNight", "night"), ("SlateDay", "day"), ("SlateNightAccent", "night"),
+    ("SlateDayAccent", "day"), ("BreezeDark", None), ("", None)])
+def test_only_slate_schemes_are_rewritten(name, want):
     assert a.mode_of(name, TOKENS) == want
 
 
@@ -191,27 +191,27 @@ def test_repair_of_an_existing_account(tmp_path):
 def test_repair_keeps_an_accent_the_user_chose(tmp_path):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "kdeglobals").write_text(
-        GLOBALS.replace("AccentColor=123,60,255", "AccentColor=38,114,217"))
+        GLOBALS.replace("AccentColor=102,107,119", "AccentColor=38,114,217"))
     assert run(tmp_path, "repair").returncode == 0
     got = ini((tmp_path / "config" / "kdeglobals").read_text())
-    assert got["[General]"]["ColorScheme"] == "RayeNightAccent"
+    assert got["[General]"]["ColorScheme"] == "SlateNightAccent"
     assert got["[Colors:Selection]"]["BackgroundNormal"] == "38,114,217"
-    own = tmp_path / "data" / "color-schemes" / "RayeNightAccent.colors"
+    own = tmp_path / "data" / "color-schemes" / "SlateNightAccent.colors"
     assert own.read_text() == a.scheme(TOKENS, "#2672D9", "night")[1]
 
 
 def test_apply_reads_the_mode_from_the_system_file(tmp_path):
     (tmp_path / "xdg").mkdir()
-    (tmp_path / "xdg" / "kdeglobals").write_text("[General]\nColorScheme=RayeDay\n")
+    (tmp_path / "xdg" / "kdeglobals").write_text("[General]\nColorScheme=SlateDay\n")
     assert run(tmp_path, "apply", "#3f8f3a").returncode == 0
     got = ini((tmp_path / "config" / "kdeglobals").read_text())
-    assert got["[General]"]["ColorScheme"] == "RayeDayAccent"
+    assert got["[General]"]["ColorScheme"] == "SlateDayAccent"
     # and back to the default: the shipped scheme, the own file gone
-    assert run(tmp_path, "apply", "#7b3cff").returncode == 0
+    assert run(tmp_path, "apply", "#666b77").returncode == 0
     got = ini((tmp_path / "config" / "kdeglobals").read_text())
-    assert got["[General]"]["ColorScheme"] == "RayeDay"
+    assert got["[General]"]["ColorScheme"] == "SlateDay"
     assert got["[Colors:Selection]"] == ini(shipped("day"))["[Colors:Selection]"]
-    assert not (tmp_path / "data" / "color-schemes" / "RayeDayAccent.colors").exists()
+    assert not (tmp_path / "data" / "color-schemes" / "SlateDayAccent.colors").exists()
 
 
 def test_apply_refuses_what_is_not_a_colour(tmp_path):
@@ -222,7 +222,7 @@ def test_apply_refuses_what_is_not_a_colour(tmp_path):
 # --- accounts whose own scheme was written with older greys -------------
 
 def older_greys(text):
-    """A scheme as an older Raye wrote it: the same accent, other greys."""
+    """A scheme as an older Slate wrote it: the same accent, other greys."""
     out = []
     group = None
     for line in text.splitlines():
@@ -237,7 +237,7 @@ def older_greys(text):
 def old_account(tmp_path, accent, mode):
     name, text = a.scheme(TOKENS, accent, mode)
     old = older_greys(text)
-    plain = GLOBALS.replace("AccentColor=123,60,255\n", "")
+    plain = GLOBALS.replace("AccentColor=102,107,119\n", "")
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "kdeglobals").write_text(a.apply(plain, name, old))
     own = tmp_path / "data" / "color-schemes" / (name + ".colors")
@@ -249,7 +249,7 @@ def old_account(tmp_path, accent, mode):
 @pytest.mark.parametrize("mode", g.MODES)
 def test_repair_finds_an_accent_scheme_with_older_greys(mode):
     name, text = a.scheme(TOKENS, "#2672D9", mode)
-    plain = GLOBALS.replace("AccentColor=123,60,255\n", "")
+    plain = GLOBALS.replace("AccentColor=102,107,119\n", "")
     assert a.repair_accent(a.apply(plain, name, older_greys(text)), TOKENS, mode) == "#2672D9"
     assert a.repair_accent(a.apply(plain, name, text), TOKENS, mode) is None
 
@@ -272,7 +272,7 @@ def test_repair_rewrites_an_accent_scheme_with_older_greys(tmp_path, mode):
 def test_repair_leaves_an_up_to_date_accent_alone(tmp_path):
     name, text = a.scheme(TOKENS, "#3F8F3A", "night")
     (tmp_path / "config").mkdir()
-    before = a.apply(GLOBALS.replace("AccentColor=123,60,255\n", ""), name, text)
+    before = a.apply(GLOBALS.replace("AccentColor=102,107,119\n", ""), name, text)
     (tmp_path / "config" / "kdeglobals").write_text(before)
     assert run(tmp_path, "repair").returncode == 0
     assert (tmp_path / "config" / "kdeglobals").read_text() == before
@@ -280,7 +280,7 @@ def test_repair_leaves_an_up_to_date_accent_alone(tmp_path):
 
 
 def test_new_greys_reach_accounts_that_already_ran_the_repair():
-    upd = os.path.join(g.ROOT, "config", "kconf_update", "raye-accent-repair.upd")
+    upd = os.path.join(g.ROOT, "config", "kconf_update", "slate-accent-repair.upd")
     with open(upd, encoding="utf-8") as f:
         ids = [line.split("=", 1)[1].strip() for line in f if line.startswith("Id=")]
-    assert ids and ids[-1] != "raye-accent-repair-1"
+    assert ids and ids[-1] != "slate-accent-repair-1"

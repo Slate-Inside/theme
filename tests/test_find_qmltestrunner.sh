@@ -19,7 +19,7 @@ fail=0
 ok()  { echo "ok   $1"; }
 bad() { echo "FAIL $1"; fail=1; }
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/raye-fqtr.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/slate-fqtr.XXXXXX")
 trap 'rm -r -f -- "$work"' EXIT INT TERM
 mkdir -p "$work/vide" "$work/qtbin" "$work/onpath"
 mkdir -p "$work/broken"
@@ -56,7 +56,7 @@ run() { # name, expected exit, expected QMLTESTRUNNER, then VAR=value...
     _out=$("$@" /bin/sh -c '
         set -eu
         . "$1"
-        raye_find_qmltestrunner
+        slate_find_qmltestrunner
         printf "%s\n" "$QMLTESTRUNNER"' _ "$helper" 2>&1)
     _got=$?
     set -e
@@ -79,58 +79,58 @@ E=/usr/bin/env
 
 # 1. nothing anywhere -> 77, and a reason, not silence.
 run "no runner at all skips with 77" 77 "" \
-    $E -u QMLTESTRUNNER "RAYE_QT_BIN_DIRS=$work/vide" PATH=/nonexistent
+    $E -u QMLTESTRUNNER "SLATE_QT_BIN_DIRS=$work/vide" PATH=/nonexistent
 
 # 2. a listed directory is used even when PATH has nothing. Two directories,
 #    the first empty: the list really is a list, not just its first entry.
 run "found in the second listed Qt bin directory" 0 "$work/qtbin/qmltestrunner" \
-    $E -u QMLTESTRUNNER "RAYE_QT_BIN_DIRS=$work/vide $work/qtbin" PATH=/nonexistent
+    $E -u QMLTESTRUNNER "SLATE_QT_BIN_DIRS=$work/vide $work/qtbin" PATH=/nonexistent
 
 # 3. PATH is the LAST resort, used only when no Qt directory holds a
 #    working one. It is last on purpose: see trap 2 in the helper.
 run "PATH is used when no Qt directory has one" 0 "$work/onpath/qmltestrunner" \
-    $E -u QMLTESTRUNNER "RAYE_QT_BIN_DIRS=$work/vide" \
+    $E -u QMLTESTRUNNER "SLATE_QT_BIN_DIRS=$work/vide" \
     "PATH=$work/onpath:/usr/bin:/bin"
 
 # 3b. the exact Ubuntu shape: nothing in any Qt directory, and what is
 #     on PATH is the qtchooser wrapper. The answer has to be a skip, not
 #     a binary that cannot run.
 run "a broken one on PATH is not accepted" 77 "" \
-    $E -u QMLTESTRUNNER "RAYE_QT_BIN_DIRS=$work/vide" \
+    $E -u QMLTESTRUNNER "SLATE_QT_BIN_DIRS=$work/vide" \
     "PATH=$work/broken"
 
 # 4. an executable handed in is taken as it stands -- this is how CMake
 #    passes the one find_program() already located.
 run "an explicit QMLTESTRUNNER is honoured" 0 "$work/qtbin/qmltestrunner" \
-    $E "QMLTESTRUNNER=$work/qtbin/qmltestrunner" "RAYE_QT_BIN_DIRS=$work/vide" \
+    $E "QMLTESTRUNNER=$work/qtbin/qmltestrunner" "SLATE_QT_BIN_DIRS=$work/vide" \
     PATH=/nonexistent
 
 # 5. and a handed-in path that is NOT executable must not be trusted: a
 #    stale CMake cache would otherwise make every suite fail with "permission
 #    denied" instead of skipping or finding a real one.
 run "a non-executable QMLTESTRUNNER is ignored" 0 "$work/qtbin/qmltestrunner" \
-    $E "QMLTESTRUNNER=$work/vide/nope" "RAYE_QT_BIN_DIRS=$work/qtbin" PATH=/nonexistent
+    $E "QMLTESTRUNNER=$work/vide/nope" "SLATE_QT_BIN_DIRS=$work/qtbin" PATH=/nonexistent
 
 # 6. the Ubuntu trap: a candidate that exists, is executable, and does
 #    NOT work must be passed over, not chosen. Without this the suites
-#    would have failed with "could not exec" on the very platform Raye
+#    would have failed with "could not exec" on the very platform Slate
 #    ships on, which reads as a broken test rather than a wrong binary.
 run "a broken candidate in a Qt directory is passed over" 0 \
     "$work/qtbin/qmltestrunner" \
-    $E -u QMLTESTRUNNER "RAYE_QT_BIN_DIRS=$work/broken $work/qtbin" \
+    $E -u QMLTESTRUNNER "SLATE_QT_BIN_DIRS=$work/broken $work/qtbin" \
     PATH=/nonexistent
 
 # 7. and when the ONLY candidate is the broken one, it skips with 77
 #    rather than handing back something that cannot run.
 run "only a broken candidate skips with 77" 77 "" \
-    $E -u QMLTESTRUNNER "RAYE_QT_BIN_DIRS=$work/broken" PATH=/nonexistent
+    $E -u QMLTESTRUNNER "SLATE_QT_BIN_DIRS=$work/broken" PATH=/nonexistent
 
 # 8. a handed-in QMLTESTRUNNER that does not work is dropped too: a stale
 #    CMake cache must not take every suite down with it.
 run "a broken QMLTESTRUNNER is dropped for a working one" 0 \
     "$work/qtbin/qmltestrunner" \
     $E "QMLTESTRUNNER=$work/broken/qmltestrunner" \
-    "RAYE_QT_BIN_DIRS=$work/qtbin" PATH=/nonexistent
+    "SLATE_QT_BIN_DIRS=$work/qtbin" PATH=/nonexistent
 
 # 9. the real list must not be empty: an empty default would turn every
 #    machine into "not installed" while looking like a search.

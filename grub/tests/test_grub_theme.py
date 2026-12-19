@@ -1,5 +1,5 @@
-"""The GRUB theme of an installed Raye (grub/raye) and the script that
-loads its fonts (grub/06_raye_fonts). Needs only sh, and grub-mkfont with
+"""The GRUB theme of an installed Slate (grub/slate) and the script that
+loads its fonts (grub/06_slate_fonts). Needs only sh, and grub-mkfont with
 fonts-inter for the font names (both build dependencies)."""
 
 import os
@@ -12,9 +12,9 @@ import subprocess
 import pytest
 
 GRUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-THEME = os.path.join(GRUB, "raye")
+THEME = os.path.join(GRUB, "slate")
 REPO = os.path.dirname(GRUB)
-FONT_SCRIPT = os.path.join(GRUB, "06_raye_fonts")
+FONT_SCRIPT = os.path.join(GRUB, "06_slate_fonts")
 INTER = "/usr/share/fonts/opentype/inter"
 
 
@@ -75,8 +75,8 @@ def test_icons_have_the_size_the_menu_gives_them():
     w = int(re.search(r"icon_width\s*=\s*(\d+)", text).group(1))
     h = int(re.search(r"icon_height\s*=\s*(\d+)", text).group(1))
     icons = os.path.join(THEME, "icons")
-    # update-grub writes --class raye for Raye, --class os for the others
-    assert {"raye.png", "os.png"} <= set(os.listdir(icons))
+    # update-grub writes --class slate for Slate, --class os for the others
+    assert {"slate.png", "os.png"} <= set(os.listdir(icons))
     for f in os.listdir(icons):
         assert png_header(os.path.join(icons, f))[:2] == (w, h), f
 
@@ -87,7 +87,7 @@ def test_no_font_sits_in_the_theme_folder_itself():
     assert not [f for f in os.listdir(THEME) if f.endswith(".pf2")]
     for args in rules_fonts():
         out = args[args.index("-o") + 1]
-        assert os.path.dirname(out) == "grub/raye/fonts", out
+        assert os.path.dirname(out) == "grub/slate/fonts", out
 
 
 def test_the_editor_keeps_the_built_in_font():
@@ -119,7 +119,7 @@ make_system_path_relative_to_its_root() { echo "$1"; }
 
 def run_font_script(tmp_path, fonts: list) -> str:
     (tmp_path / "grub-mkconfig_lib").write_text(LIB)
-    theme = tmp_path / "boot" / "grub" / "themes" / "raye"
+    theme = tmp_path / "boot" / "grub" / "themes" / "slate"
     (theme / "fonts").mkdir(parents=True)
     (theme / "theme.txt").write_text("")
     for f in fonts:

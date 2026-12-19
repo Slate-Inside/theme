@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# The Raye eye: a geometric almond in violet, cut by three scanline
+# The Slate eye: a geometric almond in violet, cut by three scanline
 # slices. Same drawing as the very first boot logo, now drawn on any
 # background so it can also come out transparent.
 #
@@ -18,14 +18,14 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 W, H = 240, 240             # design grid, everything below is in it
 S = 8                       # draw big, scale down, free antialiasing
 
-VIOLET = (0x7b, 0x3c, 0xff)
-MAGENTA = (0xd9, 0x46, 0xef)
-DEEP = (0x2a, 0x10, 0x52)
-LILAC = (0xb8, 0x8c, 0xff)
+VIOLET = (0x66, 0x6b, 0x77)
+MAGENTA = (0x85, 0x8a, 0x96)
+DEEP = (0x1f, 0x20, 0x24)
+LILAC = (0x9e, 0xa2, 0xac)
 AMBER = (0xe0, 0xa4, 0x58)
-INK = (0x12, 0x08, 0x1f)
-WHITE = (0xf3, 0xea, 0xff)
-NIGHT = (0x0e, 0x0a, 0x16)  # the background colour of the brand
+INK = (0x0c, 0x0d, 0x0e)
+WHITE = (0xed, 0xee, 0xef)
+NIGHT = (0x0c, 0x0c, 0x0c)  # the background colour of the brand
 
 CX, CY = 120, 100
 A, B = 76, 34               # half width / half height of the eye
@@ -161,7 +161,7 @@ def crop_square(img, size, trails=True, pad=0.04):
 def wordmark(img, font_path, colour=WHITE, size=19, y=168):
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(font_path, size * S)
-    word, track = "RAYE", 11 * S
+    word, track = "SLATE", 11 * S
     widths = [d.textbbox((0, 0), ch, font=font)[2] for ch in word]
     total = sum(widths) + track * (len(word) - 1)
     x = (W * S - total) // 2

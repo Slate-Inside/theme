@@ -12,7 +12,7 @@
 
 namespace
 {
-const QString themeDir = QStringLiteral(RAYE_THEME_DIR);
+const QString themeDir = QStringLiteral(SLATE_THEME_DIR);
 
 GalleryOptions repoOptions()
 {
@@ -94,20 +94,20 @@ private Q_SLOTS:
         QVERIFY(page);
         QCOMPARE(window.currentPageId(), id);
         QVERIFY2(page->problems().isEmpty(), qPrintable(page->problems().join(QLatin1Char('\n'))));
-        // warnings from org.raye.ui itself belong to that module's tests:
+        // warnings from org.slate.ui itself belong to that module's tests:
         // shown here, never a failure of the gallery
         QStringList warnings;
         for (const QString &w : page->warnings()) {
-            if (id == QLatin1String("q-raye") && w.contains(QLatin1String("/org/raye/ui/"))) {
-                qInfo("org.raye.ui: %s", qPrintable(w));
+            if (id == QLatin1String("q-slate") && w.contains(QLatin1String("/org/slate/ui/"))) {
+                qInfo("org.slate.ui: %s", qPrintable(w));
             } else {
                 warnings << w;
             }
         }
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(QLatin1Char('\n'))));
 
-        // reference pages, and Raye's pieces while the module is not there
-        if (id.startsWith(QLatin1String("r-")) || id == QLatin1String("q-raye")) {
+        // reference pages, and Slate's pieces while the module is not there
+        if (id.startsWith(QLatin1String("r-")) || id == QLatin1String("q-slate")) {
             return;
         }
         // every control page has a hover and a focus sample

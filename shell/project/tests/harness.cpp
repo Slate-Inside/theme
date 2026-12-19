@@ -16,14 +16,14 @@
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
-    KLocalizedString::setApplicationDomain("raye_shell_project");
+    KLocalizedString::setApplicationDomain("slate_shell_project");
 
     // the pictures show the glyphs of the session, not a blank fallback
     QIcon::setThemeName(QStringLiteral("breeze-dark"));
 
     QQmlApplicationEngine engine;
     KLocalization::setupLocalizedContext(&engine);
-    engine.load(QUrl::fromLocalFile(QStringLiteral(RAYE_PROJECT_TESTS "/harness.qml")));
+    engine.load(QUrl::fromLocalFile(QStringLiteral(SLATE_PROJECT_TESTS "/harness.qml")));
     if (engine.rootObjects().isEmpty())
         return 1;
     return app.exec();

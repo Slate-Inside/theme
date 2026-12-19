@@ -1,0 +1,15 @@
+#!/bin/sh
+# Slate on Hyprland (hyprland/): the session, its settings and the shell host.
+exec debian/install-built <<'LIST'
+usr/bin/slate-hypr-shell
+usr/bin/slate-hyprland-session
+usr/bin/slate-hypr-screenshot
+usr/bin/slate-hypr-keyboard
+usr/bin/slate-hyprland-config
+usr/lib/*/qt6/plugins/wayland-decoration-client/slatetitlebar.so
+usr/libexec/slate-hyprland-start
+usr/lib/systemd/user/slate-hyprland-session.target
+usr/lib/systemd/user/hypridle.service.d/slate.conf
+usr/share/slate/hyprland/*
+usr/share/wayland-sessions/slate-hyprland.desktop
+LIST

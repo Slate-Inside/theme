@@ -19,7 +19,7 @@
 # 4.51:1 for white -- a surface no tinted text could ever sit on.
 #
 # What counts is what is INSTALLED. The schemes are found by running
-# debian/raye-theme.install, the way tests/lookandfeel/test_names_resolve
+# debian/slate-theme.install, the way tests/lookandfeel/test_names_resolve
 # does, so a scheme added to that list is measured here without anyone
 # remembering to add it, and a scheme dropped from the list stops being
 # measured. config/kdeglobals is read too: it carries a full copy of the
@@ -62,14 +62,14 @@ NO_DECORATION = ("Colors:Selection",)
 # bg.base but 2.71-2.94:1 on a button fill or a tooltip. Fixing it means
 # either moving the accent -- which the user picks, and which "accent
 # colours not dulled" forbids -- or giving Decoration* a per-group shade.
-# That is a design decision, not a defect to patch here. Raye's own
+# That is a design decision, not a defect to patch here. Slate's own
 # widgets are unaffected: the Qt style draws focus from focus.outer
-# (style/kstyle/rayehelper.cpp) and QML from Tokens.focusOuter
-# (qml/org/raye/ui/FocusRing.qml); these keys are read by other toolkits.
+# (style/kstyle/slatehelper.cpp) and QML from Tokens.focusOuter
+# (qml/org/slate/ui/FocusRing.qml); these keys are read by other toolkits.
 KNOWN_GAPS = {
-    ("colors/RayeNight.colors", "Colors:Button", "DecorationFocus", "BackgroundNormal"),
-    ("colors/RayeNight.colors", "Colors:Button", "DecorationFocus", "BackgroundAlternate"),
-    ("colors/RayeNight.colors", "Colors:Tooltip", "DecorationFocus", "BackgroundNormal"),
+    ("colors/SlateNight.colors", "Colors:Button", "DecorationFocus", "BackgroundNormal"),
+    ("colors/SlateNight.colors", "Colors:Button", "DecorationFocus", "BackgroundAlternate"),
+    ("colors/SlateNight.colors", "Colors:Tooltip", "DecorationFocus", "BackgroundNormal"),
     ("config/kdeglobals", "Colors:Button", "DecorationFocus", "BackgroundNormal"),
     ("config/kdeglobals", "Colors:Button", "DecorationFocus", "BackgroundAlternate"),
     ("config/kdeglobals", "Colors:Tooltip", "DecorationFocus", "BackgroundNormal"),
@@ -106,12 +106,12 @@ def test_the_formula_matches_the_values_wcag_states():
 # --- what ships ---------------------------------------------------------
 
 def installed():
-    """(source, destination) for every line debian/raye-theme.install runs.
+    """(source, destination) for every line debian/slate-theme.install runs.
 
     The list is a script and its "? " lines vanish in silence when the
     source is not there yet, so it is RUN, never read.
     """
-    out = subprocess.run([os.path.join(ROOT, "debian", "raye-theme.install")],
+    out = subprocess.run([os.path.join(ROOT, "debian", "slate-theme.install")],
                          cwd=ROOT, capture_output=True, text=True, check=True)
     pairs = []
     for line in out.stdout.splitlines():
@@ -135,11 +135,11 @@ SCHEMES = schemes()
 
 def test_the_schemes_were_found():
     """A sweep over nothing passes for the one reason that proves nothing."""
-    assert SCHEMES, "debian/raye-theme.install installs no colour scheme"
+    assert SCHEMES, "debian/slate-theme.install installs no colour scheme"
     names = [os.path.basename(s) for s in SCHEMES]
     # both modes, because a couple that holds in the dark can fail in the light
-    assert "RayeNight.colors" in names, names
-    assert "RayeDay.colors" in names, names
+    assert "SlateNight.colors" in names, names
+    assert "SlateDay.colors" in names, names
     assert "kdeglobals" in names, names
 
 
@@ -278,7 +278,7 @@ def test_a_selected_link_is_readable_on_its_own_selection(scheme):
 # threshold:
 #
 #   Falsely RED is asserting a bare 4.5:1. On a mid-tone accent --
-#   #CC33CC, #7A7A7A -- NEITHER white nor the dark text reaches 4.5:1 on
+#   #757A88, #7A7A7A -- NEITHER white nor the dark text reaches 4.5:1 on
 #   the accent itself: the ceiling is 4.28:1. No colour of any hue can
 #   clear 4.5:1 there, so a bare threshold would fail for ever, for a
 #   reason no change to this repository could fix, and the test would
@@ -318,7 +318,7 @@ def accent_sweep():
     A sweep of three colours chosen after the fact proves nothing, so the
     hue goes round in full. #FFFF00 and #00FFFF are the bright corners,
     #F2F2F2 and #0A0A0A the two ends of lightness, and #808080, #7A7A7A
-    and #CC33CC are the mid-tones where no text colour reaches 4.5:1 --
+    and #757A88 are the mid-tones where no text colour reaches 4.5:1 --
     the ones that make a bare threshold impossible.
     """
     out = []
@@ -327,8 +327,8 @@ def accent_sweep():
             r, g, b = colorsys.hls_to_rgb(hue / 360.0, lightness, saturation)
             out.append(tokens_gen.hexstr((r * 255, g * 255, b * 255)))
     out += ["#FFFF00", "#00FFFF", "#FF00FF", "#F2F2F2", "#0A0A0A",
-            "#808080", "#7A7A7A", "#CC33CC", "#E5A000", "#FFB900",
-            "#0078D4", "#107C10", "#C50F1F", "#E3008C", "#7B3CFF"]
+            "#808080", "#7A7A7A", "#757A88", "#E5A000", "#FFB900",
+            "#0078D4", "#107C10", "#C50F1F", "#717683", "#666B77"]
     seen, unique = set(), []
     for colour in out:
         if colour not in seen:
@@ -348,7 +348,7 @@ def test_the_accent_sweep_is_wide_and_holds_the_hard_cases():
     assert len(hues) >= 12, "the sweep does not go round the hue circle: %s" % sorted(hues)
     # the accents that make a flat 4.5:1 impossible must be in it, or the
     # threshold below is never exercised and its reason is never tested
-    for mid in ("#7A7A7A", "#CC33CC"):
+    for mid in ("#7A7A7A", "#757A88"):
         assert mid in ACCENT_SWEEP
         assert readable_ceiling(tokens_gen.rgb(mid)) < TEXT_MIN, mid
     assert TOKENS["accent_rule"]["default"] in ACCENT_SWEEP

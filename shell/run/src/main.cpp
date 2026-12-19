@@ -1,4 +1,4 @@
-// raye-run: the Run box (Win+R). One box at a time: a second start brings
+// slate-run: the Run box (Win+R). One box at a time: a second start brings
 // the open one back.
 
 #include "runapp.h"
@@ -17,7 +17,7 @@
 
 namespace
 {
-const QString s_service = QStringLiteral("org.raye.Run");
+const QString s_service = QStringLiteral("org.slate.Run");
 const QString s_path = QStringLiteral("/Run");
 
 bool onWayland()
@@ -32,7 +32,7 @@ void placeOnScreen(QWindow *window)
     if (!onWayland())
         return;
     auto *layer = LayerShellQt::Window::get(window);
-    layer->setScope(QStringLiteral("raye-run"));
+    layer->setScope(QStringLiteral("slate-run"));
     layer->setLayer(LayerShellQt::Window::LayerTop);
     layer->setAnchors(LayerShellQt::Window::Anchors(LayerShellQt::Window::AnchorBottom | LayerShellQt::Window::AnchorLeft));
     layer->setMargins(QMargins(0, 0, 0, 0));
@@ -44,10 +44,10 @@ void placeOnScreen(QWindow *window)
 int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
-    KLocalizedString::setApplicationDomain("raye_shell_run");
-    app.setApplicationName(QStringLiteral("raye-run"));
-    app.setDesktopFileName(QStringLiteral("org.raye.run"));
-    app.setApplicationDisplayName(i18nd("raye_shell_run", "Run"));
+    KLocalizedString::setApplicationDomain("slate_shell_run");
+    app.setApplicationName(QStringLiteral("slate-run"));
+    app.setDesktopFileName(QStringLiteral("org.slate.run"));
+    app.setApplicationDisplayName(i18nd("slate_shell_run", "Run"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("system-run")));
     RunApp::setUp(app);
 
@@ -66,7 +66,7 @@ int main(int argc, char **argv)
         {QStringLiteral("runBox"), QVariant::fromValue(&box)},
         {QStringLiteral("shadowMargin"), onWayland() ? 16 : 0},
     });
-    engine.loadFromModule("org.raye.shell.run", "Main");
+    engine.loadFromModule("org.slate.shell.run", "Main");
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().value(0));
     if (!window)
         return 1;

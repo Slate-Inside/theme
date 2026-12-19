@@ -39,5 +39,5 @@ def test_kded_donation_nag_off():
 
 
 def test_kded_config_is_installed():
-    install = (TOP / "debian/raye-theme.install").read_text().split("\n")
+    install = (TOP / "debian/slate-theme.install").read_text().split("\n")
     assert "config/kded5rc etc/xdg" in install

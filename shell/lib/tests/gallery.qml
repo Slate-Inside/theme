@@ -1,12 +1,12 @@
-// Every piece of org.raye.shell on one page, to look at (not a test):
+// Every piece of org.slate.shell on one page, to look at (not a test):
 //
 //   QML_IMPORT_PATH=<build>/qml:theme/qml qml6 shell/lib/tests/gallery.qml
 //
-// "qml6 gallery.qml -- --day" shows it in Raye Day.
+// "qml6 gallery.qml -- --day" shows it in Slate Day.
 import QtQuick
 import QtQuick.Window
-import org.raye.ui
-import org.raye.shell
+import org.slate.ui
+import org.slate.shell
 
 Window {
     id: root
@@ -14,7 +14,7 @@ Window {
     height: 800
     visible: true
     color: Tokens.bgBase
-    title: "org.raye.shell"
+    title: "org.slate.shell"
 
     Component.onCompleted: {
         if (Qt.application.arguments.indexOf("--day") >= 0)
@@ -26,7 +26,7 @@ Window {
 
     Image {
         anchors.fill: parent
-        source: Qt.resolvedUrl("../../../wallpaper/Raye/contents/images/1920x1080.png")
+        source: Qt.resolvedUrl("../../../wallpaper/Slate/contents/images/1920x1080.png")
         fillMode: Image.PreserveAspectCrop
         opacity: Tokens.night ? 0.85 : 0.35
     }
@@ -80,38 +80,38 @@ Window {
             columns: 3
             columnSpacing: 12
             rowSpacing: 12
-            RayeToggleTile { text: "Wi-Fi"; subtitle: "Raye-5G"; iconName: "network-wireless"; split: true; checked: true }
-            RayeToggleTile { text: "Bluetooth"; iconName: "network-bluetooth"; split: true }
-            RayeToggleTile { text: "Airplane mode"; iconName: "airplane-mode" }
-            RayeToggleTile { text: "Energy saver"; iconName: "battery-profile-powersave" }
-            RayeToggleTile { text: "Night light"; iconName: "redshift-status-on"; checked: true }
-            RayeToggleTile { text: "Accessibility"; iconName: "preferences-desktop-accessibility" }
+            SlateToggleTile { text: "Wi-Fi"; subtitle: "Slate-5G"; iconName: "network-wireless"; split: true; checked: true }
+            SlateToggleTile { text: "Bluetooth"; iconName: "network-bluetooth"; split: true }
+            SlateToggleTile { text: "Airplane mode"; iconName: "airplane-mode" }
+            SlateToggleTile { text: "Energy saver"; iconName: "battery-profile-powersave" }
+            SlateToggleTile { text: "Night light"; iconName: "redshift-status-on"; checked: true }
+            SlateToggleTile { text: "Accessibility"; iconName: "preferences-desktop-accessibility" }
         }
         Column {
             x: 24; y: 220
             spacing: 16
-            RayeSlider { width: 312; from: 0; to: 100; value: 70 }
-            RayeSlider { width: 312; from: 0; to: 100; value: 35 }
+            SlateSlider { width: 312; from: 0; to: 100; value: 70 }
+            SlateSlider { width: 312; from: 0; to: 100; value: 35 }
         }
     }
 
     Item { id: menuAnchor; x: 80; y: 80 }
 
-    RayeMenu {
+    SlateMenu {
         id: menu
-        RayeMenuItem { text: "Open"; icon.name: "document-open" }
-        RayeMenuItem { text: "Pin to taskbar"; icon.name: "window-pin" }
-        RayeMenuItem { text: "Show desktop icons"; checkable: true; checked: true }
-        RayeMenuSeparator {}
-        RayeMenuItem { text: "Task Manager"; icon.name: "utilities-system-monitor"; shortcutText: "Ctrl+Shift+Esc" }
-        RayeMenuItem { text: "Close window"; icon.name: "window-close"; shortcutText: "Alt+F4" }
-        RayeMenuItem { text: "Not now"; enabled: false }
+        SlateMenuItem { text: "Open"; icon.name: "document-open" }
+        SlateMenuItem { text: "Pin to taskbar"; icon.name: "window-pin" }
+        SlateMenuItem { text: "Show desktop icons"; checkable: true; checked: true }
+        SlateMenuSeparator {}
+        SlateMenuItem { text: "Task Manager"; icon.name: "utilities-system-monitor"; shortcutText: "Ctrl+Shift+Esc" }
+        SlateMenuItem { text: "Close window"; icon.name: "window-close"; shortcutText: "Alt+F4" }
+        SlateMenuItem { text: "Not now"; enabled: false }
     }
 
     Item {
         x: 420; y: 120
         width: 40; height: 40
-        RayeTooltip { visible: true; text: "Search for apps, settings and documents"; delay: 0 }
+        SlateTooltip { visible: true; text: "Search for apps, settings and documents"; delay: 0 }
     }
 
     Column {

@@ -5,7 +5,7 @@ set -eu
 top=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$top"
 . "$top/tests/find-qmltestrunner.sh"
-raye_find_qmltestrunner
+slate_find_qmltestrunner
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
     exec "$QMLTESTRUNNER" -import wallpaper-animated/tests/fakes \
     -input wallpaper-animated/tests

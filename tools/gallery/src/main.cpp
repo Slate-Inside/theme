@@ -1,6 +1,6 @@
-// raye-gallery: every Qt control and state, drawn by the style in use,
-// in Raye Night or Raye Day, at any scale. The reference board for the
-// Raye style and QML pieces; tools/shoot.sh captures every page.
+// slate-gallery: every Qt control and state, drawn by the style in use,
+// in Slate Night or Slate Day, at any scale. The reference board for the
+// Slate style and QML pieces; tools/shoot.sh captures every page.
 
 #include "gallery.h"
 #include "window.h"
@@ -19,7 +19,7 @@ int main(int argc, char **argv)
     QTextStream out(stdout);
     QTextStream err(stderr);
     if (!parsed.ok()) {
-        err << "raye-gallery: " << parsed.error << "\n\n" << galleryUsage();
+        err << "slate-gallery: " << parsed.error << "\n\n" << galleryUsage();
         return 1;
     }
     const GalleryOptions &options = parsed.options;
@@ -35,17 +35,17 @@ int main(int argc, char **argv)
     }
     const QString pageId = options.page.isEmpty() ? galleryPages().first().id : options.page;
     if (!findPage(pageId)) {
-        err << "raye-gallery: no page " << pageId << " (see --list-pages)\n";
+        err << "slate-gallery: no page " << pageId << " (see --list-pages)\n";
         return 1;
     }
 
     prepareEnvironment(options);
     QApplication app(argc, argv);
-    QApplication::setApplicationName(QStringLiteral("raye-gallery"));
+    QApplication::setApplicationName(QStringLiteral("slate-gallery"));
 
     const GallerySetup setup = setupApplication(options);
     if (!setup.error.isEmpty()) {
-        err << "raye-gallery: " << setup.error << '\n';
+        err << "slate-gallery: " << setup.error << '\n';
         return 1;
     }
 

@@ -3,7 +3,7 @@ import QtQuick
 ListModel {
     ListElement {
         track: "Night Drive"
-        artist: "Raye Band"
+        artist: "Slate Band"
         identity: "Test player"
         artUrl: ""
         playbackStatus: 2

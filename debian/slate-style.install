@@ -1,0 +1,22 @@
+#!/bin/sh
+# The Slate Qt style, the window decoration and their settings (style/),
+# and the org.slate.ui QML module (qml/). Every line is optional: the
+# style tree is built only once debian/rules lists it as ready, and the
+# QML module grows package by package. See debian/install-built.
+exec debian/install-built <<'LIST'
+? usr/lib/*/qt6/plugins/styles/slate*.so
+? usr/lib/*/qt6/plugins/kstyle_config/slate*.so
+? usr/lib/*/qt6/plugins/org.kde.kdecoration3/org.slate.decoration.so
+? usr/lib/*/qt6/plugins/org.kde.kdecoration3.kcm/kcm_slatedecoration.so
+? usr/lib/*/qt6/plugins/plasma/kcms/*/kcm_slate*.so
+? usr/lib/*/qt6/qml/org/slate/ui
+? usr/bin/slate-style-settings
+? usr/share/applications/kcm_slatedecoration.desktop
+? usr/share/applications/slatestyleconfig.desktop
+? usr/share/icons/hicolor/*/apps/slate-style-settings.*
+? usr/share/kstyle/themes/slate.themerc
+? etc/xdg/slaterc
+? etc/xdg/slatedecorationrc
+? usr/share/locale/*/LC_MESSAGES/slate_style*.mo
+? usr/share/locale/*/LC_MESSAGES/slate_decoration*.mo
+LIST

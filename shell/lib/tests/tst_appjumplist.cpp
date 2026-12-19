@@ -43,7 +43,7 @@ private Q_SLOTS:
     {
         AppJumpList list;
         QSignalSpy changed(&list, &AppJumpList::changed);
-        list.setDesktopId(u"no.such.app.raye-test.desktop"_s);
+        list.setDesktopId(u"no.such.app.slate-test.desktop"_s);
         QCOMPARE(changed.count(), 1);
         QVERIFY(!list.valid());
         QVERIFY(list.actions().isEmpty());

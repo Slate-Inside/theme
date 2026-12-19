@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
-# The task buttons of the Raye Plasma theme (widgets/tasks.svg), for the
-# stock task manager. Raye's own taskbar draws its buttons itself; this
+# The task buttons of the Slate Plasma theme (widgets/tasks.svg), for the
+# stock task manager. Slate's own taskbar draws its buttons itself; this
 # file is what shows when that taskbar cannot load and Plasma falls back
 # to its icon task manager. The taskbar background and every other
 # surface of the Plasma style come from art/plasmastyle.py.
@@ -27,7 +27,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "desktoptheme", "raye")
+OUT = os.path.join(ROOT, "desktoptheme", "slate")
 TASKS = os.path.join("widgets", "tasks.svg")
 
 NAMES = ("topleft", "top", "topright", "left", "center", "right",
@@ -35,14 +35,14 @@ NAMES = ("topleft", "top", "topright", "left", "center", "right",
 SIDES = ("top", "bottom", "left", "right")
 
 # the colour classes Plasma fills in from the colour scheme (the values
-# here are what an SVG viewer shows: Raye Night)
+# here are what an SVG viewer shows: Slate Night)
 SCHEME = {
-    "ColorScheme-Text": "#f1f0f4",
-    "ColorScheme-Highlight": "#7b3cff",
+    "ColorScheme-Text": "#f0f1f1",
+    "ColorScheme-Highlight": "#666b77",
 }
 # the soft glow under the pill of the app in use is the accent itself, and
 # the colour of an app asking for attention is Windows' orange, drawn the
-# Raye way
+# Slate way
 GLOW = "ColorScheme-Highlight"
 AMBER = "#e0a458"
 
@@ -201,7 +201,7 @@ def tasks():
 
 
 def render_all():
-    """Every file this script makes, by path under desktoptheme/raye."""
+    """Every file this script makes, by path under desktoptheme/slate."""
     return {TASKS: tasks()}
 
 
@@ -232,7 +232,7 @@ def main(argv):
     if "--check" in argv[1:]:
         bad = stale()
         for path in bad:
-            print("not current: desktoptheme/raye/%s (run python3 art/plasma.py)" % path)
+            print("not current: desktoptheme/slate/%s (run python3 art/plasma.py)" % path)
         return 1 if bad else 0
     write()
     return 0

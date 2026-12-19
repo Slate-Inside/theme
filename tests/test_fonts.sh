@@ -1,15 +1,15 @@
 #!/bin/sh
-# Checks Raye's fonts, GTK defaults and KWin motion (theming TH-14):
+# Checks Slate's fonts, GTK defaults and KWin motion (theming TH-14):
 #
-#  - config/fonts/50-raye-fonts.conf: sans-serif and system-ui give
+#  - config/fonts/50-slate-fonts.conf: sans-serif and system-ui give
 #    Inter, monospace gives Cascadia Mono, Windows font names give Inter
 #    or Cascadia Mono, Arial/Times/Courier keep Liberation, Inter Display
 #    is not hinted at big sizes;
 #  - config/gtk-{3,4}.0/settings.ini: the same font, icons, cursor and
 #    window buttons as the KDE defaults;
-#  - config/kwinrc: the motion and blur values, raye_popups in place of
+#  - config/kwinrc: the motion and blur values, slate_popups in place of
 #    the stock popup fade;
-#  - kwin/effects/raye_popups: metadata, and the effect's logic run with
+#  - kwin/effects/slate_popups: metadata, and the effect's logic run with
 #    a stand-in for KWin (qml6, no display needed).
 #
 #   tests/test_fonts.sh            the files of this repo
@@ -22,11 +22,11 @@ set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
-conf=$repo/config/fonts/50-raye-fonts.conf
+conf=$repo/config/fonts/50-slate-fonts.conf
 system=0
 [ "${1:-}" = --system ] && system=1
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/raye-fonts.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/slate-fonts.XXXXXX")
 trap 'rm -r -f -- "$work"' EXIT INT TERM
 
 failures=0
@@ -41,17 +41,17 @@ skip() { echo "skip $*"; }
 if [ "$system" = 0 ]; then
     mkdir -p "$work/conf.d" "$work/cache"
     for f in /etc/fonts/conf.d/*.conf; do
-        [ "$(basename "$f")" = 50-raye-fonts.conf ] && continue
+        [ "$(basename "$f")" = 50-slate-fonts.conf ] && continue
         ln -s "$f" "$work/conf.d/"
     done
-    cp "$conf" "$work/conf.d/50-raye-fonts.conf"
+    cp "$conf" "$work/conf.d/50-slate-fonts.conf"
     sed -e "s|<include ignore_missing=\"yes\">conf.d</include>|<include ignore_missing=\"yes\">$work/conf.d</include>|" \
         /etc/fonts/fonts.conf > "$work/fonts.conf"
     grep -q "$work/conf.d" "$work/fonts.conf" || { echo "cannot point fonts.conf at the test conf.d" >&2; exit 1; }
     FONTCONFIG_FILE=$work/fonts.conf
     export FONTCONFIG_FILE
 else
-    [ -e /etc/fonts/conf.d/50-raye-fonts.conf ] || { echo "50-raye-fonts.conf is not installed" >&2; exit 1; }
+    [ -e /etc/fonts/conf.d/50-slate-fonts.conf ] || { echo "50-slate-fonts.conf is not installed" >&2; exit 1; }
 fi
 XDG_CACHE_HOME=$work/cache
 export XDG_CACHE_HOME
@@ -138,12 +138,12 @@ for v in 3 4; do
         || bad "gtk-$v.0: font $(ini "$f" gtk-font-name), kdeglobals says $kde_font"
     [ "$(ini "$f" gtk-icon-theme-name)" = "$icons" ] && ok "gtk-$v.0: icons $icons" \
         || bad "gtk-$v.0: icons $(ini "$f" gtk-icon-theme-name), kdeglobals says $icons"
-    [ "$(ini "$f" gtk-cursor-theme-name)" = Raye ] && ok "gtk-$v.0: cursor Raye" || bad "gtk-$v.0: cursor"
+    [ "$(ini "$f" gtk-cursor-theme-name)" = Slate ] && ok "gtk-$v.0: cursor Slate" || bad "gtk-$v.0: cursor"
     [ "$(ini "$f" gtk-cursor-theme-size)" = 24 ] && ok "gtk-$v.0: cursor 24" || bad "gtk-$v.0: cursor size"
     [ "$(ini "$f" gtk-decoration-layout)" = ":minimize,maximize,close" ] \
         && ok "gtk-$v.0: buttons on the right" || bad "gtk-$v.0: decoration layout"
     [ "$(ini "$f" gtk-application-prefer-dark-theme)" = true ] \
-        && ok "gtk-$v.0: dark, like Raye Night" || bad "gtk-$v.0: not dark"
+        && ok "gtk-$v.0: dark, like Slate Night" || bad "gtk-$v.0: not dark"
     if [ -d /usr/share/themes ] && [ -n "$(ini "$f" gtk-theme-name)" ]; then
         t=$(ini "$f" gtk-theme-name)
         if [ -d "/usr/share/themes/$t/gtk-$v.0" ]; then ok "gtk-$v.0: theme $t is installed"
@@ -158,10 +158,10 @@ expect_kwin() {   # group, key, value
     got=$(kwin "$1" "$2")
     if [ "$got" = "$3" ]; then ok "kwinrc [$1] $2=$3"; else bad "kwinrc [$1] $2=$got, want $3"; fi
 }
-expect_kwin Plugins raye_popupsEnabled true
+expect_kwin Plugins slate_popupsEnabled true
 expect_kwin Plugins fadingpopupsEnabled false
 expect_kwin Plugins scaleEnabled false
-expect_kwin Plugins raye_windowsEnabled true
+expect_kwin Plugins slate_windowsEnabled true
 expect_kwin Plugins glideEnabled false
 expect_kwin Plugins magiclampEnabled false
 expect_kwin Plugins squashEnabled true
@@ -173,36 +173,36 @@ expect_kwin Plugins contrastEnabled true
 # The key was deliberately removed from config/kwinrc in November 2026
 # (KPluginMetaData already returns false when EnabledByDefault is absent,
 # so the line turned off something already off while reading as though
-# Raye had replaced an effect). The two tests disagreed for weeks and
+# Slate had replaced an effect). The two tests disagreed for weeks and
 # nobody saw it, because THIS suite was skipped for a missing font: the
 # launcher reported `theme/fonts  the font Inter is not installed` and
 # moved on. Installing the font turned the skip into a red in one run.
 # The absence of the key is checked where it belongs, by
 # tests/config/test_kwin_plugins.py.
-expect_kwin Effect-raye_windows OpenDuration 250
-expect_kwin Effect-raye_windows CloseDuration 167
-expect_kwin Effect-raye_windows InScale 0.94
+expect_kwin Effect-slate_windows OpenDuration 250
+expect_kwin Effect-slate_windows CloseDuration 167
+expect_kwin Effect-slate_windows InScale 0.94
 expect_kwin Effect-slidingpopups SlideInTime 250
 expect_kwin Effect-slidingpopups SlideOutTime 167
 expect_kwin Effect-blur BlurStrength 11
 expect_kwin Effect-blur NoiseStrength 4
-expect_kwin TabBox LayoutName raye
+expect_kwin TabBox LayoutName slate
 expect_kwin TabBox DelayTime 90
 expect_kwin TabBox HighlightWindows false
 # the values come from the design tokens (motion.kwin): kwinrc and the
 # effect must say the same
-python3 - "$repo" <<'EOF' && ok "kwinrc and raye_popups match tokens/raye-tokens.json" || bad "kwinrc or raye_popups differ from the tokens"
+python3 - "$repo" <<'EOF' && ok "kwinrc and slate_popups match tokens/slate-tokens.json" || bad "kwinrc or slate_popups differ from the tokens"
 import configparser, json, re, sys
 repo = sys.argv[1]
-kw = json.load(open(f"{repo}/tokens/raye-tokens.json"))["motion"]["kwin"]
+kw = json.load(open(f"{repo}/tokens/slate-tokens.json"))["motion"]["kwin"]
 cp = configparser.ConfigParser(interpolation=None, strict=True)
 cp.optionxform = str
 cp.read(f"{repo}/config/kwinrc")
-for group in ("Effect-raye_windows", "Effect-slidingpopups", "Effect-blur"):
+for group in ("Effect-slate_windows", "Effect-slidingpopups", "Effect-blur"):
     for key, value in kw[group].items():
         assert float(cp[group][key]) == float(value), (group, key)
-js = open(f"{repo}/kwin/effects/raye_popups/contents/code/main.js").read()
-pop = kw["raye_popups"]
+js = open(f"{repo}/kwin/effects/slate_popups/contents/code/main.js").read()
+pop = kw["slate_popups"]
 for const, key in (("FADE_IN_MS", "in"), ("FADE_OUT_MS", "out"), ("SLIDE_PX", "slide")):
     assert re.search(rf"var {const} = {pop[key]};", js), const
 assert f"QEasingCurve.{pop['in.curve']}" in js and f"QEasingCurve.{pop['out.curve']}" in js
@@ -211,16 +211,16 @@ EOF
 dups=$(grep -v '^#' "$repo/config/kwinrc" | awk -F= '/^\[/{g=$0} /=/{print g $1}' | sort | uniq -d)
 [ -z "$dups" ] && ok "kwinrc: no key twice" || bad "kwinrc: keys twice: $dups"
 
-# ------------------------------------------------------------ raye_popups
+# ------------------------------------------------------------ slate_popups
 
-fx=$repo/kwin/effects/raye_popups
-python3 - "$fx/metadata.json" <<'EOF' && ok "raye_popups: metadata" || bad "raye_popups: metadata"
+fx=$repo/kwin/effects/slate_popups
+python3 - "$fx/metadata.json" <<'EOF' && ok "slate_popups: metadata" || bad "slate_popups: metadata"
 import json, sys
 d = json.load(open(sys.argv[1]))
 k = d["KPlugin"]
 assert d["KPackageStructure"] == "KWin/Effect"
 assert d["X-Plasma-API"] == "javascript"
-assert k["Id"] == "raye_popups"
+assert k["Id"] == "slate_popups"
 assert k["Name[fr]"] and k["Description[fr]"]
 EOF
 
@@ -253,7 +253,7 @@ Item {
         var api = new Function("effects", "effect", "Effect", "QEasingCurve", "animate",
                                "animationTime", "cancel", src + "\nreturn { slideOffset: slideOffset };");
         var fx = api(effects, effect, Effect, QEasingCurve, animate, animationTime, cancel);
-        function check(what, cond) { log.push((cond ? "ok   " : "FAIL ") + "raye_popups: " + what); }
+        function check(what, cond) { log.push((cond ? "ok   " : "FAIL ") + "slate_popups: " + what); }
         function win(name, props) {
             var w = { name: name, visible: true, managed: true, windowClass: "app app",
                       frameGeometry: { x: 90, y: 104, width: 200, height: 300 } };
@@ -316,14 +316,14 @@ Item {
 }
 EOF
 if QT_QPA_PLATFORM=offscreen QML_XHR_ALLOW_FILE_READ=1 qml6 "$work/effect.qml" >"$work/qml.out" 2>&1; then
-    sed -n 's/^.*\(\(ok  \|FAIL\) raye_popups:\)/\1/p' "$work/qml.out" > "$work/qml.res"
+    sed -n 's/^.*\(\(ok  \|FAIL\) slate_popups:\)/\1/p' "$work/qml.out" > "$work/qml.res"
     cat "$work/qml.res"
     k=$(grep -c '^ok ' "$work/qml.res" || true)
     f=$(grep -c '^FAIL' "$work/qml.res" || true)
     failures=$((failures + f))
-    [ "$k" -ge 10 ] || { bad "raye_popups: the effect test did not run ($k checks)"; cat "$work/qml.out"; }
+    [ "$k" -ge 10 ] || { bad "slate_popups: the effect test did not run ($k checks)"; cat "$work/qml.out"; }
 else
-    bad "raye_popups: qml6 failed"; cat "$work/qml.out"
+    bad "slate_popups: qml6 failed"; cat "$work/qml.out"
 fi
 
 echo

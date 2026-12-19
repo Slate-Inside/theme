@@ -16,24 +16,24 @@ Item {
     }
 
     readonly property var groups: [
-        { id: 0, glyph: "🕘", label: i18nd("raye_shell_inputpanel", "Most recently used") },
-        { id: 1, glyph: "😀", label: i18nd("raye_shell_inputpanel", "Smileys and emotion") },
-        { id: 2, glyph: "👋", label: i18nd("raye_shell_inputpanel", "People") },
-        { id: 4, glyph: "🐱", label: i18nd("raye_shell_inputpanel", "Animals and nature") },
-        { id: 5, glyph: "🍔", label: i18nd("raye_shell_inputpanel", "Food and drink") },
-        { id: 6, glyph: "🚗", label: i18nd("raye_shell_inputpanel", "Travel and places") },
-        { id: 7, glyph: "⚽", label: i18nd("raye_shell_inputpanel", "Activities") },
-        { id: 8, glyph: "💡", label: i18nd("raye_shell_inputpanel", "Objects") },
-        { id: 9, glyph: "❤️", label: i18nd("raye_shell_inputpanel", "Symbols") },
-        { id: 10, glyph: "🏁", label: i18nd("raye_shell_inputpanel", "Flags") },
+        { id: 0, glyph: "🕘", label: i18nd("slate_shell_inputpanel", "Most recently used") },
+        { id: 1, glyph: "😀", label: i18nd("slate_shell_inputpanel", "Smileys and emotion") },
+        { id: 2, glyph: "👋", label: i18nd("slate_shell_inputpanel", "People") },
+        { id: 4, glyph: "🐱", label: i18nd("slate_shell_inputpanel", "Animals and nature") },
+        { id: 5, glyph: "🍔", label: i18nd("slate_shell_inputpanel", "Food and drink") },
+        { id: 6, glyph: "🚗", label: i18nd("slate_shell_inputpanel", "Travel and places") },
+        { id: 7, glyph: "⚽", label: i18nd("slate_shell_inputpanel", "Activities") },
+        { id: 8, glyph: "💡", label: i18nd("slate_shell_inputpanel", "Objects") },
+        { id: 9, glyph: "❤️", label: i18nd("slate_shell_inputpanel", "Symbols") },
+        { id: 10, glyph: "🏁", label: i18nd("slate_shell_inputpanel", "Flags") },
     ]
     readonly property var tones: [
-        { hand: "✋", label: i18nd("raye_shell_inputpanel", "Default") },
-        { hand: "✋🏻", label: i18nd("raye_shell_inputpanel", "Light") },
-        { hand: "✋🏼", label: i18nd("raye_shell_inputpanel", "Medium-light") },
-        { hand: "✋🏽", label: i18nd("raye_shell_inputpanel", "Medium") },
-        { hand: "✋🏾", label: i18nd("raye_shell_inputpanel", "Medium-dark") },
-        { hand: "✋🏿", label: i18nd("raye_shell_inputpanel", "Dark") },
+        { hand: "✋", label: i18nd("slate_shell_inputpanel", "Default") },
+        { hand: "✋🏻", label: i18nd("slate_shell_inputpanel", "Light") },
+        { hand: "✋🏼", label: i18nd("slate_shell_inputpanel", "Medium-light") },
+        { hand: "✋🏽", label: i18nd("slate_shell_inputpanel", "Medium") },
+        { hand: "✋🏾", label: i18nd("slate_shell_inputpanel", "Medium-dark") },
+        { hand: "✋🏿", label: i18nd("slate_shell_inputpanel", "Dark") },
     ]
 
     function groupLabel(id) {
@@ -53,7 +53,7 @@ Item {
             Layout.fillWidth: true
             Layout.leftMargin: Tokens.s3
             Layout.rightMargin: Tokens.s3
-            placeholderText: i18nd("raye_shell_inputpanel", "Search emoji")
+            placeholderText: i18nd("slate_shell_inputpanel", "Search emoji")
             onTextChanged: page.model.query = text
             onAccepted: if (grid.count > 0) grid.pick(0)
             Keys.onDownPressed: grid.forceActiveFocus()
@@ -68,7 +68,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: search.text.trim().length > 0 ? i18nd("raye_shell_inputpanel", "Results")
+                text: search.text.trim().length > 0 ? i18nd("slate_shell_inputpanel", "Results")
                                                     : page.groupLabel(page.model.group)
                 font: Tokens.bodyStrong
                 color: Tokens.textPrimary
@@ -82,7 +82,7 @@ Item {
                 text: page.tones[page.panel.tone].hand
                 font.family: "Noto Color Emoji"
                 font.pixelSize: 18
-                toolTip: i18nd("raye_shell_inputpanel", "Skin tone")
+                toolTip: i18nd("slate_shell_inputpanel", "Skin tone")
                 onClicked: tonePicker.open()
 
                 Basic.Popup {
@@ -197,9 +197,9 @@ Item {
                 wrapMode: Text.Wrap
                 font: Tokens.body
                 color: Tokens.textSecondary
-                text: !page.panel.emojiLoaded ? i18nd("raye_shell_inputpanel", "Emoji couldn't be loaded.")
-                    : search.text.trim().length > 0 ? i18nd("raye_shell_inputpanel", "No emoji found")
-                    : i18nd("raye_shell_inputpanel", "Emoji you use show up here.")
+                text: !page.panel.emojiLoaded ? i18nd("slate_shell_inputpanel", "Emoji couldn't be loaded.")
+                    : search.text.trim().length > 0 ? i18nd("slate_shell_inputpanel", "No emoji found")
+                    : i18nd("slate_shell_inputpanel", "Emoji you use show up here.")
             }
         }
 

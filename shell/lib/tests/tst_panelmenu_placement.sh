@@ -1,6 +1,6 @@
 #!/bin/sh
 # PanelMenu must be placed by the shell, inside the screen's free area.
-# Measured on Raye 1.0.12 (Plasma 6, Wayland): a PlasmaCore.Dialog of type
+# Measured on Slate 1.0.12 (Plasma 6, Wayland): a PlasmaCore.Dialog of type
 # PopupMenu does not keep the x the menu asks for, so the clock and power
 # menus ran past the right edge of the screen. AppletPopup keeps it.
 #   tst_panelmenu_placement.sh <shell/lib directory>

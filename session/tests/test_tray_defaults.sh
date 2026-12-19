@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks session/raye-tray-defaults:
+# Checks session/slate-tray-defaults:
 #
 #  - first login: the tray is tidied, and the phone item (KDE Connect)
 #    is taken out when no phone is paired;
@@ -14,9 +14,9 @@
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
-script=$here/../raye-tray-defaults
+script=$here/../slate-tray-defaults
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/raye-tray.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/slate-tray.XXXXXX")
 trap 'rm -r -f -- "$work"' EXIT INT TERM
 failures=0
 ok() { echo "ok   $1"; }
@@ -36,7 +36,7 @@ run() {
     HOME=$work/home XDG_STATE_HOME= XDG_CONFIG_HOME= GDBUS_LOG=$work/sent.js \
         PATH=$work/bin:$PATH sh "$script"
 }
-state=$work/home/.local/state/raye
+state=$work/home/.local/state/slate
 
 # stand-in for plasmashell: two panels, two trays; the second argument is
 # each tray's extraItems (| between trays), "" for a tray that never wrote it

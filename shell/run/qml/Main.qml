@@ -21,7 +21,7 @@ Window {
     height: 212 + 2 * shadowMargin
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     color: "transparent"
-    title: i18nd("raye_shell_run", "Run")
+    title: i18nd("slate_shell_run", "Run")
 
     function accept() {
         root.runBox.run(field.text)
@@ -95,7 +95,7 @@ Window {
             }
             Text {
                 anchors { left: titleIcon.right; leftMargin: Tokens.s3; verticalCenter: parent.verticalCenter }
-                text: i18nd("raye_shell_run", "Run")
+                text: i18nd("slate_shell_run", "Run")
                 font: Tokens.windowTitle
                 color: Tokens.textPrimary
             }
@@ -108,7 +108,7 @@ Window {
                 hoverEnabled: true
                 onClicked: root.runBox.cancel()
                 Accessible.role: Accessible.Button
-                Accessible.name: i18nd("raye_shell_run", "Close")
+                Accessible.name: i18nd("slate_shell_run", "Close")
 
                 Rectangle {
                     anchors.fill: parent
@@ -159,7 +159,7 @@ Window {
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignTop
                     text: root.runBox.error.length > 0 ? root.runBox.error
-                        : i18nd("raye_shell_run", "Type the name of a program, folder, document or Internet resource, and Raye will open it for you.")
+                        : i18nd("slate_shell_run", "Type the name of a program, folder, document or Internet resource, and Slate will open it for you.")
                     font: Tokens.body
                     lineHeight: Tokens.bodyLineHeight
                     lineHeightMode: Text.FixedHeight
@@ -177,7 +177,7 @@ Window {
                 spacing: Tokens.s4
 
                 Text {
-                    text: i18nd("raye_shell_run", "Open:")
+                    text: i18nd("slate_shell_run", "Open:")
                     font: Tokens.body
                     color: Tokens.textPrimary
                 }
@@ -194,7 +194,7 @@ Window {
                     rightPadding: historyButton.width + Tokens.s1
                     verticalAlignment: TextInput.AlignVCenter
                     selectByMouse: true
-                    Accessible.name: i18nd("raye_shell_run", "Open:")
+                    Accessible.name: i18nd("slate_shell_run", "Open:")
                     onTextEdited: root.runBox.clearError()
                     onAccepted: root.accept()
                     Keys.onPressed: event => {
@@ -231,7 +231,7 @@ Window {
                         enabled: root.runBox.history.length > 0
                         onClicked: history.visible ? history.close() : history.open()
                         Accessible.role: Accessible.Button
-                        Accessible.name: i18nd("raye_shell_run", "Show recent")
+                        Accessible.name: i18nd("slate_shell_run", "Show recent")
 
                         Rectangle {
                             anchors.fill: parent
@@ -345,16 +345,16 @@ Window {
 
                 RunButton {
                     accent: true
-                    text: i18nd("raye_shell_run", "OK")
+                    text: i18nd("slate_shell_run", "OK")
                     enabled: field.text.trim().length > 0 && !root.runBox.busy
                     onClicked: root.accept()
                 }
                 RunButton {
-                    text: i18nd("raye_shell_run", "Cancel")
+                    text: i18nd("slate_shell_run", "Cancel")
                     onClicked: root.runBox.cancel()
                 }
                 RunButton {
-                    text: i18nd("raye_shell_run", "Browse…")
+                    text: i18nd("slate_shell_run", "Browse…")
                     onClicked: {
                         root.browsing = true
                         root.visible = false
@@ -367,9 +367,9 @@ Window {
 
     FileDialog {
         id: browser
-        title: i18nd("raye_shell_run", "Browse")
+        title: i18nd("slate_shell_run", "Browse")
         currentFolder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
-        nameFilters: [i18nd("raye_shell_run", "All files (*)")]
+        nameFilters: [i18nd("slate_shell_run", "All files (*)")]
         onAccepted: {
             field.text = root.runBox.textForFile(selectedFile)
             root.runBox.clearError()

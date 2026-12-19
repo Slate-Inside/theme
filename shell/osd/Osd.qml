@@ -1,6 +1,6 @@
-// The Raye on-screen display: a window with no frame of its own. What it
+// The Slate on-screen display: a window with no frame of its own. What it
 // shows is in OsdItem.qml. plasmashell places it, against the taskbar on
-// the screen in use (Raye's plasma-workspace, patch 0007): on Wayland only
+// the screen in use (Slate's plasma-workspace, patch 0007): on Wayland only
 // it can, and it knows where the panels are. shadowMargin tells it how much
 // clear room is around the pill, so the gap counts from the pill.
 //
@@ -17,7 +17,7 @@
 import QtQuick
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.private.volume
-import org.raye.shell
+import org.slate.shell
 
 PlasmaCore.Dialog {
     id: root

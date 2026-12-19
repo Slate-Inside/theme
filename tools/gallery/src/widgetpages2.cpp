@@ -70,7 +70,7 @@ public:
         }
         auto *other = new QTreeWidgetItem(tree, {QStringLiteral("Projects"), QString(), QStringLiteral("Last week")});
         other->setIcon(0, QIcon::fromTheme(QStringLiteral("folder")));
-        new QTreeWidgetItem(other, {QStringLiteral("raye"), QStringLiteral("2 MB"), QStringLiteral("Last week")});
+        new QTreeWidgetItem(other, {QStringLiteral("slate"), QStringLiteral("2 MB"), QStringLiteral("Last week")});
         tree->expandAll();
         tree->setSortingEnabled(true);
         tree->sortByColumn(0, Qt::AscendingOrder);
@@ -290,9 +290,9 @@ public:
         // tooltips of a window that lost activation to the dialog still show
         window()->setAttribute(Qt::WA_AlwaysShowToolTips);
         if (!m_box) {
-            m_box = new QMessageBox(QMessageBox::Question, QStringLiteral("Raye Update"),
+            m_box = new QMessageBox(QMessageBox::Question, QStringLiteral("Slate Update"),
                                     QStringLiteral("Restart to finish updating?"), QMessageBox::NoButton, this);
-            m_box->setInformativeText(QStringLiteral("Raye installed 12 updates. Your files are safe."));
+            m_box->setInformativeText(QStringLiteral("Slate installed 12 updates. Your files are safe."));
             auto *restart = m_box->addButton(QStringLiteral("Restart now"), QMessageBox::AcceptRole);
             m_box->addButton(QStringLiteral("Later"), QMessageBox::RejectRole);
             m_box->setDefaultButton(restart);

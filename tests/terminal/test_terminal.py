@@ -1,5 +1,5 @@
-# The terminal pieces of Raye: the Konsole profile and the fastfetch
-# setup. Both must read well in Raye Night and in Raye Day.
+# The terminal pieces of Slate: the Konsole profile and the fastfetch
+# setup. Both must read well in Slate Night and in Slate Day.
 #
 #   python3 -m pytest -q tests/terminal/
 #
@@ -17,11 +17,11 @@ import sys
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PROFILE = os.path.join(ROOT, "konsole", "Raye.profile")
+PROFILE = os.path.join(ROOT, "konsole", "Slate.profile")
 FETCH_CONFIG = os.path.join(ROOT, "fetch", "config.jsonc")
-FETCH_LOGO = os.path.join(ROOT, "fetch", "raye.txt")
-TOKENS = os.path.join(ROOT, "tokens", "raye-tokens.json")
-INSTALL = os.path.join(ROOT, "debian", "raye-theme.install")
+FETCH_LOGO = os.path.join(ROOT, "fetch", "slate.txt")
+TOKENS = os.path.join(ROOT, "tokens", "slate-tokens.json")
+INSTALL = os.path.join(ROOT, "debian", "slate-theme.install")
 
 OSC = b"\x1b]50;ColorScheme=%s\x07"
 DARK_FGBG = "15;0"   # what Konsole puts in COLORFGBG for a dark scheme
@@ -91,8 +91,8 @@ def contrast(a, b):
 
 def test_profile_basics():
     p = parse(PROFILE)
-    assert p["General"]["Name"] == "Raye"
-    assert p["Appearance"]["ColorScheme"] == "RayeNight"
+    assert p["General"]["Name"] == "Slate"
+    assert p["Appearance"]["ColorScheme"] == "SlateNight"
     assert p["Appearance"]["Font"].startswith("Cascadia Mono,")
     # Konsole reads the cursor shape from [Cursor Options] only:
     # 1 is the thin bar, the cursor of the Windows terminal
@@ -156,7 +156,7 @@ def sandbox(tmp_path):
         (home / (".local/share/konsole/%s.profile" % name)).write_text(text)
     s.user_profile = user_profile
 
-    def run(fgbg=DARK_FGBG, profile="Raye", in_konsole=True, path=None, extra=None):
+    def run(fgbg=DARK_FGBG, profile="Slate", in_konsole=True, path=None, extra=None):
         env = {
             "HOME": str(home),
             "PATH": path if path is not None else "%s:/usr/bin:/bin" % bindir,
@@ -182,8 +182,8 @@ def sandbox(tmp_path):
     return s
 
 
-NIGHT_WINDOW = (19, 14, 31)    # bg.base of Raye Night
-DAY_WINDOW = (246, 243, 251)   # bg.base of Raye Day
+NIGHT_WINDOW = (19, 14, 31)    # bg.base of Slate Night
+DAY_WINDOW = (246, 243, 251)   # bg.base of Slate Day
 
 
 @needs_kread
@@ -195,7 +195,7 @@ def test_night_system_night_terminal_says_nothing(sandbox):
 @needs_kread
 def test_day_system_turns_the_terminal_to_day(sandbox):
     sandbox.set_bg(*DAY_WINDOW)
-    assert sandbox.run(fgbg=DARK_FGBG) == OSC % b"RayeDay"
+    assert sandbox.run(fgbg=DARK_FGBG) == OSC % b"SlateDay"
 
 
 @needs_kread
@@ -206,20 +206,20 @@ def test_day_system_day_terminal_says_nothing(sandbox):
 
 @needs_kread
 def test_night_system_turns_a_day_terminal_back(sandbox):
-    sandbox.user_profile("Raye", "RayeDay")
+    sandbox.user_profile("Slate", "SlateDay")
     sandbox.set_bg(*NIGHT_WINDOW)
-    assert sandbox.run(fgbg=LIGHT_FGBG) == OSC % b"RayeNight"
+    assert sandbox.run(fgbg=LIGHT_FGBG) == OSC % b"SlateNight"
 
 
 @needs_kread
 def test_any_light_scheme_counts_as_day(sandbox):
     sandbox.set_bg(239, 240, 241)   # a stock light scheme
-    assert sandbox.run(fgbg=DARK_FGBG) == OSC % b"RayeDay"
+    assert sandbox.run(fgbg=DARK_FGBG) == OSC % b"SlateDay"
 
 
 @needs_kread
 def test_user_choice_of_another_scheme_is_kept(sandbox):
-    sandbox.user_profile("Raye", "Solarized")
+    sandbox.user_profile("Slate", "Solarized")
     sandbox.set_bg(*DAY_WINDOW)
     assert sandbox.run(fgbg=DARK_FGBG) == b""
 
@@ -235,13 +235,13 @@ def test_users_own_profile_with_another_scheme_is_kept(sandbox):
 def test_users_own_profile_without_a_scheme_follows(sandbox):
     sandbox.user_profile("Mine", None)
     sandbox.set_bg(*DAY_WINDOW)
-    assert sandbox.run(fgbg=DARK_FGBG, profile="Mine") == OSC % b"RayeDay"
+    assert sandbox.run(fgbg=DARK_FGBG, profile="Mine") == OSC % b"SlateDay"
 
 
 @needs_kread
 def test_unknown_profile_name_follows(sandbox):
     sandbox.set_bg(*DAY_WINDOW)
-    assert sandbox.run(fgbg=DARK_FGBG, profile="") == OSC % b"RayeDay"
+    assert sandbox.run(fgbg=DARK_FGBG, profile="") == OSC % b"SlateDay"
 
 
 @needs_kread
@@ -251,10 +251,10 @@ def test_profile_name_is_never_run_or_walked_out_of_the_folder(sandbox, tmp_path
     sandbox.set_bg(*DAY_WINDOW)
     marker = tmp_path / "ran"
     evil = '$(touch %s)"; touch %s; "' % (marker, marker)
-    assert sandbox.run(fgbg=DARK_FGBG, profile=evil) == OSC % b"RayeDay"
+    assert sandbox.run(fgbg=DARK_FGBG, profile=evil) == OSC % b"SlateDay"
     assert not marker.exists()
     # a name with a slash is not used as a path: ../x would read x.profile
-    assert sandbox.run(fgbg=DARK_FGBG, profile="../x") == OSC % b"RayeDay"
+    assert sandbox.run(fgbg=DARK_FGBG, profile="../x") == OSC % b"SlateDay"
 
 
 @needs_kread
@@ -303,7 +303,7 @@ BRIGHT = {"90": 0, "91": 1, "92": 2, "93": 3, "94": 4, "95": 5, "96": 6, "97": 7
 
 
 def resolve(code, mode):
-    """The colour a terminal running Raye's scheme draws for an SGR code."""
+    """The colour a terminal running Slate's scheme draws for an SGR code."""
     t = tokens()["terminal"][mode]
     parts = code.split(";")
     assert "38" not in parts and "48" not in parts, \
@@ -329,9 +329,9 @@ def test_fetch_logo_is_installed_where_the_config_points():
     cfg, _, _ = fetch_colours()
     with open(INSTALL, encoding="utf-8") as f:
         lines = [l.split() for l in f if l.strip() and not l.startswith("#")]
-    assert ["fetch/raye.txt", "usr/share/raye/fetch"] in lines
+    assert ["fetch/slate.txt", "usr/share/slate/fetch"] in lines
     assert ["fetch/config.jsonc", "etc/xdg/fastfetch"] in lines
-    assert cfg["logo"]["source"] == "/usr/share/raye/fetch/raye.txt"
+    assert cfg["logo"]["source"] == "/usr/share/slate/fetch/slate.txt"
 
 
 @pytest.mark.parametrize("mode", ["night", "day"])
@@ -359,8 +359,8 @@ def test_fetch_logo_uses_only_its_four_colours():
     assert max(widths) <= 48   # leaves room for the details in 120 columns
 
 
-def test_fetch_logo_is_the_raye_logo():
-    # fetch/raye.txt is written by art/ascii.py from the logo's source
+def test_fetch_logo_is_the_slate_logo():
+    # fetch/slate.txt is written by art/ascii.py from the logo's source
     # picture: the old eye left there would not match
     sys.path.insert(0, os.path.join(ROOT, "art"))
     try:
@@ -382,8 +382,8 @@ def _desktop_line(session):
     return r.returncode, r.stdout.strip()
 
 
-@pytest.mark.parametrize("session,line", [("KDE", "Raye KDE"), ("Hyprland", "Raye Hyprland"),
-                                          ("KDE:Plasma", "Raye KDE")])
+@pytest.mark.parametrize("session,line", [("KDE", "Slate KDE"), ("Hyprland", "Slate Hyprland"),
+                                          ("KDE:Plasma", "Slate KDE")])
 def test_fetch_desktop_names_the_session(session, line):
     assert _desktop_line(session) == (0, line)
 

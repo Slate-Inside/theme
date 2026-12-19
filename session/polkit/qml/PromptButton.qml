@@ -1,7 +1,7 @@
 // Yes and No: 200 x 32, radius 4; Yes is filled with the accent.
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.signin
+import org.slate.signin
 
 T.Button {
     id: button
@@ -24,10 +24,10 @@ T.Button {
         text: button.busy ? "" : button.text
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        color: button.accent ? RayePalette.textOnAccent : RayePalette.text
+        color: button.accent ? SlatePalette.textOnAccent : SlatePalette.text
         opacity: button.enabled ? 1 : 0.5
-        font.family: RayePalette.family
-        font.pixelSize: Math.round(14 * RayePalette.textScale)
+        font.family: SlatePalette.family
+        font.pixelSize: Math.round(14 * SlatePalette.textScale)
         font.weight: button.accent ? Font.DemiBold : Font.Normal
     }
 
@@ -38,16 +38,16 @@ T.Button {
     }
 
     background: Rectangle {
-        radius: RayePalette.controlRadius
+        radius: SlatePalette.controlRadius
         // busy: a quiet fill, so the violet spinner shows
-        color: button.busy ? "#1af1f0f4"
+        color: button.busy ? "#1af0f1f1"
                : button.accent
-               ? (button.pressed ? RayePalette.accentPressed
-                                 : button.hovered ? RayePalette.accentHover : RayePalette.accent)
-               : (button.pressed ? RayePalette.pressFill
-                                 : button.hovered ? "#24f1f0f4" : "#1af1f0f4")
+               ? (button.pressed ? SlatePalette.accentPressed
+                                 : button.hovered ? SlatePalette.accentHover : SlatePalette.accent)
+               : (button.pressed ? SlatePalette.pressFill
+                                 : button.hovered ? "#24f0f1f1" : "#1af0f1f1")
         opacity: button.enabled || button.busy ? 1 : 0.5
-        border.width: button.visualFocus ? RayePalette.focusWidth : (button.accent ? 0 : 1)
-        border.color: button.visualFocus ? RayePalette.focus : "#14f1f0f4"
+        border.width: button.visualFocus ? SlatePalette.focusWidth : (button.accent ? 0 : 1)
+        border.color: button.visualFocus ? SlatePalette.focus : "#14f0f1f1"
     }
 }

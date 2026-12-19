@@ -3,24 +3,24 @@
 # only decide what a new account starts with.
 
 [KDE]
-LookAndFeelPackage=org.raye.night.desktop
+LookAndFeelPackage=org.slate.night.desktop
 # Day and night themes for "Change with the time of day" in Settings.
-# Off by default: Raye starts dark and stays dark until the user asks.
-DefaultDarkLookAndFeel=org.raye.night.desktop
-DefaultLightLookAndFeel=org.raye.day.desktop
+# Off by default: Slate starts dark and stays dark until the user asks.
+DefaultDarkLookAndFeel=org.slate.night.desktop
+DefaultLightLookAndFeel=org.slate.day.desktop
 AutomaticLookAndFeel=false
-# Raye's own drawing of buttons, menus and scroll bars. Plasma falls back
+# Slate's own drawing of buttons, menus and scroll bars. Plasma falls back
 # to Breeze when the style is not installed.
-widgetStyle=Raye
+widgetStyle=Slate
 # Normal speed; Settings' "Animation effects" writes 0 to turn them off.
 AnimationDurationFactor=1
 contrast=4
 
 [General]
-ColorScheme=RayeNight
+ColorScheme=SlateNight
 # No AccentColor: with one, Plasma blends the accent into the scheme
 # (70 % over the view) and replaces the violet tuned in it. A colour
-# picked in Settings is written as a whole scheme by raye-accent.
+# picked in Settings is written as a whole scheme by slate-accent.
 accentActiveTitlebar=false
 shadeSortColumn=true
 TitlebarIsAccentColored=false
@@ -33,19 +33,19 @@ smallestReadableFont=Inter,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 fixed=Cascadia Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 # Links and "Open in browser" go to Firefox.
 BrowserApplication=firefox.desktop
-# "Open terminal here" and the terminal shortcut use Raye's terminal;
+# "Open terminal here" and the terminal shortcut use Slate's terminal;
 # while it is not installed, Plasma opens Konsole instead.
-# konsole, not raye-terminal. The Raye terminal is not written: its
+# konsole, not slate-terminal. The Slate terminal is not written: its
 # folder does not exist in apps/ and its stanza was removed from
 # apps/debian/control on 2026-11-06 because the package shipped empty.
 # Pointing Plasma at a binary nothing provides makes every "Open
 # Terminal Here" do nothing, silently. konsole is what the image
-# installs (raye-base/debian/control). Put raye-terminal back the day
+# installs (slate-base/debian/control). Put slate-terminal back the day
 # apps declares it again -- iso/tools/tests/test_staged_packages.py
 # fails until the two agree.
 TerminalApplication=konsole
 # And this one too. TerminalService is the OTHER half: KDE reads the
-# .desktop id from it, and org.raye.terminal.desktop is provided by
+# .desktop id from it, and org.slate.terminal.desktop is provided by
 # nothing either. Fixing TerminalApplication alone left the desktop
 # pointed at a missing service -- found on 2026-11-06 by the theme test
 # that froze both keys, after a first fix that only changed one.
@@ -53,25 +53,25 @@ TerminalService=org.kde.konsole.desktop
 
 [WM]
 activeFont=Inter,9,-1,5,500,0,0,0,0,0,0,0,0,0,0,1
-activeBackground=20,19,24
-activeBlend=20,19,24
-activeForeground=241,240,244
-inactiveBackground=20,19,24
-inactiveBlend=20,19,24
-inactiveForeground=151,148,159
+activeBackground=19,20,20
+activeBlend=19,20,20
+activeForeground=240,241,241
+inactiveBackground=19,20,20
+inactiveBlend=19,20,20
+inactiveForeground=149,149,150
 
 [Icons]
-Theme=Raye-Dark
+Theme=Slate-Dark
 
 [Sounds]
-Theme=raye
+Theme=slate
 
-# Settings > Personalisation > Colours > Transparency effects. Off: Raye's
+# Settings > Personalisation > Colours > Transparency effects. Off: Slate's
 # own windows stop blurring what is behind them and paint opaque (Settings
 # also turns off the compositor's blur and contrast, which makes Plasma
 # use the opaque drawings of its style). Written with KConfig's Notify
 # flag, open windows follow at once.
-[Raye]
+[Slate]
 TransparencyEffects=true
 
 # Qt Quick's own default, named so the Plasma platform theme does not open
@@ -96,7 +96,7 @@ Speedbar Width=200
 # Stock applications keep their own name, icon and licence, but lose the
 # menu entries that send people to KDE's website: about KDE, report a
 # bug, donate, the online handbook, "What's this?", the language switch
-# and "Get new..." downloads. Raye's own apps have an About page instead.
+# and "Get new..." downloads. Slate's own apps have an About page instead.
 [KDE Action Restrictions]
 action/help_about_app=false
 action/help_about_kde=false
@@ -107,12 +107,12 @@ action/help_whats_this=false
 action/switch_application_language=false
 ghns=false
 
-# The Raye Night colours, the same as colors/RayeNight.colors (the tests
+# The Slate Night colours, the same as colors/SlateNight.colors (the tests
 # check it). They are written out here because a program that reads only
 # kdeglobals, outside a Plasma session, would otherwise get Plasma's
 # built-in light colours from a file that just names the scheme.
 [ColorEffects:Disabled]
-Color=20,19,24
+Color=19,20,20
 ColorAmount=0
 ColorEffect=0
 ContrastAmount=0.55
@@ -122,7 +122,7 @@ IntensityEffect=0
 
 [ColorEffects:Inactive]
 ChangeSelectionColor=false
-Color=20,19,24
+Color=19,20,20
 ColorAmount=0
 ColorEffect=0
 ContrastAmount=0
@@ -132,113 +132,113 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=44,43,49
-BackgroundNormal=38,37,43
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
-ForegroundActive=180,140,255
-ForegroundInactive=181,179,188
-ForegroundLink=180,140,255
+BackgroundAlternate=43,44,44
+BackgroundNormal=37,38,38
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
+ForegroundActive=157,161,171
+ForegroundInactive=180,180,181
+ForegroundLink=157,161,171
 ForegroundNegative=255,107,133
 ForegroundNeutral=255,200,87
-ForegroundNormal=241,240,244
+ForegroundNormal=240,241,241
 ForegroundPositive=95,224,161
-ForegroundVisited=211,166,255
+ForegroundVisited=182,185,192
 
 [Colors:Complementary]
-BackgroundAlternate=16,15,19
-BackgroundNormal=20,19,24
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
-ForegroundActive=180,140,255
-ForegroundInactive=181,179,188
-ForegroundLink=180,140,255
+BackgroundAlternate=15,16,16
+BackgroundNormal=19,20,20
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
+ForegroundActive=157,161,171
+ForegroundInactive=180,180,181
+ForegroundLink=157,161,171
 ForegroundNegative=255,107,133
 ForegroundNeutral=255,200,87
-ForegroundNormal=241,240,244
+ForegroundNormal=240,241,241
 ForegroundPositive=95,224,161
-ForegroundVisited=211,166,255
+ForegroundVisited=182,185,192
 
 [Colors:Header]
-BackgroundAlternate=16,15,19
-BackgroundNormal=20,19,24
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
-ForegroundActive=180,140,255
-ForegroundInactive=181,179,188
-ForegroundLink=180,140,255
+BackgroundAlternate=15,16,16
+BackgroundNormal=19,20,20
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
+ForegroundActive=157,161,171
+ForegroundInactive=180,180,181
+ForegroundLink=157,161,171
 ForegroundNegative=255,107,133
 ForegroundNeutral=255,200,87
-ForegroundNormal=241,240,244
+ForegroundNormal=240,241,241
 ForegroundPositive=95,224,161
-ForegroundVisited=211,166,255
+ForegroundVisited=182,185,192
 
 [Colors:Header][Inactive]
-BackgroundAlternate=16,15,19
-BackgroundNormal=20,19,24
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
-ForegroundActive=180,140,255
-ForegroundInactive=151,148,159
-ForegroundLink=180,140,255
+BackgroundAlternate=15,16,16
+BackgroundNormal=19,20,20
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
+ForegroundActive=157,161,171
+ForegroundInactive=149,149,150
+ForegroundLink=157,161,171
 ForegroundNegative=255,107,133
 ForegroundNeutral=255,200,87
-ForegroundNormal=151,148,159
+ForegroundNormal=149,149,150
 ForegroundPositive=95,224,161
-ForegroundVisited=211,166,255
+ForegroundVisited=182,185,192
 
 [Colors:Selection]
-BackgroundAlternate=106,47,230
-BackgroundNormal=123,60,255
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
+BackgroundAlternate=88,93,103
+BackgroundNormal=102,107,119
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
 ForegroundActive=255,255,255
-ForegroundInactive=240,234,255
+ForegroundInactive=236,237,239
 ForegroundLink=255,255,255
 ForegroundNegative=255,232,236
 ForegroundNeutral=255,235,192
 ForegroundNormal=255,255,255
 ForegroundPositive=207,246,224
-ForegroundVisited=242,234,255
+ForegroundVisited=237,237,237
 
 [Colors:Tooltip]
-BackgroundAlternate=26,25,31
-BackgroundNormal=42,41,47
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
-ForegroundActive=180,140,255
-ForegroundInactive=181,179,188
-ForegroundLink=180,140,255
+BackgroundAlternate=25,26,26
+BackgroundNormal=41,42,42
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
+ForegroundActive=157,161,171
+ForegroundInactive=180,180,181
+ForegroundLink=157,161,171
 ForegroundNegative=255,107,133
 ForegroundNeutral=255,200,87
-ForegroundNormal=241,240,244
+ForegroundNormal=240,241,241
 ForegroundPositive=95,224,161
-ForegroundVisited=211,166,255
+ForegroundVisited=182,185,192
 
 [Colors:View]
-BackgroundAlternate=33,32,38
-BackgroundNormal=27,26,31
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
-ForegroundActive=180,140,255
-ForegroundInactive=181,179,188
-ForegroundLink=180,140,255
+BackgroundAlternate=32,33,33
+BackgroundNormal=26,27,27
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
+ForegroundActive=157,161,171
+ForegroundInactive=180,180,181
+ForegroundLink=157,161,171
 ForegroundNegative=255,107,133
 ForegroundNeutral=255,200,87
-ForegroundNormal=241,240,244
+ForegroundNormal=240,241,241
 ForegroundPositive=95,224,161
-ForegroundVisited=211,166,255
+ForegroundVisited=182,185,192
 
 [Colors:Window]
-BackgroundAlternate=16,15,19
-BackgroundNormal=20,19,24
-DecorationFocus=123,60,255
-DecorationHover=137,80,255
-ForegroundActive=180,140,255
-ForegroundInactive=181,179,188
-ForegroundLink=180,140,255
+BackgroundAlternate=15,16,16
+BackgroundNormal=19,20,20
+DecorationFocus=102,107,119
+DecorationHover=112,118,130
+ForegroundActive=157,161,171
+ForegroundInactive=180,180,181
+ForegroundLink=157,161,171
 ForegroundNegative=255,107,133
 ForegroundNeutral=255,200,87
-ForegroundNormal=241,240,244
+ForegroundNormal=240,241,241
 ForegroundPositive=95,224,161
-ForegroundVisited=211,166,255
+ForegroundVisited=182,185,192

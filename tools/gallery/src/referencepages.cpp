@@ -124,7 +124,7 @@ GalleryPage *makeColoursPage(const PageContext &context)
     auto *page = new WidgetPage(QStringLiteral("Colour scheme"));
     auto *file = new QLabel(context.schemes && context.schemes->applied()
                                 ? context.schemes->fileFor(context.schemes->current())
-                                : QStringLiteral("no Raye colour scheme found: the style's own palette"));
+                                : QStringLiteral("no Slate colour scheme found: the style's own palette"));
     file->setTextInteractionFlags(Qt::TextSelectableByMouse);
     if (context.schemes) {
         QObject::connect(context.schemes, &SchemeManager::schemeChanged, file, [file, schemes = context.schemes](Scheme s) {
@@ -138,7 +138,7 @@ GalleryPage *makeColoursPage(const PageContext &context)
 
 GalleryPage *makeTypePage(const PageContext &)
 {
-    // 3.4: Raye's type ramp in pixels
+    // 3.4: Slate's type ramp in pixels
     static const TypeToken tokens[] = {
         {"caption", 12, 16, QFont::Normal, "Inter"},
         {"body", 13.33, 20, QFont::Normal, "Inter"},

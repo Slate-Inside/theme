@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Install SlateOS
+Exec=slate-install
+Categories=Qt;System;

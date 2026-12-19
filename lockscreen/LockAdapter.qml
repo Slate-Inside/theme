@@ -1,7 +1,7 @@
-// What the Raye lock screen takes from the running Plasma session: switch
+// What the Slate lock screen takes from the running Plasma session: switch
 // user and power through the session manager, Caps Lock, keyboard
 // layouts, battery and network state, the playing media, the session's
-// on-screen keyboard, the animation speed and Raye Update's ready set.
+// on-screen keyboard, the animation speed and Slate Update's ready set.
 //
 // Each piece comes from its own Plasma QML module and is made at run time,
 // so a module that is missing or fails only switches its own feature off;
@@ -50,7 +50,7 @@ Item {
     // the user's animation speed is "instant"
     readonly property bool reducedMotion: units ? units.reduced === true : false
 
-    // Raye Update has a set to install at the next restart, and this user
+    // Slate Update has a set to install at the next restart, and this user
     // arms it without a password (a prompt cannot show over the lock)
     readonly property bool updatesReady: updates ? updates.ready === true : false
 
@@ -72,7 +72,7 @@ Item {
         if (sessions && canRestart)
             sessions.restartNow()
     }
-    // then: "restart" or "shutdown"; on success Raye Update restarts
+    // then: "restart" or "shutdown"; on success Slate Update restarts
     function armUpdates(then) {
         if (updates)
             updates.arm(then)
@@ -99,7 +99,7 @@ Item {
         + "}"
 
     readonly property string updatesSource:
-        "import QtQuick\nimport org.raye.shell\n"
+        "import QtQuick\nimport org.slate.shell\n"
         + "QtObject {\n"
         + "  readonly property bool ready: UpdateState.restartPending\n"
         + "                                && UpdateState.armsWithoutPassword\n"

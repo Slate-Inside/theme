@@ -78,7 +78,7 @@ PageBase {
         Label {
             width: parent.width
             wrapMode: Text.WordWrap
-            text: "Raye installed 12 updates. Your files are safe."
+            text: "Slate installed 12 updates. Your files are safe."
         }
 
         footer: DialogButtonBox {

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "Setup.js" as Setup
 
 TestCase {
@@ -13,44 +13,44 @@ TestCase {
     visible: true
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
     }
 
     function cleanup() {
-        RayePalette.highContrast = false
-        RayePalette.largerText = false
+        SlatePalette.highContrast = false
+        SlatePalette.largerText = false
     }
 
     function test_colours() {
-        verify(Qt.colorEqual(RayePalette.text, "#f1f0f4"))
-        verify(Qt.colorEqual(RayePalette.textSecondary, "#b5b3bc"))
-        verify(Qt.colorEqual(RayePalette.accent, "#7b3cff"))
-        verify(Qt.colorEqual(RayePalette.glow, RayePalette.accent))
-        verify(Qt.colorEqual(RayePalette.error, "#ff7a9a"))
-        compare(RayePalette.lockTint, 0.45)
-        compare(RayePalette.signInTint, 0.62)
+        verify(Qt.colorEqual(SlatePalette.text, "#f0f1f1"))
+        verify(Qt.colorEqual(SlatePalette.textSecondary, "#b4b4b5"))
+        verify(Qt.colorEqual(SlatePalette.accent, "#666b77"))
+        verify(Qt.colorEqual(SlatePalette.glow, SlatePalette.accent))
+        verify(Qt.colorEqual(SlatePalette.error, "#ff7a9a"))
+        compare(SlatePalette.lockTint, 0.45)
+        compare(SlatePalette.signInTint, 0.62)
     }
 
     function test_high_contrast() {
-        RayePalette.highContrast = true
-        verify(Qt.colorEqual(RayePalette.text, "#ffffff"))
-        verify(Qt.colorEqual(RayePalette.focus, "#ffd400"))
-        compare(RayePalette.focusWidth, 3)
+        SlatePalette.highContrast = true
+        verify(Qt.colorEqual(SlatePalette.text, "#ffffff"))
+        verify(Qt.colorEqual(SlatePalette.focus, "#ffd400"))
+        compare(SlatePalette.focusWidth, 3)
     }
 
     function test_larger_text() {
-        compare(RayePalette.textScale, 1.0)
-        RayePalette.largerText = true
-        compare(RayePalette.textScale, 1.25)
+        compare(SlatePalette.textScale, 1.0)
+        SlatePalette.largerText = true
+        compare(SlatePalette.textScale, 1.25)
     }
 
     function test_pictures() {
-        verify(RayePalette.icon("power").toString().match(/assets\/signin\/icons\/power\.svg$/))
-        verify(RayePalette.defaultPicture(1080).toString().match(/1920x1080\.png$/))
-        verify(RayePalette.defaultPicture(2160).toString().match(/3840x2160\.png$/))
-        verify(RayePalette.defaultBlurred(1080).toString().match(/raye-night-blur-1920\.jpg$/))
-        verify(RayePalette.isDefaultPicture(RayePalette.defaultPicture(1080)))
-        verify(!RayePalette.isDefaultPicture("file:///tmp/other.png"))
+        verify(SlatePalette.icon("power").toString().match(/assets\/signin\/icons\/power\.svg$/))
+        verify(SlatePalette.defaultPicture(1080).toString().match(/1920x1080\.png$/))
+        verify(SlatePalette.defaultPicture(2160).toString().match(/3840x2160\.png$/))
+        verify(SlatePalette.defaultBlurred(1080).toString().match(/slate-night-blur-1920\.jpg$/))
+        verify(SlatePalette.isDefaultPicture(SlatePalette.defaultPicture(1080)))
+        verify(!SlatePalette.isDefaultPicture("file:///tmp/other.png"))
     }
 
     Component {
@@ -89,9 +89,9 @@ TestCase {
 
     function test_user_picture_fallback() {
         var p = createTemporaryObject(pictureComponent, test)
-        compare(p.shown, RayePalette.defaultFace)
+        compare(p.shown, SlatePalette.defaultFace)
         p.source = "file:///nonexistent/face.png"
-        tryCompare(p, "shown", RayePalette.defaultFace)
+        tryCompare(p, "shown", SlatePalette.defaultFace)
         var other = Qt.resolvedUrl("../../assets/signin/face-256.png")
         p.source = other
         tryVerify(function () { return p.shown.toString() === other.toString() })

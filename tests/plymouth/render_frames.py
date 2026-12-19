@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from plyscript import Plymouth  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-THEME = REPO / "plymouth" / "raye"
+THEME = REPO / "plymouth" / "slate"
 W, H = 1280, 720
 
 
@@ -27,9 +27,9 @@ def script_text():
     import os, tempfile
     root = Path(tempfile.mkdtemp())
     (root / "usr/share/plymouth/themes").mkdir(parents=True)
-    (root / "usr/share/plymouth/themes/raye").symlink_to(THEME)
-    return subprocess.run(["sh", str(REPO / "initramfs/raye-plymouth"), "render", "en", ""],
-                          env={"PATH": "/usr/bin:/bin", "RAYE_PLYMOUTH_ROOT": str(root)},
+    (root / "usr/share/plymouth/themes/slate").symlink_to(THEME)
+    return subprocess.run(["sh", str(REPO / "initramfs/slate-plymouth"), "render", "en", ""],
+                          env={"PATH": "/usr/bin:/bin", "SLATE_PLYMOUTH_ROOT": str(root)},
                           capture_output=True, text=True, check=True).stdout
 
 

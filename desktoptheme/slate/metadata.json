@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "techoraye" } ],
+        "Description": "The Slate look for the taskbar, Start, quick settings and every popup",
+        "Description[fr]": "L'apparence Slate de la barre des tâches, de Démarrer, des paramètres rapides et de chaque fenêtre contextuelle",
+        "Id": "slate",
+        "License": "GPL-3.0-or-later",
+        "Name": "Slate",
+        "Name[fr]": "Slate",
+        "Version": "0.2"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

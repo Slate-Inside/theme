@@ -1,6 +1,6 @@
 # Every common file type gets an icon you can see, at every size, in both
 # themes. A file in icons/ is not enough: Files draws what Qt's SVG engine
-# makes of it, on a white view (Raye Day) and on a dark one (Raye Night).
+# makes of it, on a white view (Slate Day) and on a dark one (Slate Night).
 # This draws each icon with Qt itself, on both, and fails on one that
 # leaves the square empty.
 #
@@ -19,7 +19,7 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 ICONS = os.path.join(REPO, "icons")
-THEMES = ("Raye", "Raye-Dark")
+THEMES = ("Slate", "Slate-Dark")
 # size folder -> pixels drawn
 SIZES = {"16": 16, "22": 22, "24": 24, "32": 32, "48": 48, "scalable": 64}
 
@@ -42,8 +42,8 @@ TYPES = {
             "application-x-dosexec"],
 }
 
-# White for the light view, the Raye Night view colour for the dark one.
-BACKGROUNDS = {"light": "#ffffff", "dark": "#1b1529"}
+# White for the light view, the Slate Night view colour for the dark one.
+BACKGROUNDS = {"light": "#ffffff", "dark": "#181818"}
 # A pixel counts as drawn when it is this far from the background
 # (sum of the three channels, 0-765), and an icon needs this share of its
 # square drawn. A page with a coloured badge covers far more; an empty or
@@ -133,7 +133,7 @@ Item {
 
 
 def find_runner():
-    r = subprocess.run(["sh", "-c", ". tests/find-qmltestrunner.sh && raye_find_qmltestrunner >&2 && echo \"$QMLTESTRUNNER\""],
+    r = subprocess.run(["sh", "-c", ". tests/find-qmltestrunner.sh && slate_find_qmltestrunner >&2 && echo \"$QMLTESTRUNNER\""],
                        cwd=REPO, capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else ""
 

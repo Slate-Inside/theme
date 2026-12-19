@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.slate.Snap
+Exec=@SLATE_SNAP_RELAY@

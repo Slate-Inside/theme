@@ -1,7 +1,9 @@
-# Raye Linux theme
+# SlateOS theme
 
-How Raye Linux looks: the night colours with a violet accent, the Inter
-font, the wallpaper, the Raye eye as the Start button, the taskbar, the
+> **SlateOS is a fork of [Raye Linux](https://github.com/Raye-Linux) 2.0.** This repository comes from [Raye-Linux/theme](https://github.com/Raye-Linux/theme), renamed and restyled for SlateOS (grey accent, SlateOS logo). Raye Linux's copyright notices and licences are kept as they were; SlateOS's own changes are under the same licences.
+
+How SlateOS looks: the night colours with a slate grey accent, the Inter
+font, the wallpaper, the SlateOS logo as the Start button, the taskbar, the
 sign-in and lock screens, the boot screen and the sounds.
 
 - `art/` draws the eye and renders every picture (`python3 art/render.py`,
@@ -24,5 +26,5 @@ as `debian/copyright` lists.
 
 ## Links
 
-- Website: https://rayelinux.com
-- Discord: https://discord.gg/rayelinux (questions, bug reports, news)
+- Website: https://slateos.invalid
+- Discord: https://www.slateos.invalid/discord (questions, bug reports, news)

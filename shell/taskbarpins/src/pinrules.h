@@ -11,10 +11,10 @@
 #include <QString>
 #include <QStringList>
 
-namespace RayePins
+namespace SlatePins
 {
 
-// ~/.config/raye-taskbarrc [Taskbar] MultiDisplayButtons
+// ~/.config/slate-taskbarrc [Taskbar] MultiDisplayButtons
 enum class Buttons {
     All, // every taskbar shows the pins
     MainAndWindow, // only the main taskbar has pins
@@ -25,7 +25,7 @@ Buttons buttonsFrom(const QString &value);
 
 struct Bar {
     QString id; // the task manager applet
-    bool main = false; // on the main taskbar, else on a copy (raye-taskbar-sync)
+    bool main = false; // on the main taskbar, else on a copy (slate-taskbar-sync)
     QStringList launchers;
 };
 
@@ -33,4 +33,4 @@ struct Bar {
 // launchers to write, by applet id, for the bars that must follow.
 QHash<QString, QStringList> afterChange(const QList<Bar> &bars, const QString &changed, Buttons buttons);
 
-} // namespace RayePins
+} // namespace SlatePins

@@ -1,15 +1,15 @@
-// Plasma desktop script run by raye-taskbar-switch: moves the user's
+// Plasma desktop script run by slate-taskbar-switch: moves the user's
 // taskbar from Plasma's stock applets (Application Launcher, Icons-only
-// Task Manager, Digital Clock) to Raye's own (org.raye.start,
-// org.raye.taskbar, org.raye.clock).
+// Task Manager, Digital Clock) to Slate's own (org.slate.start,
+// org.slate.taskbar, org.slate.clock).
 //
-// Run with RAYE_SWITCH_MODE = "read" first: it prints the pinned apps,
+// Run with SLATE_SWITCH_MODE = "read" first: it prints the pinned apps,
 // the alignment and the Start button's id of the main taskbar. With
-// "start" (and RAYE_START_ORDER, the stock Start menu's order of
+// "start" (and SLATE_START_ORDER, the stock Start menu's order of
 // favourites) it prints those favourites as desktop ids. The wrapper
-// writes all of it to rayeshellrc. Then with "apply": each of the user's own taskbars (never
-// a copy raye-taskbar-sync made, it makes those again) is replaced by a
-// new one with the Raye items, keeping its screen, size, auto-hide and
+// writes all of it to slateshellrc. Then with "apply": each of the user's own taskbars (never
+// a copy slate-taskbar-sync made, it makes those again) is replaced by a
+// new one with the Slate items, keeping its screen, size, auto-hide and
 // the tray's settings.
 
 var STOCK_TASKS = ["org.kde.plasma.icontasks", "org.kde.plasma.taskmanager"];
@@ -18,7 +18,7 @@ var KEEP_PANEL = ["location", "height", "hiding", "floating", "alignment", "leng
 var TRAY_KEYS = ["hiddenItems", "shownItems", "extraItems", "showAllItems", "scaleIconsToFit"];
 
 function isCopy(panel) {
-    panel.currentConfigGroup = ["Raye"];
+    panel.currentConfigGroup = ["Slate"];
     var role = panel.readConfig("Role", "");
     panel.currentConfigGroup = [];
     return String(role) == "secondary";
@@ -140,8 +140,8 @@ function replace(old) {
         if (old[k] !== undefined)
             p[k] = old[k];
     }
-    p.addWidget("org.raye.start");
-    p.addWidget("org.raye.taskbar");
+    p.addWidget("org.slate.start");
+    p.addWidget("org.slate.taskbar");
     var oldTrays = old.widgets(TRAY);
     if (oldTrays.length > 0) {
         var tray = p.addWidget(TRAY);
@@ -156,32 +156,32 @@ function replace(old) {
             }
         }
     }
-    p.addWidget("org.raye.clock");
+    p.addWidget("org.slate.clock");
     old.remove();
     return p;
 }
 
-function rayeSwitch(mode) {
+function slateSwitch(mode) {
     if (mode == "start") {
-        var order = typeof RAYE_START_ORDER == "string" ? RAYE_START_ORDER.split(",") : [];
-        return "raye-start-pins: " + idsOf(order, true).join(",");
+        var order = typeof SLATE_START_ORDER == "string" ? SLATE_START_ORDER.split(",") : [];
+        return "slate-start-pins: " + idsOf(order, true).join(",");
     }
     var bars = userTaskbars();
     var main = mainOf(bars);
     if (!main)
-        return "raye-taskbar-switch: nothing to switch";
+        return "slate-taskbar-switch: nothing to switch";
     if (mode == "read") {
         var starts = main.widgets("org.kde.plasma.kickoff");
-        return "raye-taskbar-pins: " + idsOf(launchersOf(stockTasks(main)), false).join(",")
-            + "\nraye-taskbar-alignment: " + alignmentOf(main)
-            + "\nraye-taskbar-start: " + (starts.length > 0 ? starts[0].id : "");
+        return "slate-taskbar-pins: " + idsOf(launchersOf(stockTasks(main)), false).join(",")
+            + "\nslate-taskbar-alignment: " + alignmentOf(main)
+            + "\nslate-taskbar-start: " + (starts.length > 0 ? starts[0].id : "");
     }
-    var missing = ["org.raye.start", "org.raye.taskbar", "org.raye.clock"].filter(function (t) {
+    var missing = ["org.slate.start", "org.slate.taskbar", "org.slate.clock"].filter(function (t) {
         return knownWidgetTypes.indexOf(t) < 0;
     });
     if (missing.length > 0)
-        return "raye-taskbar-switch: not installed: " + missing.join(" ");
-    // the copies on other screens go too: raye-taskbar-sync makes them again
+        return "slate-taskbar-switch: not installed: " + missing.join(" ");
+    // the copies on other screens go too: slate-taskbar-sync makes them again
     var all = panels();
     for (var c = 0; c < all.length; ++c) {
         if (isCopy(all[c]))
@@ -189,7 +189,7 @@ function rayeSwitch(mode) {
     }
     for (var i = 0; i < bars.length; ++i)
         replace(bars[i]);
-    return "raye-taskbar-switch: switched " + bars.length;
+    return "slate-taskbar-switch: switched " + bars.length;
 }
 
-print(rayeSwitch(typeof RAYE_SWITCH_MODE == "string" ? RAYE_SWITCH_MODE : "read") + "\n");
+print(slateSwitch(typeof SLATE_SWITCH_MODE == "string" ? SLATE_SWITCH_MODE : "read") + "\n");

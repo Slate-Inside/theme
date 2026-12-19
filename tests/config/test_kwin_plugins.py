@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""config/kwinrc [Plugins]: every Raye plugin it turns on must exist.
+"""config/kwinrc [Plugins]: every Slate plugin it turns on must exist.
 
 🚨 This file exists because kwinrc turned on three plugins that were
-nowhere in any Raye repository -- org.raye.desktoppill, org.raye.desktops
-and org.raye.gestures. KWin ignores a plugin id it does not know, in
+nowhere in any Slate repository -- org.slate.desktoppill, org.slate.desktops
+and org.slate.gestures. KWin ignores a plugin id it does not know, in
 silence, so the lines read like working features and did nothing. One of
 them even carried a comment saying it replaced a stock effect.
 
@@ -14,7 +14,7 @@ when EnabledByDefault is absent, so that line was turning off something
 already off -- and making the file say the opposite of what it did.
 
 ⚠️ A third check was written and thrown away: that no comment in kwinrc
-names a Raye plugin nothing ships. It cannot tell a comment that *claims*
+names a Slate plugin nothing ships. It cannot tell a comment that *claims*
 a feature from a comment that *explains why one is missing*, so it failed
 on the very note left in kwinrc to explain the removal. A test that
 forbids the documentation it exists to protect is worse than no test.
@@ -46,7 +46,7 @@ def plugins_section():
 def shipped_plugin_ids():
     """Every plugin id this repository ships.
 
-    Two kinds, because Raye ships both: a packaged plugin declares its id in
+    Two kinds, because Slate ships both: a packaged plugin declares its id in
     a metadata.json, and a compiled one is named by the OUTPUT_NAME of its
     CMake target (the window decoration is the second kind, and reading only
     the first made this test call it missing).
@@ -55,8 +55,8 @@ def shipped_plugin_ids():
     for cml in TOP.rglob("CMakeLists.txt"):
         if ".git" in cml.parts:
             continue
-        ids.update(re.findall(r"OUTPUT_NAME\s+(org\.raye\.[\w.]+|raye_\w+)", cml.read_text()))
-        ids.update(re.findall(r"kcoreaddons_add_plugin\(\s*(org\.raye\.[\w.]+|raye_\w+)", cml.read_text()))
+        ids.update(re.findall(r"OUTPUT_NAME\s+(org\.slate\.[\w.]+|slate_\w+)", cml.read_text()))
+        ids.update(re.findall(r"kcoreaddons_add_plugin\(\s*(org\.slate\.[\w.]+|slate_\w+)", cml.read_text()))
     for meta in TOP.rglob("metadata.json"):
         if ".git" in meta.parts:
             continue
@@ -74,25 +74,25 @@ def shipped_plugin_ids():
     return ids
 
 
-def is_rayes(plugin_id):
-    return plugin_id.startswith("org.raye.") or plugin_id.startswith("raye_")
+def is_slates(plugin_id):
+    return plugin_id.startswith("org.slate.") or plugin_id.startswith("slate_")
 
 
 def test_the_plugins_group_reads():
     assert plugins_section(), "no [Plugins] group in config/kwinrc"
 
 
-def test_every_raye_plugin_turned_on_is_shipped():
+def test_every_slate_plugin_turned_on_is_shipped():
     shipped = shipped_plugin_ids()
-    missing = sorted(p for p, on in plugins_section().items() if on and is_rayes(p) and p not in shipped)
+    missing = sorted(p for p, on in plugins_section().items() if on and is_slates(p) and p not in shipped)
     assert not missing, (
-        "kwinrc turns these on and no Raye repository ships them, so KWin "
+        "kwinrc turns these on and no Slate repository ships them, so KWin "
         f"ignores the lines without a word: {missing}. Either the plugin is "
         "written, or the line goes -- a setting that names something absent "
         "reads like a feature and is not one.")
 
 
-def test_no_raye_plugin_is_shipped_and_turned_off():
+def test_no_slate_plugin_is_shipped_and_turned_off():
     shipped = shipped_plugin_ids()
-    off = sorted(p for p, on in plugins_section().items() if not on and is_rayes(p) and p in shipped)
-    assert not off, f"shipped by Raye and turned off in kwinrc: {off}"
+    off = sorted(p for p, on in plugins_section().items() if not on and is_slates(p) and p in shipped)
+    assert not off, f"shipped by Slate and turned off in kwinrc: {off}"

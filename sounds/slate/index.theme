@@ -1,0 +1,10 @@
+[Sound Theme]
+Name=Slate
+Comment=The sounds of SlateOS
+Comment[fr]=Les sons de SlateOS
+Inherits=freedesktop
+Directories=stereo
+Example=theme-demo
+
+[stereo]
+OutputProfile=stereo

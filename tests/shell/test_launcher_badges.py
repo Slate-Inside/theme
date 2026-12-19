@@ -3,7 +3,7 @@ counters, not from the notification centre.
 
     python3 -m pytest -q tests/shell/test_launcher_badges.py
 
-WHAT IT USED TO DO, measured 2026-11-06 in main.qml of org.raye.taskbar:
+WHAT IT USED TO DO, measured 2026-11-06 in main.qml of org.slate.taskbar:
 the badge source was a NotificationManager.Notifications model, and the
 number on an icon was "how many unread notifications carry this
 desktop-entry". That is not what a badge means. Clear the notification
@@ -44,7 +44,7 @@ import subprocess
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BAR = os.path.join(ROOT, "shell", "plasmoids", "org.raye.taskbar", "contents", "ui")
+BAR = os.path.join(ROOT, "shell", "plasmoids", "org.slate.taskbar", "contents", "ui")
 MAIN = os.path.join(BAR, "main.qml")
 LOGIC = os.path.join(BAR, "taskbarlogic.js")
 
@@ -153,9 +153,9 @@ Item {
         var dropped = Logic.dropLauncherEntry(before, mail)
         out.fresh = { sameApply: after === before, beforeAfterApply: before["org.kde.kmail2"],
                       sameDrop: dropped === before, beforeAfterDrop: before["org.kde.kmail2"] }
-        console.log("RAYE_PROBE " + JSON.stringify(out))
+        console.log("SLATE_PROBE " + JSON.stringify(out))
       } catch (e) {
-        console.log("RAYE_PROBE_ERROR " + e)
+        console.log("SLATE_PROBE_ERROR " + e)
       }
       Qt.exit(0)
     }
@@ -172,10 +172,10 @@ Item {
     except subprocess.TimeoutExpired:
         raise AssertionError("qml6 never came back on %s" % path)
     for line in (r.stdout + r.stderr).splitlines():
-        if "RAYE_PROBE_ERROR " in line:
-            raise AssertionError(line.split("RAYE_PROBE_ERROR ", 1)[1])
-        if "RAYE_PROBE " in line:
-            return json.loads(line.split("RAYE_PROBE ", 1)[1])
+        if "SLATE_PROBE_ERROR " in line:
+            raise AssertionError(line.split("SLATE_PROBE_ERROR ", 1)[1])
+        if "SLATE_PROBE " in line:
+            return json.loads(line.split("SLATE_PROBE ", 1)[1])
     raise AssertionError("the probe printed nothing usable.\nstdout:\n%s\nstderr:\n%s"
                          % (r.stdout, r.stderr))
 

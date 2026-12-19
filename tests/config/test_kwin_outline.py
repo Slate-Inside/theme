@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""config/kwinrc [Outline]: KWin's quick tile outline is Raye's.
+"""config/kwinrc [Outline]: KWin's quick tile outline is Slate's.
 
 KWin looks the path up under the data dirs and, when nothing is there,
 says so only at debug level and shows no outline at all: a window dragged
@@ -10,8 +10,8 @@ import configparser
 from pathlib import Path
 
 TOP = Path(__file__).resolve().parents[2]
-# what shell/kwin/org.raye.snap/CMakeLists.txt installs under share/
-INSTALLED = {"kwin-wayland/scripts/org.raye.snap": TOP / "shell/kwin/org.raye.snap/package"}
+# what shell/kwin/org.slate.snap/CMakeLists.txt installs under share/
+INSTALLED = {"kwin-wayland/scripts/org.slate.snap": TOP / "shell/kwin/org.slate.snap/package"}
 
 
 def outline_path():
@@ -21,7 +21,7 @@ def outline_path():
     return rc.get("Outline", "QmlPath", fallback=None)
 
 
-def test_kwin_draws_the_raye_outline():
+def test_kwin_draws_the_slate_outline():
     path = outline_path()
     assert path, "no [Outline] QmlPath: KWin draws the stock dark outline"
     assert not path.startswith("/"), "KWin looks the path up under the data dirs"

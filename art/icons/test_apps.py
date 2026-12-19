@@ -1,4 +1,4 @@
-# Tests of the Raye app and category icons (art/icons/apps.py): every app
+# Tests of the Slate app and category icons (art/icons/apps.py): every app
 # of theming 3.8 (list 3) answers to the names its launcher asks for,
 # every menu category of the Start menu has its tile, and no third-party
 # brand is drawn over.
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import apps  # noqa: E402
 import lib  # noqa: E402
 
-THEMES = ("Raye", "Raye-Dark")
+THEMES = ("Slate", "Slate-Dark")
 REPO = lib.ROOT
 SRV = os.path.dirname(REPO)
 
@@ -29,11 +29,11 @@ WANTED_APPS = {
     "org.kde.haruna", "org.kde.elisa", "org.kde.ark", "org.kde.partitionmanager",
     "org.kde.plasma-systemmonitor", "preferences-system", "systemsettings", "help-browser",
     "org.kde.khelpcenter", "plasmadiscover", "kwalletmanager", "printer",
-    "system-software-install", "org.raye.store", "system-software-update", "org.raye.update",
-    "raye-installer", "wine", "raye-windows-apps", "preferences-desktop-theme",
+    "system-software-install", "org.slate.store", "system-software-update", "org.slate.update",
+    "slate-installer", "wine", "slate-windows-apps", "preferences-desktop-theme",
     "preferences-desktop-wallpaper", "preferences-desktop-accessibility", "org.kde.ksystemlog",
     # the "Open with" dialog's window
-    "kde", "raye-app-chooser",
+    "kde", "slate-app-chooser",
 }
 
 # brands that keep their own pictures
@@ -71,11 +71,11 @@ def test_start_menu_categories_have_tiles(theme):
         assert not missing, (theme, sd, sorted(missing))
 
 
-def test_launchers_of_raye_repos_find_an_icon():
-    """Icon= of the Raye launchers that name a themed icon get a Raye one."""
-    themed = names("Raye", "apps") | names("Raye", "categories") | names("Raye", "places")
+def test_launchers_of_slate_repos_find_an_icon():
+    """Icon= of the Slate launchers that name a themed icon get a Slate one."""
+    themed = names("Slate", "apps") | names("Slate", "categories") | names("Slate", "places")
     checked = 0
-    for repo in ("settings", "store", "installer", "iso/packages/raye-base/release"):
+    for repo in ("settings", "store", "installer", "iso/packages/slate-base/release"):
         for p in glob.glob(os.path.join(SRV, repo, "**", "*.desktop"), recursive=True):
             rel = os.path.relpath(p, SRV).split(os.sep)
             if "tests" in rel or "build" in rel or "debian" in rel:
@@ -88,7 +88,7 @@ def test_launchers_of_raye_repos_find_an_icon():
                         assert icon in themed, (p, icon)
                         checked += 1
     if checked == 0:
-        pytest.skip("no Raye repo next to this one")
+        pytest.skip("no Slate repo next to this one")
 
 
 def test_aliases_point_at_drawings():
@@ -146,7 +146,7 @@ def test_every_app_symbol_is_white(name):
     text = _shapes(name)
     body = text.split("<g transform", 1)
     assert len(body) == 2, name
-    for colour in ("#3A3350", "#5A5270", "#F2EFF8", "#C9C2D8", "#F1ECFA"):
+    for colour in ("#363739", "#555659", "#F0F0F0", "#C4C5C7", "#EDEEF0"):
         assert colour not in body[1], (name, colour)
 
 
@@ -160,7 +160,7 @@ def test_the_set_keeps_apps_apart_by_colour():
 # ------------------------------------------------- names and pins
 
 IDENTITY = os.path.join(SRV, "apps", "identity", "identity.json")
-SHELLRC = os.path.join(REPO, "shell", "lib", "rayeshellrc")
+SHELLRC = os.path.join(REPO, "shell", "lib", "slateshellrc")
 
 
 def _identity() -> dict:
@@ -179,7 +179,7 @@ def _default_pins() -> list[str]:
 
 
 @pytest.mark.parametrize("theme", THEMES)
-def test_every_renamed_app_has_a_raye_icon(theme):
+def test_every_renamed_app_has_a_slate_icon(theme):
     themed = names(theme, "apps")
     for desktop_id, app in _identity().items():
         if "icon" in app:

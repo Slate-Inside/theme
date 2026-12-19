@@ -1,9 +1,9 @@
 // The part of Shell.qml titlebar-preview.sh needs: a title bar's Minimize,
 // through the shell's bus and logic, to Hyprland. Loaded with
-// raye-hypr-shell --qml, without the taskbar.
+// slate-hypr-shell --qml, without the taskbar.
 import QtQuick
-import org.raye.hypr
-import "qrc:/qt/qml/org/raye/hypr/hyprlogic.js" as Logic
+import org.slate.hypr
+import "qrc:/qt/qml/org/slate/hypr/hyprlogic.js" as Logic
 
 Item {
     Connections {

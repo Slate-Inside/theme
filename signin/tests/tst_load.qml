@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "Setup.js" as Setup
 
 // Every type of the module loads and builds under the scene graph in use
@@ -15,7 +15,7 @@ TestCase {
     visible: true
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
     }
 
     function test_types_data() {
@@ -26,14 +26,14 @@ TestCase {
     }
 
     function test_types(data) {
-        var c = Qt.createQmlObject("import QtQuick; import org.raye.signin; Item { width: 1280; height: 800; "
+        var c = Qt.createQmlObject("import QtQuick; import org.slate.signin; Item { width: 1280; height: 800; "
                                    + data.type + " {} }", test, data.type)
         verify(c, data.type)
         c.destroy()
     }
 
     function test_singletons() {
-        verify(RayePalette.text !== undefined)
+        verify(SlatePalette.text !== undefined)
         verify(Strings.tr.password !== undefined)
         compare(Motion.normal, 200)
     }

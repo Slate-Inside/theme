@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: raye-theme
-Source: https://github.com/Raye-Linux/theme
+Upstream-Name: slate-theme
+Source: https://github.com/Slate-Inside/theme
 
 Files: *
 Copyright: 2026 techoraye
@@ -11,38 +11,38 @@ Copyright: 2007-2026 Hugo Pereira Da Costa, Martin Gräßlin, Thomas Luebking
            and the other authors of KDE Breeze
            2026 techoraye
 License: GPL-2+
-Comment: The Raye widget style and window decoration start from the
+Comment: The Slate widget style and window decoration start from the
  Breeze style of the KDE community (the release they start from is named
  in style/UPSTREAM) and keep its licence. A few files inside style/ carry
  a different one in their own header; the full texts are in
  style/LICENSES/.
 
-Files: style/kdecoration/config/rayeconfigwidget.cpp
-       style/kdecoration/config/rayeconfigwidget.h
-       style/kdecoration/config/rayedetectwidget.cpp
-       style/kdecoration/config/rayedetectwidget.h
-       style/kdecoration/config/rayeexceptiondialog.cpp
-       style/kdecoration/config/rayeexceptiondialog.h
-       style/kdecoration/config/rayeexceptionlistwidget.cpp
-       style/kdecoration/config/rayeexceptionlistwidget.h
-       style/kdecoration/config/rayeexceptionmodel.cpp
-       style/kdecoration/config/rayeexceptionmodel.h
-       style/kdecoration/config/rayeitemmodel.cpp
-       style/kdecoration/config/rayeitemmodel.h
-       style/kdecoration/config/rayelistmodel.h
-       style/kdecoration/rayeexceptionlist.cpp
-       style/kdecoration/rayeexceptionlist.h
-       style/kstyle/animations/rayestackedwidgetdata.cpp
-       style/kstyle/animations/rayestackedwidgetdata.h
-       style/kstyle/animations/rayestackedwidgetengine.cpp
-       style/kstyle/animations/rayestackedwidgetengine.h
-       style/kstyle/animations/rayetransitiondata.cpp
-       style/kstyle/animations/rayetransitiondata.h
-       style/kstyle/animations/rayetransitionwidget.cpp
-       style/kstyle/animations/rayetransitionwidget.h
+Files: style/kdecoration/config/slateconfigwidget.cpp
+       style/kdecoration/config/slateconfigwidget.h
+       style/kdecoration/config/slatedetectwidget.cpp
+       style/kdecoration/config/slatedetectwidget.h
+       style/kdecoration/config/slateexceptiondialog.cpp
+       style/kdecoration/config/slateexceptiondialog.h
+       style/kdecoration/config/slateexceptionlistwidget.cpp
+       style/kdecoration/config/slateexceptionlistwidget.h
+       style/kdecoration/config/slateexceptionmodel.cpp
+       style/kdecoration/config/slateexceptionmodel.h
+       style/kdecoration/config/slateitemmodel.cpp
+       style/kdecoration/config/slateitemmodel.h
+       style/kdecoration/config/slatelistmodel.h
+       style/kdecoration/slateexceptionlist.cpp
+       style/kdecoration/slateexceptionlist.h
+       style/kstyle/animations/slatestackedwidgetdata.cpp
+       style/kstyle/animations/slatestackedwidgetdata.h
+       style/kstyle/animations/slatestackedwidgetengine.cpp
+       style/kstyle/animations/slatestackedwidgetengine.h
+       style/kstyle/animations/slatetransitiondata.cpp
+       style/kstyle/animations/slatetransitiondata.h
+       style/kstyle/animations/slatetransitionwidget.cpp
+       style/kstyle/animations/slatetransitionwidget.h
        style/kstyle/config/main.cpp
-       style/kstyle/rayeblurhelper.cpp
-       style/kstyle/rayeblurhelper.h
+       style/kstyle/slateblurhelper.cpp
+       style/kstyle/slateblurhelper.h
 Copyright: 2004 Lubos Lunak <l.lunak@kde.org>
            2007 Thomas Luebking <thomas.luebking@web.de>
            2009-2010 Hugo Pereira Da Costa <hugo.pereira@free.fr>
@@ -50,13 +50,13 @@ Copyright: 2004 Lubos Lunak <l.lunak@kde.org>
            2026 techoraye
 License: MIT
 
-Files: style/kdecoration/raye.h
-       style/kdecoration/rayebutton.cpp
-       style/kdecoration/rayebutton.h
-       style/kdecoration/rayedecoration.cpp
-       style/kdecoration/rayedecoration.h
-       style/kdecoration/rayesettingsprovider.cpp
-       style/kdecoration/rayesettingsprovider.h
+Files: style/kdecoration/slate.h
+       style/kdecoration/slatebutton.cpp
+       style/kdecoration/slatebutton.h
+       style/kdecoration/slatedecoration.cpp
+       style/kdecoration/slatedecoration.h
+       style/kdecoration/slatesettingsprovider.cpp
+       style/kdecoration/slatesettingsprovider.h
 Copyright: 2014 Hugo Pereira Da Costa <hugo.pereira@free.fr>
            2014 Martin Gräßlin <mgraesslin@kde.org>
            2018 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
@@ -64,15 +64,15 @@ Copyright: 2014 Hugo Pereira Da Costa <hugo.pereira@free.fr>
            2026 techoraye
 License: GPL-2 or GPL-3 or LicenseRef-KDE-Accepted-GPL
 
-Files: style/kstyle/animations/rayeheaderviewdata.cpp
-       style/kstyle/animations/rayetabbardata.cpp
-       style/kstyle/rayewindowmanager.cpp
+Files: style/kstyle/animations/slateheaderviewdata.cpp
+       style/kstyle/animations/slatetabbardata.cpp
+       style/kstyle/slatewindowmanager.cpp
 Copyright: 2007 Thomas Luebking <thomas.luebking@web.de>
            2009, 2014 Hugo Pereira Da Costa <hugo.pereira@free.fr>
            2026 techoraye
 License: GPL-2+ or MIT
 
-Files: style/kstyle/rayestyle.cpp
+Files: style/kstyle/slatestyle.cpp
 Copyright: 2014 Hugo Pereira Da Costa <hugo.pereira@free.fr>
            2016 The Qt Company Ltd.
            2021 Noah Davis <noahadvs@gmail.com>
@@ -83,27 +83,27 @@ Comment: The file is GPL-2+. Two passages taken from Qt, marked with
  SPDX-SnippetBegin and SPDX-SnippetEnd, are The Qt Company's and are
  used under LGPL-3 or GPL-2 or GPL-3, as Qt offers them.
 
-Files: grub/raye/*.pf2
+Files: grub/slate/*.pf2
 Copyright: 2016-2023 The Inter Project Authors <rasmus@notion.se>
 License: OFL-1.1
 Comment: The boot menu fonts are made at build time from the Inter font
  (fonts-inter) with grub-mkfont: GRUB draws only its own bitmap format.
  They stay under the Inter licence.
 
-Files: kwin/effects/raye_popups/*
+Files: kwin/effects/slate_popups/*
 Copyright: 2018 Vlad Zahorodnii <vlad.zahorodnii@kde.org>
            2026 techoraye
 License: GPL-2+
-Comment: The Raye menu and tooltip effect starts from KWin's fading
+Comment: The Slate menu and tooltip effect starts from KWin's fading
  popups effect and keeps its licence.
 
 Files: assets/* wallpaper/* plymouth/*/*.png
        icons/* cursors/* sounds/*
 Copyright: 2026 techoraye
 License: CC-BY-SA-4.0
- The Raye eye, the wordmark, the wallpapers, the icons, the pointers and
+ The Slate eye, the wordmark, the wallpapers, the icons, the pointers and
  the sounds are licensed under the Creative Commons Attribution-ShareAlike
- 4.0 International licence. The name "Raye Linux" and the eye logo
+ 4.0 International licence. The name "SlateOS" and the eye logo
  identify the project: forks that change the system should use their own
  name and logo.
  .

@@ -3,18 +3,18 @@
 # SPDX-FileCopyrightText: 2026 techoraye
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Imports the Breeze widget style and window decoration as the Raye
+# Imports the Breeze widget style and window decoration as the Slate
 # style: copies kstyle/, kdecoration/ and libbreezecommon/ out of a
 # Breeze source tree and renames every plugin id, config file, class
 # namespace and translation domain, so the result installs next to
 # Breeze without touching it.
 #
 #   apt-get source breeze
-#   python3 style/cmake/import_upstream.py breeze-6.6.5 /tmp/raye-import 4:6.6.5-0ubuntu0.1
+#   python3 style/cmake/import_upstream.py breeze-6.6.5 /tmp/slate-import 4:6.6.5-0ubuntu0.1
 #
 # It only ever writes into folders that do not exist yet. To move to a
 # newer Breeze, import into an empty folder, diff it against style/ and
-# carry the Raye changes over by hand.
+# carry the Slate changes over by hand.
 
 import gzip
 import json
@@ -27,7 +27,7 @@ import sys
 IMPORTED = {
     "kstyle": "kstyle",
     "kdecoration": "kdecoration",
-    "libbreezecommon": "libraye-common",
+    "libbreezecommon": "libslate-common",
 }
 # Only English and French ship; the other catalogs say "Breeze".
 LANGUAGES = ("fr",)
@@ -37,7 +37,7 @@ TEXT_SUFFIXES = (".cpp", ".h", ".cmake", ".txt", ".json", ".kcfg", ".kcfgc",
 # drawn from.
 GZIP_SUFFIXES = (".svgz",)
 # Left behind: these extract the strings for KDE's translation server,
-# which Raye does not use. Its catalogs are kept by hand.
+# which Slate does not use. Its catalogs are kept by hand.
 NOT_IMPORTED = ("Messages.sh",)
 
 # Property names KDE applications set on their own widgets to ask the
@@ -47,33 +47,33 @@ KEPT = re.compile(r'(?<=")_breeze_[a-z_]+(?=")')
 
 # Specific names first, the plain word last.
 RULES = [
-    ("org.kde.Breeze.Style", "org.raye.Style"),
-    ("org.kde.breeze", "org.raye.decoration"),
-    ("breeze_kwin_deco", "raye_decoration"),
-    ("breeze_style_config", "raye_style_config"),
-    ("libbreezecommon", "libraye-common"),
-    # "Raye Settings" is the name of the settings app, keep this one apart
-    ("breeze-settings6", "raye-style-settings"),
-    ("breeze-settings", "raye-style-settings"),
-    ("Breeze Settings", "Raye Style Settings"),
-    ("Paramètres de Breeze", "Paramètres du style Raye"),
-    ("Configuration de Breeze", "Configuration du style Raye"),
-    ("=Brise\n", "=Raye\n"),
-    ("BREEZE", "RAYE"),
-    ("Breeze", "Raye"),
-    ("breeze", "raye"),
+    ("org.kde.Breeze.Style", "org.slate.Style"),
+    ("org.kde.breeze", "org.slate.decoration"),
+    ("breeze_kwin_deco", "slate_decoration"),
+    ("breeze_style_config", "slate_style_config"),
+    ("libbreezecommon", "libslate-common"),
+    # "Slate Settings" is the name of the settings app, keep this one apart
+    ("breeze-settings6", "slate-style-settings"),
+    ("breeze-settings", "slate-style-settings"),
+    ("Breeze Settings", "Slate Style Settings"),
+    ("Paramètres de Breeze", "Paramètres du style Slate"),
+    ("Configuration de Breeze", "Configuration du style Slate"),
+    ("=Brise\n", "=Slate\n"),
+    ("BREEZE", "SLATE"),
+    ("Breeze", "Slate"),
+    ("breeze", "slate"),
 ]
 
 PO_RENAMES = {
-    "breeze_kwin_deco.po": "raye_decoration.po",
-    "breeze_style_config.po": "raye_style_config.po",
+    "breeze_kwin_deco.po": "slate_decoration.po",
+    "breeze_style_config.po": "slate_style_config.po",
 }
 
 
 def rename_text(text):
-    """Rename Breeze to Raye in the content of a file.
+    """Rename Breeze to Slate in the content of a file.
 
-    The style and the decoration share one config file, "rayerc", the way
+    The style and the decoration share one config file, "slaterc", the way
     they share "breezerc" upstream: its [Common] group holds the shadow
     settings, the decoration KCM writes them and the style reads them to
     draw the shadows of menus and tooltips. Two files would leave the
@@ -92,12 +92,12 @@ def rename_text(text):
 
 
 def rename_path(path):
-    """Where a file of the Breeze tree goes in the Raye tree."""
+    """Where a file of the Breeze tree goes in the Slate tree."""
     parts = path.split("/")
     if parts[0] in IMPORTED:
         parts[0] = IMPORTED[parts[0]]
     name = PO_RENAMES.get(parts[-1], parts[-1])
-    name = name.replace("breeze-settings", "raye-style-settings").replace("breeze", "raye")
+    name = name.replace("breeze-settings", "slate-style-settings").replace("breeze", "slate")
     return "/".join(parts[:-1] + [name])
 
 
@@ -108,7 +108,7 @@ def _translated(key):
 
 
 def trim_json_translations(data):
-    """Copy of plugin metadata without the translations Raye does not ship."""
+    """Copy of plugin metadata without the translations Slate does not ship."""
     if isinstance(data, dict):
         return {k: trim_json_translations(v) for k, v in data.items() if not _translated(k)}
     if isinstance(data, list):
@@ -196,7 +196,7 @@ def import_tree(src, dst, source_version):
         _copy_file(os.path.join(src, rel_src), os.path.join(dst, rel_dst), rel_dst)
     with open(os.path.join(dst, "UPSTREAM"), "w", encoding="utf-8") as f:
         f.write("Imported from KDE Breeze %s (source package version %s):\n"
-                "kstyle/, kdecoration/, libbreezecommon/ (now libraye-common/),\n"
+                "kstyle/, kdecoration/, libbreezecommon/ (now libslate-common/),\n"
                 "LICENSES/ and the French catalogs, renamed by cmake/import_upstream.py.\n"
                 % (_upstream_version(src), source_version))
 

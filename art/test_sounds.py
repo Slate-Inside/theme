@@ -1,5 +1,5 @@
-# Tests of the Raye sound theme: the sounds art/sounds.py composes, and
-# the files committed in sounds/raye.
+# Tests of the Slate sound theme: the sounds art/sounds.py composes, and
+# the files committed in sounds/slate.
 #
 #   python3 -m pytest art/test_sounds.py
 #
@@ -128,7 +128,7 @@ def test_index_theme():
     cp.optionxform = str
     cp.read(os.path.join(sounds.OUT, "index.theme"))
     st = cp["Sound Theme"]
-    assert st["Name"] == "Raye"
+    assert st["Name"] == "Slate"
     assert st["Inherits"] == "freedesktop"
     assert st["Directories"] == "stereo"
     assert cp["stereo"]["OutputProfile"] == "stereo"

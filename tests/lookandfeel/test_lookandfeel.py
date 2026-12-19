@@ -1,4 +1,4 @@
-# The two global themes (Raye Night, Raye Day) and the system kdeglobals:
+# The two global themes (Slate Night, Slate Day) and the system kdeglobals:
 # what a new account starts with, and what Settings switches between.
 #
 #   python3 -m pytest -q tests/lookandfeel/
@@ -12,9 +12,9 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LNF = os.path.join(ROOT, "lookandfeel")
-PACKAGES = {"night": "org.raye.night.desktop", "day": "org.raye.day.desktop"}
-SCHEMES = {"night": "RayeNight", "day": "RayeDay"}
-ICONS = {"night": "Raye-Dark", "day": "Raye"}
+PACKAGES = {"night": "org.slate.night.desktop", "day": "org.slate.day.desktop"}
+SCHEMES = {"night": "SlateNight", "day": "SlateDay"}
+ICONS = {"night": "Slate-Dark", "day": "Slate"}
 
 
 def parse(path):
@@ -53,13 +53,13 @@ KDEGLOBALS = parse(os.path.join(ROOT, "config", "kdeglobals"))
 
 # --- the system kdeglobals ---------------------------------------------
 
-def test_kdeglobals_starts_on_raye_night():
+def test_kdeglobals_starts_on_slate_night():
     kde = KDEGLOBALS["[KDE]"]
     assert kde["LookAndFeelPackage"] == PACKAGES["night"]
-    assert kde["widgetStyle"] == "Raye"
-    assert KDEGLOBALS["[General]"]["ColorScheme"] == "RayeNight"
-    assert KDEGLOBALS["[Icons]"]["Theme"] == "Raye-Dark"
-    assert KDEGLOBALS["[Sounds]"]["Theme"] == "raye"
+    assert kde["widgetStyle"] == "Slate"
+    assert KDEGLOBALS["[General]"]["ColorScheme"] == "SlateNight"
+    assert KDEGLOBALS["[Icons]"]["Theme"] == "Slate-Dark"
+    assert KDEGLOBALS["[Sounds]"]["Theme"] == "slate"
 
 
 def test_kdeglobals_names_the_day_and_night_pair():
@@ -100,21 +100,21 @@ def test_kdeglobals_hides_the_kde_menus_of_stock_apps():
 
 
 def test_kdeglobals_turns_transparency_on():
-    # read by org.raye.ui's WindowEffects (MicaWindow), written by Settings
-    assert KDEGLOBALS["[Raye]"] == {"TransparencyEffects": "true"}
+    # read by org.slate.ui's WindowEffects (MicaWindow), written by Settings
+    assert KDEGLOBALS["[Slate]"] == {"TransparencyEffects": "true"}
 
 
 def test_kdeglobals_default_apps_and_file_dialog():
     general = KDEGLOBALS["[General]"]
     assert general["BrowserApplication"] == "firefox.desktop"
-    # konsole, not raye-terminal, and this test is why the second key
+    # konsole, not slate-terminal, and this test is why the second key
     # was not forgotten. Both values named a program nothing provides:
-    # the Raye terminal is not written, and its stanza left
+    # the Slate terminal is not written, and its stanza left
     # apps/debian/control on 2026-11-06 because the package shipped
     # empty. Every "Open Terminal Here" did nothing, silently. These two
     # are kept in step with what the image installs by
-    # iso/tools/tests/test_staged_packages.py, which reads raye-base's
-    # Depends; put the Raye values back the day apps declares the
+    # iso/tools/tests/test_staged_packages.py, which reads slate-base's
+    # Depends; put the Slate values back the day apps declares the
     # package again, and that check will say so.
     assert general["TerminalService"] == "org.kde.konsole.desktop"
     assert general["TerminalApplication"] == "konsole"
@@ -126,9 +126,9 @@ def test_kdeglobals_default_apps_and_file_dialog():
                       "Speedbar Width": "200"}
 
 
-def test_kdeglobals_colours_are_raye_night():
+def test_kdeglobals_colours_are_slate_night():
     """The whole scheme is written out, the same as the scheme file."""
-    scheme = parse(os.path.join(ROOT, "colors", "RayeNight.colors"))
+    scheme = parse(os.path.join(ROOT, "colors", "SlateNight.colors"))
     for group, keys in scheme.items():
         if group == "[General]":
             for key in ("accentActiveTitlebar", "shadeSortColumn", "TitlebarIsAccentColored"):
@@ -146,8 +146,8 @@ def test_metadata_is_a_named_look_and_feel(mode):
     assert meta["KPackageStructure"] == "Plasma/LookAndFeel"
     plugin = meta["KPlugin"]
     assert plugin["Id"] == PACKAGES[mode]
-    assert plugin["Name"] == {"night": "Raye Night", "day": "Raye Day"}[mode]
-    assert plugin["Name[fr]"] == {"night": "Raye Nuit", "day": "Raye Jour"}[mode]
+    assert plugin["Name"] == {"night": "Slate Night", "day": "Slate Day"}[mode]
+    assert plugin["Name[fr]"] == {"night": "Slate Nuit", "day": "Slate Jour"}[mode]
     assert plugin["Description[fr]"]
     for value in plugin.values():
         if isinstance(value, str):
@@ -163,20 +163,20 @@ def test_names_match_the_colour_schemes(mode):
 
 
 # the night picture by night, a light one by day
-WALLPAPERS = {"night": "Raye", "day": "Raye-Lumen"}
+WALLPAPERS = {"night": "Slate", "day": "Slate-Lumen"}
 
 @pytest.mark.parametrize("mode", PACKAGES)
-def test_defaults_set_every_raye_piece(mode):
+def test_defaults_set_every_slate_piece(mode):
     d = defaults(mode)
-    assert d["[kdeglobals][KDE]"] == {"widgetStyle": "Raye"}
+    assert d["[kdeglobals][KDE]"] == {"widgetStyle": "Slate"}
     assert d["[kdeglobals][General]"]["ColorScheme"] == SCHEMES[mode]
     # an AccentColor makes Plasma blend the accent over the tuned scheme
     assert "AccentColor" not in d["[kdeglobals][General]"]
     assert "AccentColor" not in KDEGLOBALS["[General]"]
     assert d["[kdeglobals][Icons]"] == {"Theme": ICONS[mode]}
-    assert d["[kdeglobals][Sounds]"] == {"Theme": "raye"}
-    assert d["[plasmarc][Theme]"] == {"name": "raye"}
-    assert d["[kcminputrc][Mouse]"] == {"cursorTheme": "Raye", "cursorSize": "24"}
+    assert d["[kdeglobals][Sounds]"] == {"Theme": "slate"}
+    assert d["[plasmarc][Theme]"] == {"name": "slate"}
+    assert d["[kcminputrc][Mouse]"] == {"cursorTheme": "Slate", "cursorSize": "24"}
     assert d["[Wallpaper]"] == {"Image": WALLPAPERS[mode]}
 
 
@@ -185,19 +185,19 @@ def test_defaults_set_the_decoration_explicitly(mode):
     # Plasma's day/night switch drops a decoration the package does not
     # name, so both packages name it, with the buttons on the right only.
     deco = defaults(mode)["[kwinrc][org.kde.kdecoration2]"]
-    assert deco == {"library": "org.raye.decoration", "theme": "Raye",
+    assert deco == {"library": "org.slate.decoration", "theme": "Slate",
                     "ButtonsOnLeft": "", "ButtonsOnRight": "IAX"}
 
 
 def test_new_accounts_get_the_night_decoration_and_pointer():
     # A new account never applies the look-and-feel: KWin and the pointer
-    # read the system files, so they must say what Raye Night says.
+    # read the system files, so they must say what Slate Night says.
     night = defaults("night")
     kwin = parse(os.path.join(ROOT, "config", "kwinrc"))
     assert kwin["[org.kde.kdecoration2]"] == night["[kwinrc][org.kde.kdecoration2]"]
     mouse = parse(os.path.join(ROOT, "config", "kcminputrc"))
     assert mouse["[Mouse]"] == night["[kcminputrc][Mouse]"]
-    with open(os.path.join(ROOT, "debian", "raye-theme.install"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "debian", "slate-theme.install"), encoding="utf-8") as f:
         install = f.read().splitlines()
     assert "config/kcminputrc etc/xdg" in install
 
@@ -224,7 +224,7 @@ def test_rules_copy_every_shared_part():
     assert sorted(m.group(1).split()) == shared
 
 
-def test_ksplashrc_shows_the_raye_splash():
+def test_ksplashrc_shows_the_slate_splash():
     ks = parse(os.path.join(ROOT, "config", "ksplashrc"))["[KSplash]"]
     assert ks == {"Engine": "KSplashQML", "Theme": PACKAGES["night"]}
 
@@ -234,7 +234,7 @@ def test_day_shares_the_night_parts(part):
     # In the tree the day package links to the night package's splash and
     # logout screen.
     # The default layout is not shared here any more: it belongs to the
-    # desktop's own shell package (raye/desktop), not to a look. Plasma refuses a file reached through a link that leaves its
+    # desktop's own shell package (slate/desktop), not to a look. Plasma refuses a file reached through a link that leaves its
     # package, so the package build puts real copies in their place.
     link = os.path.join(LNF, PACKAGES["day"], "contents", part)
     assert os.path.islink(link)
@@ -279,7 +279,7 @@ PREVIEWS = (("preview.png", png_size, (600, 337)),
 # outside it loses its own.
 #
 # Night is in it, and Night is the DEFAULT look -- config/kdeglobals
-# names it (test_kdeglobals_starts_on_raye_night), so the blank card in
+# names it (test_kdeglobals_starts_on_slate_night), so the blank card in
 # Settings is the card of the look every new account starts on. Day, the
 # secondary one, has its pictures.
 #
@@ -289,7 +289,7 @@ PREVIEWS = (("preview.png", png_size, (600, 337)),
 # would have stayed green for ever -- the launcher's own "tests skipped
 # inside a green suite" line was the only trace. Nothing here can MAKE
 # the picture: a preview claims to show the desktop the user will get, so
-# it is a real capture of Raye Night or it is a lie, and inventing one is
+# it is a real capture of Slate Night or it is a lie, and inventing one is
 # worse than shipping none. What a test CAN do is pin the absence, bound
 # it, and fail the moment it changes in either direction.
 NO_PREVIEW = {"night"}

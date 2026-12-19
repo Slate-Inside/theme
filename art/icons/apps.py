@@ -1,9 +1,9 @@
-# Applications and menu categories of the Raye icon theme (theming 3.8,
+# Applications and menu categories of the Slate icon theme (theming 3.8,
 # lists 3 and 4). Drawn by lib.py; see there for how a drawing works.
 #
-# One family: every app sits on the Raye tile, a rounded square with the
-# same size, corners and light, and a white symbol. Raye's own apps
-# (Settings, Store, Update, Install Raye) and the menu categories use the
+# One family: every app sits on the Slate tile, a rounded square with the
+# same size, corners and light, and a white symbol. Slate's own apps
+# (Settings, Store, Update, Install Slate) and the menu categories use the
 # violet to magenta tile; the everyday apps (Files, Terminal, Text Editor,
 # Photos...) have a tile in a colour of their own, so they are told apart
 # at a glance in Start and on the taskbar.
@@ -36,7 +36,7 @@ def white_line(n: int) -> float:
     return {16: 1.25, 22: 1.5, 24: 1.75, 32: 2.25, 48: 3.0}.get(n, n / 16)
 
 
-# ------------------------------------------------------------- the Raye tile
+# ------------------------------------------------------------- the Slate tile
 
 def tile(n: int, colours: tuple[str, ...] = (VIOLET, GLOW)) -> tuple[Svg, float, float]:
     """The rounded tile. Returns the drawing, the tile's inset and size."""
@@ -79,12 +79,12 @@ class Grid:
 
 
 def eye(g: Grid, cx: float, cy: float, w: float, colour: str = VIOLET, pupil: str = WHITE) -> None:
-    """The Raye logo (the cut triangle) on a grid, a little wider than w
+    """The SlateOS logo (three stacked plates) on a grid, a little wider than w
     so it has the weight the old almond had. pupil is kept for the callers."""
     g.fill(mark_path(cx, cy, w * 1.1), colour)
 
 
-# ------------------------------------------------------------- Raye apps
+# ------------------------------------------------------------- Slate apps
 
 def gear_path(cx: float, cy: float, r_out: float, r_in: float, teeth: int, hole: float) -> str:
     pts = []
@@ -96,7 +96,7 @@ def gear_path(cx: float, cy: float, r_out: float, r_in: float, teeth: int, hole:
 
 
 def settings(n: int) -> Svg:
-    """Raye Settings: a white gear on the tile, the logo in its middle."""
+    """Slate Settings: a white gear on the tile, the logo in its middle."""
     s, m, size = tile(n)
     g = Grid(s, m, size, 0.74)
     teeth = 8 if n > 16 else 6
@@ -109,7 +109,7 @@ def settings(n: int) -> Svg:
 
 
 def store(n: int) -> Svg:
-    """Raye Store: a shopping bag with the logo."""
+    """Slate Store: a shopping bag with the logo."""
     s, m, size = tile(n)
     g = Grid(s, m, size, 0.66)
     g.fill(rrect(3, 7, 18, 16, 2.5))
@@ -122,7 +122,7 @@ def store(n: int) -> Svg:
 
 
 def update(n: int) -> Svg:
-    """Raye Update: two arrows chasing each other around the logo."""
+    """Slate Update: two arrows chasing each other around the logo."""
     s, m, size = tile(n)
     g = Grid(s, m, size, 0.66)
     r = 9
@@ -146,7 +146,7 @@ def update(n: int) -> Svg:
 
 
 def installer(n: int) -> Svg:
-    """Install Raye: the logo above a drive, an arrow down into it."""
+    """Install Slate: the logo above a drive, an arrow down into it."""
     s, m, size = tile(n)
     g = Grid(s, m, size, 0.68)
     g.fill(rrect(2, 15, 20, 7, 2))
@@ -160,10 +160,10 @@ def installer(n: int) -> Svg:
 def windows_apps(n: int) -> Svg:
     """Windows programs: a window frame on the tile with the logo inside.
     Never anybody's logo."""
-    s, m, size = tile(n, ("#5B22D6", VIOLET, GLOW))
+    s, m, size = tile(n, ("#4D515A", VIOLET, GLOW))
     g = Grid(s, m, size, 0.66)
     g.fill(rrect(1, 3, 22, 18, 2.5))
-    g.fill("M1 8H23V6A3 3 0 0 0 20 3H4A3 3 0 0 0 1 6Z", "#E5D8FF")
+    g.fill("M1 8H23V6A3 3 0 0 0 20 3H4A3 3 0 0 0 1 6Z", "#DDDEE1")
     if n >= 22:
         g.fill(circle(19.5, 5.5, 0.9), VIOLET)
         g.fill(circle(16.5, 5.5, 0.9), VIOLET, 0.5)
@@ -178,7 +178,7 @@ def app_chooser(n: int) -> Svg:
     s, m, size = tile(n)
     g = Grid(s, m, size, 0.6 if n >= 22 else 0.7)
     r = 2.5 if n >= 22 else 3
-    g.fill(rrect(1, 1, 10, 10, r))
+    g.fill(rrect(2, 2, 2, 10, r))
     for x, y in ((13, 1), (1, 13), (13, 13)):
         g.fill(rrect(x, y, 10, 10, r), opacity=0.55)
     return s
@@ -190,15 +190,15 @@ def app_chooser(n: int) -> Svg:
 # (`ink`), and what does not read at 16 px is left out.
 
 TONES = {
-    "violet": ("#6A2EEB", "#A97BFF"),
-    "indigo": ("#3D2BD6", "#7B6BFF"),
+    "violet": ("#595D68", "#90959F"),
+    "indigo": ("#4A4E56", "#7C818E"),
     "blue": ("#1F5FE0", "#62A4FF"),
     "teal": ("#0B8A8F", "#35CDBA"),
     "green": ("#118A5C", "#46D092"),
     "amber": ("#D9760A", "#FFB640"),
     "rose": ("#D21F62", "#FF6A8E"),
-    "magenta": ("#A626D4", "#F05CC0"),
-    "graphite": ("#302F35", "#5E5C66"),
+    "magenta": ("#656A75", "#9095A0"),
+    "graphite": ("#2F3030", "#5D5D5E"),
 }
 TONE_OF: dict[str, str] = {}
 
@@ -306,7 +306,7 @@ def _passwords(g: Grid, n: int, ink: str) -> None:
 
 
 def _printer(g: Grid, n: int, ink: str) -> None:
-    g.fill(rrect(6, 2, 12, 5.5, 1))
+    g.fill(rrect(3, 4, 4, 5.5, 1))
     g.fill(rrect(1.5, 8.5, 21, 9.5, 2.5))
     g.fill(rrect(6, 14, 12, 8, 1))
     g.line("M8.5 18H15.5", ink)
@@ -425,15 +425,15 @@ EVERYDAY = {
     "preferences-desktop-wallpaper": ("indigo", _wallpaper, 0.72),
     "preferences-desktop-accessibility": ("blue", _accessibility, 0.68),
     "utilities-log-viewer": ("graphite", _log_viewer, 0.68),
-    "raye-clock": ("indigo", _clock, 0.7),
-    "raye-sound-recorder": ("rose", _recorder, 0.68),
-    "raye-paint": ("amber", _paint, 0.7),
+    "slate-clock": ("indigo", _clock, 0.7),
+    "slate-sound-recorder": ("rose", _recorder, 0.68),
+    "slate-paint": ("amber", _paint, 0.7),
     "accessories-character-map": ("graphite", _character_map, 0.62),
-    "raye-system-info": ("blue", _system_info, 0.7),
-    "raye-remote-desktop": ("blue", _remote_desktop, 0.72),
-    "raye-scan": ("teal", _scan, 0.66),
-    "raye-phone": ("green", _phone, 0.74),
-    "raye-restore": ("amber", _restore, 0.66),
+    "slate-system-info": ("blue", _system_info, 0.7),
+    "slate-remote-desktop": ("blue", _remote_desktop, 0.72),
+    "slate-scan": ("teal", _scan, 0.66),
+    "slate-phone": ("green", _phone, 0.74),
+    "slate-restore": ("amber", _restore, 0.66),
     "system-run": ("graphite", _run, 0.7),
     "nvidia-settings": ("green", _gpu, 0.72),
 }
@@ -500,15 +500,15 @@ def _utilities(g: Grid, n: int) -> None:
 
 
 CATEGORIES = {
-    "applications-development": category(("#5B22D6", VIOLET), _dev),
+    "applications-development": category(("#4D515A", VIOLET), _dev),
     "applications-games": category((VIOLET, GLOW), _games),
-    "applications-graphics": category(("#9A3CFF", GLOW), _graphics),
-    "applications-internet": category(("#4B3CFF", "#7B6BFF"), _internet),
-    "applications-multimedia": category((GLOW, "#E060C0"), _multimedia),
-    "applications-office": category(("#6A2EEB", "#9A6BFF"), _office),
-    "applications-other": category(("#5E5C66", "#7E7C88"), _other),
-    "applications-system": category(("#3F3E45", "#5E5C66"), _system),
-    "applications-utilities": category(("#6A2EEB", GLOW), _utilities),
+    "applications-graphics": category(("#6E7480", GLOW), _graphics),
+    "applications-internet": category(("#5D616C", "#7C818E"), _internet),
+    "applications-multimedia": category((GLOW, "#8C909C"), _multimedia),
+    "applications-office": category(("#595D68", "#838894"), _office),
+    "applications-other": category(("#5D5D5E", "#7D7D7E"), _other),
+    "applications-system": category(("#3F3F3F", "#5D5D5E"), _system),
+    "applications-utilities": category(("#595D68", GLOW), _utilities),
 }
 CATEGORY_ALIASES = {
     "applications-accessories": "applications-utilities",
@@ -528,32 +528,32 @@ APPS = {
     "preferences-system": settings,
     "system-software-install": store,
     "system-software-update": update,
-    "raye-installer": installer,
-    "raye-windows-apps": windows_apps,
-    "raye-app-chooser": app_chooser,
+    "slate-installer": installer,
+    "slate-windows-apps": windows_apps,
+    "slate-app-chooser": app_chooser,
     **{name: app(tone, draw, box) for name, (tone, draw, box) in EVERYDAY.items()},
 }
 
 # The names apps and launchers really ask for (their .desktop Icon=).
 APP_ALIASES = {
-    # Raye's own apps
+    # Slate's own apps
     "systemsettings": "preferences-system",
-    "org.raye.store": "system-software-install",
+    "org.slate.store": "system-software-install",
     "plasmadiscover": "system-software-install",
     "plasma-discover": "system-software-install",
-    "org.raye.update": "system-software-update",
-    "raye-update": "system-software-update",
-    "system-installer": "raye-installer",
-    "calamares": "raye-installer",
-    "org.raye.installer": "raye-installer",
+    "org.slate.update": "system-software-update",
+    "slate-update": "system-software-update",
+    "system-installer": "slate-installer",
+    "calamares": "slate-installer",
+    "org.slate.installer": "slate-installer",
     # the launcher of Windows programs asks for this name; nobody sees it
-    "wine": "raye-windows-apps",
-    "org.raye.windows": "raye-windows-apps",
+    "wine": "slate-windows-apps",
+    "org.slate.windows": "slate-windows-apps",
     # the "Open with" dialog of the desktop portal asks for KDE's logo
-    "kde": "raye-app-chooser",
+    "kde": "slate-app-chooser",
     # KDE apps by their reverse-DNS ids
     "org.kde.dolphin": "system-file-manager",
-    "org.raye.files": "system-file-manager",
+    "org.slate.files": "system-file-manager",
     "file-manager": "system-file-manager",
     "org.kde.konsole": "utilities-terminal",
     "konsole": "utilities-terminal",
@@ -594,24 +594,24 @@ APP_ALIASES = {
     "org.kde.ksystemlog": "utilities-log-viewer",
     "ksystemlog": "utilities-log-viewer",
     "preferences-desktop-color": "preferences-desktop-theme",
-    "org.kde.kclock": "raye-clock",
-    "kclock": "raye-clock",
-    "org.kde.krecorder": "raye-sound-recorder",
-    "krecorder": "raye-sound-recorder",
-    "org.kde.kolourpaint": "raye-paint",
-    "kolourpaint": "raye-paint",
+    "org.kde.kclock": "slate-clock",
+    "kclock": "slate-clock",
+    "org.kde.krecorder": "slate-sound-recorder",
+    "krecorder": "slate-sound-recorder",
+    "org.kde.kolourpaint": "slate-paint",
+    "kolourpaint": "slate-paint",
     "org.kde.kcharselect": "accessories-character-map",
     "kcharselect": "accessories-character-map",
-    "hwinfo": "raye-system-info",
-    "org.kde.kinfocenter": "raye-system-info",
-    "kinfocenter": "raye-system-info",
-    "org.kde.krdc": "raye-remote-desktop",
-    "krdc": "raye-remote-desktop",
-    "org.kde.skanpage": "raye-scan",
-    "skanpage": "raye-scan",
-    "kdeconnect": "raye-phone",
-    "org.kde.kdeconnect": "raye-phone",
-    "btrfs-assistant": "raye-restore",
+    "hwinfo": "slate-system-info",
+    "org.kde.kinfocenter": "slate-system-info",
+    "kinfocenter": "slate-system-info",
+    "org.kde.krdc": "slate-remote-desktop",
+    "krdc": "slate-remote-desktop",
+    "org.kde.skanpage": "slate-scan",
+    "skanpage": "slate-scan",
+    "kdeconnect": "slate-phone",
+    "org.kde.kdeconnect": "slate-phone",
+    "btrfs-assistant": "slate-restore",
 }
 
 ICONS = IconSet(

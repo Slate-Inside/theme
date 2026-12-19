@@ -3,7 +3,7 @@
 
 KWin's stock maximise effect fades a picture of the window at its old size,
 stretched to the new one, into the real window: soft, doubled and off its
-place for 250 ms. config/kwinrc turns it off for raye_maximize, which only
+place for 250 ms. config/kwinrc turns it off for slate_maximize, which only
 clips the real window. The effect's logic is run in QML's JavaScript engine
 with a stand-in for KWin's scripting API.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 TOP = Path(__file__).resolve().parents[2]
-FX = TOP / "kwin/effects/raye_maximize"
+FX = TOP / "kwin/effects/slate_maximize"
 
 
 def kwinrc_plugins():
@@ -32,18 +32,18 @@ def kwinrc_plugins():
     return out
 
 
-def test_stock_maximize_is_off_and_rayes_on():
+def test_stock_maximize_is_off_and_slates_on():
     p = kwinrc_plugins()
     assert p.get("maximizeEnabled") == "false"
-    assert p.get("raye_maximizeEnabled") == "true"
+    assert p.get("slate_maximizeEnabled") == "true"
 
 
 def test_metadata():
     d = json.loads((FX / "metadata.json").read_text())
     assert d["KPackageStructure"] == "KWin/Effect"
-    assert d["KPlugin"]["Id"] == "raye_maximize"
+    assert d["KPlugin"]["Id"] == "slate_maximize"
     assert d["KPlugin"]["Name[fr]"] and d["KPlugin"]["Description[fr]"]
-    assert "kwin/effects/raye_maximize" in (TOP / "debian/raye-theme.install").read_text()
+    assert "kwin/effects/slate_maximize" in (TOP / "debian/slate-theme.install").read_text()
 
 
 def test_nothing_is_scaled_or_crossfaded():

@@ -1,0 +1,15 @@
+[Unit]
+Description=Slate root access prompt
+PartOf=graphical-session.target
+After=plasma-core.target
+# KDE Plasma (standard) has KDE's own agent (plasma-polkit-agent.conf)
+ConditionEnvironment=!SLATE_PROFILE=standard
+
+[Service]
+Type=dbus
+BusName=org.slate.PolkitAgent
+ExecStart=/usr/libexec/slate-polkit-agent
+Slice=background.slice
+TimeoutStopSec=5sec
+Restart=on-failure
+RestartSec=2s

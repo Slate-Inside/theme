@@ -125,14 +125,14 @@ void Prompt::addWindow(QQmlEngine *engine, QScreen *screen, bool card)
     view->setScreen(screen);
     view->setColor(Qt::transparent);
     view->setResizeMode(QQuickView::SizeRootObjectToView);
-    view->setTitle(QStringLiteral("raye-polkit-agent"));
+    view->setTitle(QStringLiteral("slate-polkit-agent"));
     view->setInitialProperties({{QStringLiteral("prompt"), QVariant::fromValue(this)},
                                 {QStringLiteral("showCard"), card}});
-    view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/raye/polkitagent/Prompt.qml")));
+    view->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/slate/polkitagent/Prompt.qml")));
 
     if (QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {
         auto *layer = LayerShellQt::Window::get(view);
-        layer->setScope(QStringLiteral("raye-polkit-agent"));
+        layer->setScope(QStringLiteral("slate-polkit-agent"));
         layer->setLayer(LayerShellQt::Window::LayerOverlay);
         layer->setAnchors(LayerShellQt::Window::Anchors(LayerShellQt::Window::AnchorTop | LayerShellQt::Window::AnchorBottom
                                                         | LayerShellQt::Window::AnchorLeft | LayerShellQt::Window::AnchorRight));

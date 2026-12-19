@@ -2,8 +2,8 @@
 //   QML_IMPORT_PATH=<build>/qml:theme/qml <build>/bin/project_harness [--day] [--one] [--mode=<mode>]
 import QtQuick
 import QtQuick.Window
-import org.raye.ui
-import org.raye.shell
+import org.slate.ui
+import org.slate.shell
 
 import "../qml"
 
@@ -20,9 +20,9 @@ Window {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0.0; color: win.day ? "#e9e2f6" : "#0e0a17" }
-            GradientStop { position: 0.6; color: win.day ? "#d9ccf2" : "#1a1028" }
-            GradientStop { position: 1.0; color: win.day ? "#f4effb" : "#2a1052" }
+            GradientStop { position: 0.0; color: win.day ? "#e4e5e7" : "#0c0c0c" }
+            GradientStop { position: 0.6; color: win.day ? "#d0d2d6" : "#141516" }
+            GradientStop { position: 1.0; color: win.day ? "#f0f1f2" : "#1f2024" }
         }
     }
 

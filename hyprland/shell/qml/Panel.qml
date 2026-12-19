@@ -1,12 +1,12 @@
-// The Raye taskbar on one screen: Start, Search and the apps in the
+// The Slate taskbar on one screen: Start, Search and the apps in the
 // middle (the same row as Plasma's, from the Start and taskbar applets),
 // quick settings and the clock on the right.
 import QtQuick
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
 import org.kde.layershell as LayerShell
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 import "hyprlogic.js" as Logic
 
 Window {
@@ -45,7 +45,7 @@ Window {
     flags: Qt.FramelessWindowHint
     visible: true
 
-    LayerShell.Window.scope: "raye-panel"
+    LayerShell.Window.scope: "slate-panel"
     // layer-shell-qt places the surface on the screen under the window's
     // position: `screen` alone (and LayerShell.Window.screen, which takes a
     // QScreen, not QML's screen info) left every taskbar on the first screen
@@ -80,7 +80,7 @@ Window {
         opacity: panel.hidden ? 0.01 : 1
         Behavior on opacity { NumberAnimation { duration: ShellTokens.durationFast } }
 
-        // the acrylic: Hyprland blurs what is behind (layerrule raye-acrylic)
+        // the acrylic: Hyprland blurs what is behind (layerrule slate-acrylic)
         Rectangle {
             anchors.fill: parent
             color: ShellTokens.taskbar
@@ -120,7 +120,7 @@ Window {
                 // after a live move from the bottom to a side)
                 width: panel.vertical ? bar.width : (item ? item.implicitWidth : 0)
                 height: panel.vertical ? (item ? item.implicitHeight : 0) : bar.height
-                source: Views.url("org.raye.start", "StartRow.qml")
+                source: Views.url("org.slate.start", "StartRow.qml")
                 onLoaded: {
                     item.startClicked.connect(() => panel.shell.toggle("start", panel))
                     item.searchClicked.connect(() => panel.shell.toggle("search", panel))
@@ -149,7 +149,7 @@ Window {
                 width: panel.vertical ? bar.width
                                       : Math.max(ShellTokens.buttonPitch, panel.width - panel.rightWidth - group.x
                                                  - (startRow.item ? startRow.item.width : 0) - ShellTokens.edgeMargin)
-                source: Views.url("org.raye.taskbar", "TaskBar.qml")
+                source: Views.url("org.slate.taskbar", "TaskBar.qml")
                 onLoaded: {
                     item.model = tasks.model
                     item.controller = tasks
@@ -177,7 +177,7 @@ Window {
                 visible: ShellSettings.onScreenKeyboard
                 implicitWidth: ShellTokens.buttonSize
                 implicitHeight: ShellTokens.buttonSize
-                toolTipText: i18nd("raye_shell_touchkeyboard", "On-screen keyboard")
+                toolTipText: i18nd("slate_shell_touchkeyboard", "On-screen keyboard")
                 Accessible.name: toolTipText
                 Kirigami.Icon {
                     anchors.centerIn: parent
@@ -187,12 +187,12 @@ Window {
                     color: ShellTokens.taskbarText
                     isMask: true
                 }
-                onClicked: Hyprland.request("dispatch exec raye-hypr-keyboard toggle")
+                onClicked: Hyprland.request("dispatch exec slate-hypr-keyboard toggle")
             }
 
             Loader {
                 id: pill
-                source: Views.url("org.raye.quicksettings", "QuickPill.qml")
+                source: Views.url("org.slate.quicksettings", "QuickPill.qml")
                 onLoaded: {
                     item.backend = Qt.binding(() => panel.shell.system)
                     item.clicked.connect(() => panel.shell.toggle("quick", panel))
@@ -207,7 +207,7 @@ Window {
 
             Loader {
                 id: clock
-                source: Views.url("org.raye.clock", "ClockButton.qml")
+                source: Views.url("org.slate.clock", "ClockButton.qml")
                 onLoaded: {
                     item.now = Qt.binding(() => panel.shell.now)
                     item.twentyFour = Qt.binding(() => panel.shell.twentyFour)

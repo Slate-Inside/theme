@@ -1,0 +1,3 @@
+grub/slate usr/share/grub/themes
+grub/50-slate-theme.cfg etc/default/grub.d
+grub/06_slate_fonts etc/grub.d

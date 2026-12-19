@@ -24,7 +24,7 @@ struct Key {
     const char *values = nullptr;
 };
 
-// Every key of rayeshellrc. Keep it the same as shell/lib/rayeshellrc
+// Every key of slateshellrc. Keep it the same as shell/lib/slateshellrc
 // (the tests check it) and as shell.md 3.21.
 constexpr Key Table[] = {
     {"Appearance", "Look", Kind::Choice, "windows11", "windows11,windows10|11=windows11,10=windows10,win11=windows11,win10=windows10"},
@@ -52,7 +52,7 @@ constexpr Key Table[] = {
     {"Taskbar", "RecentSearches", Kind::Bool, "true"},
     {"Taskbar", "EndTask", Kind::Bool, "false"},
     {"Taskbar", "Pinned", Kind::DesktopIds,
-     "org.kde.dolphin.desktop,firefox.desktop,org.raye.store.desktop,org.raye.settings.desktop,raye-community.desktop"},
+     "org.kde.dolphin.desktop,firefox.desktop,org.slate.store.desktop,org.slate.settings.desktop,slate-community.desktop"},
     {"Tray", "HiddenMenu", Kind::Bool, "true"},
     {"Tray", "Shown", Kind::Strings, ""},
     {"Tray", "Hidden", Kind::Strings, ""},
@@ -65,10 +65,10 @@ constexpr Key Table[] = {
      "settings,files,documents,downloads,music,pictures,videos,network,personal"},
     {"Start", "AllView", Kind::Choice, "category", "category,grid,list"},
     {"Start", "Pinned", Kind::DesktopIds,
-     "org.kde.dolphin.desktop,firefox.desktop,org.raye.store.desktop,org.raye.settings.desktop,"
+     "org.kde.dolphin.desktop,firefox.desktop,org.slate.store.desktop,org.slate.settings.desktop,"
      "org.kde.konsole.desktop,org.kde.kate.desktop,org.kde.kcalc.desktop,org.kde.gwenview.desktop,"
      "org.kde.haruna.desktop,org.kde.elisa.desktop,"
-     "org.raye.taskmanager.desktop"},
+     "org.slate.taskmanager.desktop"},
     {"Start", "PinnedFolders", Kind::Text, ""},
     {"Start", "RestartNeeded", Kind::Tokens, ""},
     {"Start", "Tiles", Kind::Text, ""},
@@ -205,7 +205,7 @@ QVariant readKey(const KConfigGroup &g, const Key &k)
 } // namespace
 
 ShellSettings::ShellSettings(QObject *parent)
-    : ShellSettings(KSharedConfig::openConfig(u"rayeshellrc"_s, KConfig::CascadeConfig), parent)
+    : ShellSettings(KSharedConfig::openConfig(u"slateshellrc"_s, KConfig::CascadeConfig), parent)
 {
 }
 
@@ -336,55 +336,55 @@ void ShellSettings::write(const QString &group, const QString &key, const QVaria
 
 // --- getters ------------------------------------------------------------
 
-#define RAYE_STRING(name, group, key) \
+#define SLATE_STRING(name, group, key) \
     QString ShellSettings::name() const { return value(u"" group ""_s, u"" key ""_s).toString(); }
-#define RAYE_BOOL(name, group, key) \
+#define SLATE_BOOL(name, group, key) \
     bool ShellSettings::name() const { return value(u"" group ""_s, u"" key ""_s).toBool(); }
-#define RAYE_LIST(name, group, key) \
+#define SLATE_LIST(name, group, key) \
     QStringList ShellSettings::name() const { return value(u"" group ""_s, u"" key ""_s).toStringList(); }
 
-RAYE_STRING(look, "Appearance", "Look")
-RAYE_STRING(searchMode, "Taskbar", "Search")
-RAYE_BOOL(taskView, "Taskbar", "TaskView")
-RAYE_BOOL(widgets, "Taskbar", "Widgets")
-RAYE_BOOL(autoHide, "Taskbar", "AutoHide")
-RAYE_STRING(position, "Taskbar", "Position")
-RAYE_BOOL(badges, "Taskbar", "Badges")
-RAYE_BOOL(flashing, "Taskbar", "Flashing")
-RAYE_BOOL(allDisplays, "Taskbar", "AllDisplays")
-RAYE_STRING(multiDisplayApps, "Taskbar", "MultiDisplayApps")
-RAYE_BOOL(shareWindow, "Taskbar", "ShareWindow")
-RAYE_BOOL(showDesktopCorner, "Taskbar", "ShowDesktopCorner")
-RAYE_STRING(combine, "Taskbar", "Combine")
-RAYE_STRING(smallButtons, "Taskbar", "SmallButtons")
-RAYE_BOOL(recentSearches, "Taskbar", "RecentSearches")
-RAYE_BOOL(endTask, "Taskbar", "EndTask")
-RAYE_LIST(taskbarPinned, "Taskbar", "Pinned")
-RAYE_BOOL(trayHiddenMenu, "Tray", "HiddenMenu")
-RAYE_LIST(trayShown, "Tray", "Shown")
-RAYE_LIST(trayHidden, "Tray", "Hidden")
-RAYE_STRING(startLayout, "Start", "Layout")
-RAYE_STRING(startIconSize, "Start", "IconSize")
-RAYE_BOOL(startRecentApps, "Start", "RecentApps")
-RAYE_BOOL(startMostUsed, "Start", "MostUsed")
-RAYE_BOOL(startRecommended, "Start", "Recommended")
-RAYE_LIST(startFolders, "Start", "Folders")
-RAYE_STRING(startAllView, "Start", "AllView")
-RAYE_LIST(startPinned, "Start", "Pinned")
-RAYE_STRING(startPinnedFolders, "Start", "PinnedFolders")
-RAYE_STRING(restartNeeded, "Start", "RestartNeeded")
-RAYE_STRING(startTiles, "Start", "Tiles")
-RAYE_STRING(startTileColumns, "Start", "TileColumns")
-RAYE_BOOL(clockShowSeconds, "Clock", "ShowSeconds")
-RAYE_BOOL(clockShowDate, "Clock", "ShowDate")
-RAYE_STRING(clockUse24h, "Clock", "Use24h")
-RAYE_LIST(quickSettingsTiles, "QuickSettings", "Tiles")
-RAYE_BOOL(lockBadges, "Notifications", "LockBadges")
-RAYE_BOOL(volumeChime, "Sound", "VolumeChime")
+SLATE_STRING(look, "Appearance", "Look")
+SLATE_STRING(searchMode, "Taskbar", "Search")
+SLATE_BOOL(taskView, "Taskbar", "TaskView")
+SLATE_BOOL(widgets, "Taskbar", "Widgets")
+SLATE_BOOL(autoHide, "Taskbar", "AutoHide")
+SLATE_STRING(position, "Taskbar", "Position")
+SLATE_BOOL(badges, "Taskbar", "Badges")
+SLATE_BOOL(flashing, "Taskbar", "Flashing")
+SLATE_BOOL(allDisplays, "Taskbar", "AllDisplays")
+SLATE_STRING(multiDisplayApps, "Taskbar", "MultiDisplayApps")
+SLATE_BOOL(shareWindow, "Taskbar", "ShareWindow")
+SLATE_BOOL(showDesktopCorner, "Taskbar", "ShowDesktopCorner")
+SLATE_STRING(combine, "Taskbar", "Combine")
+SLATE_STRING(smallButtons, "Taskbar", "SmallButtons")
+SLATE_BOOL(recentSearches, "Taskbar", "RecentSearches")
+SLATE_BOOL(endTask, "Taskbar", "EndTask")
+SLATE_LIST(taskbarPinned, "Taskbar", "Pinned")
+SLATE_BOOL(trayHiddenMenu, "Tray", "HiddenMenu")
+SLATE_LIST(trayShown, "Tray", "Shown")
+SLATE_LIST(trayHidden, "Tray", "Hidden")
+SLATE_STRING(startLayout, "Start", "Layout")
+SLATE_STRING(startIconSize, "Start", "IconSize")
+SLATE_BOOL(startRecentApps, "Start", "RecentApps")
+SLATE_BOOL(startMostUsed, "Start", "MostUsed")
+SLATE_BOOL(startRecommended, "Start", "Recommended")
+SLATE_LIST(startFolders, "Start", "Folders")
+SLATE_STRING(startAllView, "Start", "AllView")
+SLATE_LIST(startPinned, "Start", "Pinned")
+SLATE_STRING(startPinnedFolders, "Start", "PinnedFolders")
+SLATE_STRING(restartNeeded, "Start", "RestartNeeded")
+SLATE_STRING(startTiles, "Start", "Tiles")
+SLATE_STRING(startTileColumns, "Start", "TileColumns")
+SLATE_BOOL(clockShowSeconds, "Clock", "ShowSeconds")
+SLATE_BOOL(clockShowDate, "Clock", "ShowDate")
+SLATE_STRING(clockUse24h, "Clock", "Use24h")
+SLATE_LIST(quickSettingsTiles, "QuickSettings", "Tiles")
+SLATE_BOOL(lockBadges, "Notifications", "LockBadges")
+SLATE_BOOL(volumeChime, "Sound", "VolumeChime")
 
-#undef RAYE_STRING
-#undef RAYE_BOOL
-#undef RAYE_LIST
+#undef SLATE_STRING
+#undef SLATE_BOOL
+#undef SLATE_LIST
 
 bool ShellSettings::windows10() const
 {

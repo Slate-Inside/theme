@@ -1,5 +1,5 @@
-// org.raye.HyprShell on the session bus: what the keys bound in
-// hyprland.conf ask the running shell for (raye-hypr-shell --toggle start).
+// org.slate.HyprShell on the session bus: what the keys bound in
+// hyprland.conf ask the running shell for (slate-hypr-shell --toggle start).
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -13,12 +13,12 @@
 class ShellBus : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.raye.HyprShell")
+    Q_CLASSINFO("D-Bus Interface", "org.slate.HyprShell")
     QML_ELEMENT
     QML_SINGLETON
 
 public:
-    static constexpr const char *service = "org.raye.HyprShell";
+    static constexpr const char *service = "org.slate.HyprShell";
     static constexpr const char *path = "/Shell";
 
     // made by the shell's QML the first time it is used: only then is
@@ -32,7 +32,7 @@ public:
         // preview that loads the QML by itself takes it here
         if (session.interface() && !session.interface()->isServiceRegistered(QString::fromLatin1(service))
             && !session.registerService(QString::fromLatin1(service)))
-            qWarning("raye-hypr-shell: org.raye.HyprShell is taken");
+            qWarning("slate-hypr-shell: org.slate.HyprShell is taken");
     }
 
 public Q_SLOTS:
@@ -41,7 +41,7 @@ public Q_SLOTS:
     void Desktop() { Q_EMIT desktop(); }
     void Task(int number) { Q_EMIT task(number); }
     void CloseDesktop() { Q_EMIT closeDesktop(); }
-    // the Minimize button of a Raye title bar (Hyprland ignores the
+    // the Minimize button of a Slate title bar (Hyprland ignores the
     // client's own minimize request)
     void Minimize(qlonglong pid, const QString &title) { Q_EMIT minimize(pid, title); }
     // the volume, microphone and brightness keys: show the level

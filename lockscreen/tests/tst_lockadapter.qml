@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.shell
+import org.slate.shell
 import ".."
 
 // The session pieces of the lock screen: power goes out without a prompt

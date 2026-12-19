@@ -12,7 +12,7 @@ import configparser
 from pathlib import Path
 
 TOP = Path(__file__).resolve().parents[2]
-INSTALL = (TOP / "debian/raye-theme.install").read_text()
+INSTALL = (TOP / "debian/slate-theme.install").read_text()
 
 # Rules::SetRule in kwin/src/rules.h
 APPLY_INITIALLY = 3
@@ -51,12 +51,12 @@ def test_new_windows_are_centred():
 def test_the_placement_rule_is_listed():
     # KWin reads only the groups named in [General] rules
     rules = read("kwinrulesrc")["General"]["rules"].split(",")
-    assert rules == ["raye-new-windows", "raye-setup-fullscreen", "raye-flstudio-windowed"]
+    assert rules == ["slate-new-windows", "slate-setup-fullscreen", "slate-flstudio-windowed"]
     assert read("kwinrulesrc")["General"]["count"] == "3"
 
 
 def test_a_new_window_cannot_pick_its_own_place():
-    rule = read("kwinrulesrc")["raye-new-windows"]
+    rule = read("kwinrulesrc")["slate-new-windows"]
     assert rule["ignoregeometry"] == "true"
     assert int(rule["ignoregeometryrule"]) == APPLY_INITIALLY, (
         f"not {FORCE}: Force also applies after the window is shown, in "
@@ -66,13 +66,13 @@ def test_a_new_window_cannot_pick_its_own_place():
 
 def test_the_rule_leaves_dialogs_and_tool_windows_alone():
     # apps place those next to their main window, and KWin honours it
-    assert int(read("kwinrulesrc")["raye-new-windows"]["types"]) == NORMAL_WINDOWS
+    assert int(read("kwinrulesrc")["slate-new-windows"]["types"]) == NORMAL_WINDOWS
 
 
 def test_the_rule_does_not_maximize():
     # apps open at their own size: maximized on their own was tried and
     # turned back off (it sent fixed-size windows and menus to the corner)
-    rule = read("kwinrulesrc")["raye-new-windows"]
+    rule = read("kwinrulesrc")["slate-new-windows"]
     assert "maximizehoriz" not in rule and "maximizevert" not in rule
 
 
@@ -83,19 +83,19 @@ def test_the_rule_is_installed():
 def test_setup_is_forced_fullscreen():
     # Calamares' own "fullscreen" only maximizes: the window could be dragged and
     # the accessibility box landed off. KWin forces it (rule 2) instead.
-    rule = read("kwinrulesrc")["raye-setup-fullscreen"]
+    rule = read("kwinrulesrc")["slate-setup-fullscreen"]
     assert rule["wmclass"] == "calamares" and rule["wmclassmatch"] == "2"
     assert rule["fullscreen"] == "true" and rule["fullscreenrule"] == "2"
     assert rule["noborder"] == "true" and rule["noborderrule"] == "2"
 
 
 def test_fl_studio_keeps_the_taskbar_visible():
-    rule = read("kwinrulesrc")["raye-flstudio-windowed"]
+    rule = read("kwinrulesrc")["slate-flstudio-windowed"]
     assert rule["wmclass"] == "fl64.exe" and rule["wmclassmatch"] == "1"
     assert rule["types"] == "1"
     # no forced fullscreen: Wine waits for KWin to confirm a fullscreen
     # request, and a forced "no" never answers, so FL's window would not
-    # move after a restore. raye-windows-apps gives Xwayland the work area
+    # move after a restore. slate-windows-apps gives Xwayland the work area
     # instead, so FL's maximize stops at the taskbar by itself.
     assert "fullscreen" not in rule and "fullscreenrule" not in rule
     assert rule["noborder"] == "false" and rule["noborderrule"] == "2"

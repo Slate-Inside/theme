@@ -4,7 +4,7 @@
 // Written on libpolkit-agent-1 rather than PolkitQt1 for two things the
 // Qt wrapper cannot do: answer "cancelled" when the person says No (polkit
 // then reports the request as dismissed, and pkexec exits with 126, which
-// the Raye apps read as "the prompt was closed"), and tell which request
+// the Slate apps read as "the prompt was closed"), and tell which request
 // polkit takes back. Requests that come while a prompt is open wait their
 // turn.
 #pragma once

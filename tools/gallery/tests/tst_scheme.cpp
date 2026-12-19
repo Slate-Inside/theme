@@ -9,7 +9,7 @@
 
 namespace
 {
-const QString themeDir = QStringLiteral(RAYE_THEME_DIR);
+const QString themeDir = QStringLiteral(SLATE_THEME_DIR);
 
 // [group] key=r,g,b read straight from the file, without KConfig
 QColor colourInFile(const QString &path, const QString &group, const QString &key)
@@ -55,7 +55,7 @@ private Q_SLOTS:
         // a colors/ without the scheme files is not it
         QVERIFY(QDir(tmp.path()).mkpath(QStringLiteral("a/colors")));
         QVERIFY(SchemeManager::findColorsDir(tmp.path() + QStringLiteral("/a/b/c")).isEmpty());
-        QFile f(tmp.filePath(QStringLiteral("a/colors/RayeNight.colors")));
+        QFile f(tmp.filePath(QStringLiteral("a/colors/SlateNight.colors")));
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.close();
         QCOMPARE(SchemeManager::findColorsDir(tmp.path() + QStringLiteral("/a/b/c")), tmp.path() + QStringLiteral("/a/colors"));
@@ -87,7 +87,7 @@ private Q_SLOTS:
     void refusesWhatIsNotAScheme()
     {
         QTemporaryDir tmp;
-        QFile f(tmp.filePath(QStringLiteral("RayeNight.colors")));
+        QFile f(tmp.filePath(QStringLiteral("SlateNight.colors")));
         QVERIFY(f.open(QIODevice::WriteOnly));
         f.write("[General]\nName=nothing\n");
         f.close();
@@ -109,11 +109,11 @@ private Q_SLOTS:
     {
         const QStringList keys = {QStringLiteral("Windows"), QStringLiteral("Fusion"), QStringLiteral("Breeze")};
         QCOMPARE(pickStyle({}, keys), QStringLiteral("Breeze"));
-        QCOMPARE(pickStyle({}, keys + QStringList{QStringLiteral("Raye")}), QStringLiteral("Raye"));
+        QCOMPARE(pickStyle({}, keys + QStringList{QStringLiteral("Slate")}), QStringLiteral("Slate"));
         QCOMPARE(pickStyle({}, {QStringLiteral("Windows"), QStringLiteral("Fusion")}), QStringLiteral("Fusion"));
         QCOMPARE(pickStyle({}, {QStringLiteral("Windows")}), QStringLiteral("Windows"));
         QCOMPARE(pickStyle(QStringLiteral("fusion"), keys), QStringLiteral("Fusion"));
-        QVERIFY(pickStyle(QStringLiteral("Raye"), keys).isEmpty());
+        QVERIFY(pickStyle(QStringLiteral("Slate"), keys).isEmpty());
         QVERIFY(pickStyle({}, {}).isEmpty());
     }
 
@@ -122,9 +122,9 @@ private Q_SLOTS:
         const QStringList breeze = {QStringLiteral("breeze"), QStringLiteral("breeze-dark"), QStringLiteral("hicolor")};
         QCOMPARE(pickIconTheme(Scheme::Night, breeze), QStringLiteral("breeze-dark"));
         QCOMPARE(pickIconTheme(Scheme::Day, breeze), QStringLiteral("breeze"));
-        const QStringList raye = breeze + QStringList{QStringLiteral("Raye"), QStringLiteral("Raye-Dark")};
-        QCOMPARE(pickIconTheme(Scheme::Night, raye), QStringLiteral("Raye-Dark"));
-        QCOMPARE(pickIconTheme(Scheme::Day, raye), QStringLiteral("Raye"));
+        const QStringList slate = breeze + QStringList{QStringLiteral("Slate"), QStringLiteral("Slate-Dark")};
+        QCOMPARE(pickIconTheme(Scheme::Night, slate), QStringLiteral("Slate-Dark"));
+        QCOMPARE(pickIconTheme(Scheme::Day, slate), QStringLiteral("Slate"));
         QVERIFY(pickIconTheme(Scheme::Day, {QStringLiteral("hicolor")}).isEmpty());
     }
 

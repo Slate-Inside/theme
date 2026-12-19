@@ -1,5 +1,5 @@
-// The shell's options: rayeshellrc (defaults in /etc/xdg, the user's
-// choices in ~/.config, written by Raye Settings), read and checked here,
+// The shell's options: slateshellrc (defaults in /etc/xdg, the user's
+// choices in ~/.config, written by Slate Settings), read and checked here,
 // followed live through KConfigWatcher. Every part of the shell reads its
 // options from this one object, never from the file itself.
 //
@@ -87,7 +87,7 @@ class ShellSettings : public QObject
     Q_PROPERTY(bool onScreenKeyboard READ onScreenKeyboard NOTIFY onScreenKeyboardChanged)
 
 public:
-    // rayeshellrc of the session (system defaults and the user's file)
+    // slateshellrc of the session (system defaults and the user's file)
     explicit ShellSettings(QObject *parent = nullptr);
     // a given config, for the tests
     explicit ShellSettings(KSharedConfig::Ptr config, QObject *parent = nullptr);
@@ -170,7 +170,7 @@ public:
     // the checked value of any key of the table (a string, bool, int or
     // string list), or an invalid QVariant for an unknown key
     Q_INVOKABLE QVariant value(const QString &group, const QString &key) const;
-    // the default of a key, as /etc/xdg/rayeshellrc gives it
+    // the default of a key, as /etc/xdg/slateshellrc gives it
     static QVariant defaultValue(const QString &group, const QString &key);
     // "Group/Key" for every key the shell reads ([JumpLists] keys are per app)
     static QStringList keys();

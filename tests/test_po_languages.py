@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Raye's own words exist in Spanish, German, Brazilian Portuguese and
+"""Slate's own words exist in Spanish, German, Brazilian Portuguese and
 Italian, as well as French, and each translation keeps what the program
 fills in.
 

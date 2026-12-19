@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 #
-# The surfaces of the Raye Plasma style (desktoptheme/raye): popups and
+# The surfaces of the Slate Plasma style (desktoptheme/slate): popups and
 # dialogs, tooltips, the taskbar background, desktop widget backgrounds,
 # frames and the header and footer bars of popups.
 #
 # Plasma draws a frame from nine named pieces (corners, edges, centre):
 # each piece is rendered on its own and the edges and centre are
-# stretched. The element names are Plasma's own; the drawing is Raye's.
+# stretched. The element names are Plasma's own; the drawing is Slate's.
 # Colours come from the colour scheme through the ColorScheme-* classes,
-# so Raye Night and Raye Day repaint every piece. Only the shadows are a
+# so Slate Night and Slate Day repaint every piece. Only the shadows are a
 # fixed colour, because a shadow is dark in both.
 #
 # Each surface comes in the variants Plasma picks from:
@@ -28,21 +28,21 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "desktoptheme", "raye")
-TOKENS = os.path.join(ROOT, "tokens", "raye-tokens.json")
+OUT = os.path.join(ROOT, "desktoptheme", "slate")
+TOKENS = os.path.join(ROOT, "tokens", "slate-tokens.json")
 
 PIECES = ("topleft", "top", "topright", "left", "center", "right",
           "bottomleft", "bottom", "bottomright")
 SIDES = ("top", "right", "bottom", "left")
 
 # the colour classes Plasma fills in from the scheme (the values written
-# here are only what an SVG viewer shows: Raye Night)
+# here are only what an SVG viewer shows: Slate Night)
 SCHEME = {
-    "ColorScheme-Text": "#f1f0f4",
-    "ColorScheme-Background": "#141318",
-    "ColorScheme-Highlight": "#7b3cff",
-    "ColorScheme-ViewBackground": "#1b1a1f",
-    "ColorScheme-ButtonBackground": "#26252b",
+    "ColorScheme-Text": "#f0f1f1",
+    "ColorScheme-Background": "#131414",
+    "ColorScheme-Highlight": "#666b77",
+    "ColorScheme-ViewBackground": "#1a1b1b",
+    "ColorScheme-ButtonBackground": "#252626",
 }
 SHADOW = "#000000"
 
@@ -93,7 +93,7 @@ class Svg:
 
     def gradient(self, kind, attrs, stops):
         self._grad += 1
-        gid = "raye-gradient-%d" % self._grad
+        gid = "slate-gradient-%d" % self._grad
         s = "".join('<stop offset="%s" stop-color="%s" stop-opacity="%s"/>' % (num(o), c, num(a))
                     for o, c, a in stops)
         self.defs.append('<%s id="%s" gradientUnits="userSpaceOnUse" %s>%s</%s>'
@@ -555,14 +555,14 @@ def main(argv):
     if "--check" in argv[1:]:
         old = stale()
         for path in old:
-            print("not current: desktoptheme/raye/" + path)
+            print("not current: desktoptheme/slate/" + path)
         return 1 if old else 0
     for path, text in sorted(render_all().items()):
         full = os.path.join(OUT, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8") as f:
             f.write(text)
-        print("desktoptheme/raye/" + path)
+        print("desktoptheme/slate/" + path)
     return 0
 
 

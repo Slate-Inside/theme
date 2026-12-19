@@ -5,7 +5,7 @@
 // tests give a stand-in with the same names).
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.signin
+import org.slate.signin
 
 Item {
     id: root
@@ -159,10 +159,10 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: RayePalette.flyoutRadius
-            color: RayePalette.nightHigh
+            radius: SlatePalette.flyoutRadius
+            color: SlatePalette.nightHigh
             border.width: 1
-            border.color: RayePalette.highContrast ? "#ffffff" : "#1ff1f0f4"
+            border.color: SlatePalette.highContrast ? "#ffffff" : "#1ff0f1f1"
         }
 
         Column {
@@ -182,7 +182,7 @@ Item {
                 Image {
                     width: 16
                     height: 16
-                    source: RayePalette.eye
+                    source: SlatePalette.eye
                     sourceSize: Qt.size(32, 32)
                     smooth: true
                     Accessible.ignored: true
@@ -190,9 +190,9 @@ Item {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Strings.tr.rootAccess
-                    color: RayePalette.textSecondary
-                    font.family: RayePalette.family
-                    font.pixelSize: Math.round(12 * RayePalette.textScale)
+                    color: SlatePalette.textSecondary
+                    font.family: SlatePalette.family
+                    font.pixelSize: Math.round(12 * SlatePalette.textScale)
                 }
             }
 
@@ -202,9 +202,9 @@ Item {
                 width: body.inner
                 text: Strings.tr.allowChanges
                 wrapMode: Text.WordWrap
-                color: RayePalette.text
-                font.family: RayePalette.displayFamily
-                font.pixelSize: Math.round(20 * RayePalette.textScale)
+                color: SlatePalette.text
+                font.family: SlatePalette.displayFamily
+                font.pixelSize: Math.round(20 * SlatePalette.textScale)
                 font.weight: Font.DemiBold
                 lineHeight: 1.1
                 Accessible.role: Accessible.Heading
@@ -217,8 +217,8 @@ Item {
             Rectangle {
                 width: body.inner
                 height: appRow.implicitHeight + (root.verified ? 0 : 20)
-                radius: RayePalette.fieldRadius
-                color: root.verified ? "transparent" : RayePalette.warningBand
+                radius: SlatePalette.fieldRadius
+                color: root.verified ? "transparent" : SlatePalette.warningBand
                 border.width: root.verified ? 0 : 1
                 border.color: "#4dffb84d"
 
@@ -245,9 +245,9 @@ Item {
                             width: parent.width
                             text: root.prompt ? root.prompt.appName : ""
                             elide: Text.ElideRight
-                            color: RayePalette.text
-                            font.family: RayePalette.family
-                            font.pixelSize: Math.round(14 * RayePalette.textScale)
+                            color: SlatePalette.text
+                            font.family: SlatePalette.family
+                            font.pixelSize: Math.round(14 * SlatePalette.textScale)
                             font.weight: Font.DemiBold
                         }
                         Text {
@@ -255,16 +255,16 @@ Item {
                             text: root.verified ? Strings.tr.verifiedPublisher.arg(root.prompt.publisher)
                                                 : Strings.tr.unknownPublisher
                             wrapMode: Text.WordWrap
-                            color: root.verified ? RayePalette.textSecondary : RayePalette.warning
-                            font.family: RayePalette.family
-                            font.pixelSize: Math.round(12 * RayePalette.textScale)
+                            color: root.verified ? SlatePalette.textSecondary : SlatePalette.warning
+                            font.family: SlatePalette.family
+                            font.pixelSize: Math.round(12 * SlatePalette.textScale)
                         }
                         Text {
                             width: parent.width
                             text: Strings.tr.fileOrigin
-                            color: RayePalette.textSecondary
-                            font.family: RayePalette.family
-                            font.pixelSize: Math.round(12 * RayePalette.textScale)
+                            color: SlatePalette.textSecondary
+                            font.family: SlatePalette.family
+                            font.pixelSize: Math.round(12 * SlatePalette.textScale)
                         }
                     }
                 }
@@ -296,8 +296,8 @@ Item {
 
                 TextMetrics {
                     id: labelMetrics
-                    font.family: RayePalette.family
-                    font.pixelSize: Math.round(12 * RayePalette.textScale)
+                    font.family: SlatePalette.family
+                    font.pixelSize: Math.round(12 * SlatePalette.textScale)
                     text: [root.t.action, root.t.description, root.t.program, root.t.command]
                           .reduce(function (a, b) { return a.length >= b.length ? a : b })
                 }
@@ -319,10 +319,10 @@ Item {
                         selectByMouse: !label
                         activeFocusOnPress: false
                         wrapMode: TextEdit.Wrap
-                        color: label ? RayePalette.textSecondary : RayePalette.text
-                        selectionColor: RayePalette.accent
-                        font.family: RayePalette.family
-                        font.pixelSize: Math.round(12 * RayePalette.textScale)
+                        color: label ? SlatePalette.textSecondary : SlatePalette.text
+                        selectionColor: SlatePalette.accent
+                        font.family: SlatePalette.family
+                        font.pixelSize: Math.round(12 * SlatePalette.textScale)
                         Accessible.role: Accessible.StaticText
                         Accessible.name: label ? text : row[0] + ": " + text
                     }
@@ -330,7 +330,7 @@ Item {
             }
 
             Item { width: 1; height: 16 }
-            Rectangle { width: body.inner; height: 1; color: "#1ff1f0f4" }
+            Rectangle { width: body.inner; height: 1; color: "#1ff0f1f1" }
             Item { width: 1; height: 16 }
 
             Text {
@@ -339,9 +339,9 @@ Item {
                 bottomPadding: 12
                 text: root.prompt && root.prompt.userIsSelf ? Strings.tr.enterOwnPassword : Strings.tr.enterSudoPassword
                 wrapMode: Text.WordWrap
-                color: RayePalette.text
-                font.family: RayePalette.family
-                font.pixelSize: Math.round(14 * RayePalette.textScale)
+                color: SlatePalette.text
+                font.family: SlatePalette.family
+                font.pixelSize: Math.round(14 * SlatePalette.textScale)
             }
 
             Row {
@@ -355,17 +355,17 @@ Item {
                     spacing: 2
                     Text {
                         text: root.selected ? root.selected.name : ""
-                        color: RayePalette.text
-                        font.family: RayePalette.family
-                        font.pixelSize: Math.round(14 * RayePalette.textScale)
+                        color: SlatePalette.text
+                        font.family: SlatePalette.family
+                        font.pixelSize: Math.round(14 * SlatePalette.textScale)
                         font.weight: Font.DemiBold
                     }
                     Text {
                         visible: root.selected && root.selected.name.toLowerCase() !== root.selected.user.toLowerCase()
                         text: root.selected ? root.selected.user : ""
-                        color: RayePalette.textSecondary
-                        font.family: RayePalette.family
-                        font.pixelSize: Math.round(12 * RayePalette.textScale)
+                        color: SlatePalette.textSecondary
+                        font.family: SlatePalette.family
+                        font.pixelSize: Math.round(12 * SlatePalette.textScale)
                     }
                 }
             }
@@ -402,10 +402,10 @@ Item {
                         }
                         Keys.onReturnPressed: clicked()
                         background: Rectangle {
-                            radius: RayePalette.controlRadius
-                            color: parent.hovered ? RayePalette.hoverFill : "transparent"
-                            border.width: parent.visualFocus ? RayePalette.focusWidth : 0
-                            border.color: RayePalette.focus
+                            radius: SlatePalette.controlRadius
+                            color: parent.hovered ? SlatePalette.hoverFill : "transparent"
+                            border.width: parent.visualFocus ? SlatePalette.focusWidth : 0
+                            border.color: SlatePalette.focus
                         }
                         contentItem: Row {
                             spacing: 12
@@ -418,9 +418,9 @@ Item {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.name
-                                color: RayePalette.text
-                                font.family: RayePalette.family
-                                font.pixelSize: Math.round(14 * RayePalette.textScale)
+                                color: SlatePalette.text
+                                font.family: SlatePalette.family
+                                font.pixelSize: Math.round(14 * SlatePalette.textScale)
                             }
                         }
                     }
@@ -450,9 +450,9 @@ Item {
                 visible: text !== ""
                 text: root.request ? (root.request.wrongPassword ? Strings.tr.wrongPassword : root.request.message) : ""
                 wrapMode: Text.WordWrap
-                color: root.request && root.request.wrongPassword ? RayePalette.error : RayePalette.textSecondary
-                font.family: RayePalette.family
-                font.pixelSize: Math.round(12 * RayePalette.textScale)
+                color: root.request && root.request.wrongPassword ? SlatePalette.error : SlatePalette.textSecondary
+                font.family: SlatePalette.family
+                font.pixelSize: Math.round(12 * SlatePalette.textScale)
                 Accessible.role: Accessible.AlertMessage
                 Accessible.name: text
             }
@@ -463,8 +463,8 @@ Item {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 72
-            radius: RayePalette.flyoutRadius
-            color: "#140d20"
+            radius: SlatePalette.flyoutRadius
+            color: "#101112"
             // square top corners, round bottom ones
             Rectangle {
                 width: parent.width
@@ -474,7 +474,7 @@ Item {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: "#14f1f0f4"
+                color: "#14f0f1f1"
             }
 
             Row {

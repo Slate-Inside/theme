@@ -3,13 +3,13 @@
 # Pictures of the sign-in surfaces (login screen, lock screen, splash,
 # security screen), all in assets/signin/:
 #
-#   face-256.png, face-512.png   the default account picture: a Raye
+#   face-256.png, face-512.png   the default account picture: a Slate
 #                                silhouette on the night gradient, lit by
 #                                the eye's violet glow. Square; the screens
 #                                cut it round.
-#   raye-night-blur-1920.jpg,    the default wallpaper blurred (Gaussian,
-#   raye-night-blur-3840.jpg     sigma 32 px at 1080p) with the sign-in
-#                                tint (#0e0a17 at 62 %) already on it.
+#   slate-night-blur-1920.jpg,    the default wallpaper blurred (Gaussian,
+#   slate-night-blur-3840.jpg     sigma 32 px at 1080p) with the sign-in
+#                                tint (#0c0c0c at 62 %) already on it.
 #                                For screens that cannot blur (software
 #                                rendering): draw it as it is, no tint
 #                                on top.
@@ -37,18 +37,18 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "signin")
-WALLPAPER = os.path.join(ROOT, "wallpaper", "Raye", "contents", "images",
+WALLPAPER = os.path.join(ROOT, "wallpaper", "Slate", "contents", "images",
                          "3840x2160.png")
 
 # the sign-in palette (lock-login spec, section 3.0)
-NIGHT = (0x10, 0x0f, 0x13)
-DEEP = (0x2b, 0x25, 0x3a)
-VIOLET = (0x7b, 0x3c, 0xff)
-GLOW = (0x7b, 0x3c, 0xff)
-TEXT = (0xf1, 0xf0, 0xf4)
-TEXT2 = (0xb5, 0xb3, 0xbc)
+NIGHT = (0x0f, 0x10, 0x10)
+DEEP = (0x28, 0x28, 0x2a)
+VIOLET = (0x66, 0x6b, 0x77)
+GLOW = (0x66, 0x6b, 0x77)
+TEXT = (0xf0, 0xf1, 0xf1)
+TEXT2 = (0xb4, 0xb4, 0xb5)
 ERROR = "#ff7a9a"
-ICON = "#f1f0f4"
+ICON = "#f0f1f1"
 
 SIGNIN_TINT = 0.62          # tint over the picture on the sign-in view
 BLUR_SIGMA_1080 = 32        # Gaussian sigma at 1080 px of height
@@ -123,8 +123,8 @@ def face(size):
     # the eye's glow behind the head and shoulders
     glow = Image.new("RGB", (n, n), (0, 0, 0))
     d = ImageDraw.Draw(glow)
-    d.ellipse((n * 0.12, n * 0.18, n * 0.88, n * 1.05), fill=(60, 26, 128))
-    d.ellipse((n * 0.30, n * 0.12, n * 0.70, n * 0.56), fill=(88, 30, 120))
+    d.ellipse((n * 0.12, n * 0.18, n * 0.88, n * 1.05), fill=(48, 51, 56))
+    d.ellipse((n * 0.30, n * 0.12, n * 0.70, n * 0.56), fill=(56, 59, 65))
     glow = glow.filter(ImageFilter.GaussianBlur(n * 0.11))
     img = ImageChops.add(img, glow)
 
@@ -433,7 +433,7 @@ def pictures():
     source = Image.open(WALLPAPER)
     out = {f"face-{n}.png": (face(n), "PNG") for n in FACE_SIZES}
     for w in BLUR_SIZES:
-        out[f"raye-night-blur-{w}.jpg"] = (blurred_wallpaper(source, w), "JPEG")
+        out[f"slate-night-blur-{w}.jpg"] = (blurred_wallpaper(source, w), "JPEG")
     out["first-login-marker.png"] = (marker(), "PNG")
     return out
 

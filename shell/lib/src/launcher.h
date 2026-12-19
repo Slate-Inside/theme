@@ -1,5 +1,5 @@
 // Starting things from the shell: an app by its desktop id, a URL, a page
-// of Raye Settings, or a global shortcut of another component (the way a
+// of Slate Settings, or a global shortcut of another component (the way a
 // button can do what a key does). Every call returns at once.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -25,7 +25,7 @@ public:
     Q_INVOKABLE bool launch(const QString &desktopId);
     // opens a file, folder or web address with the app that handles it
     Q_INVOKABLE bool openUrl(const QUrl &url);
-    // opens Raye Settings on a page ("system/display"; empty: the home page)
+    // opens Slate Settings on a page ("system/display"; empty: the home page)
     Q_INVOKABLE bool openSettings(const QString &page = QString());
     // runs a global shortcut action, e.g. ("kwin", "Overview")
     Q_INVOKABLE bool invokeShortcut(const QString &component, const QString &name);

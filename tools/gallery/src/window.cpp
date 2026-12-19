@@ -30,7 +30,7 @@ GalleryWindow::GalleryWindow(const GalleryOptions &options, SchemeManager *schem
     , m_schemes(schemes)
     , m_context(context)
 {
-    setWindowTitle(QStringLiteral("Raye gallery"));
+    setWindowTitle(QStringLiteral("Slate gallery"));
     auto *outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
     outer->setSpacing(0);
@@ -63,7 +63,7 @@ void GalleryWindow::buildBar()
     auto *layout = new QHBoxLayout(bar);
     layout->setContentsMargins(barMargin, barMargin / 2, barMargin, barMargin / 2);
 
-    auto *title = new QLabel(QStringLiteral("Raye gallery"));
+    auto *title = new QLabel(QStringLiteral("Slate gallery"));
     QFont f = title->font();
     f.setWeight(QFont::DemiBold);
     title->setFont(f);

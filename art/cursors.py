@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 #
-# Draws the Raye pointers from code and writes both pointer themes:
+# Draws the Slate pointers from code and writes both pointer themes:
 #
-#   cursors/Raye/cursors/<name>             Xcursor files, sizes 24 to 96
-#   cursors/Raye/cursors_scalable/<name>/   SVG pointers for Wayland, with
+#   cursors/Slate/cursors/<name>             Xcursor files, sizes 24 to 96
+#   cursors/Slate/cursors_scalable/<name>/   SVG pointers for Wayland, with
 #                                           their metadata.json
-#   cursors/Raye-Dark/...                   the same with a dark body
+#   cursors/Slate-Dark/...                   the same with a dark body
 #
 #   python3 art/cursors.py
 #   python3 art/cursors.py --sheet out.png   contact sheet of the files
@@ -14,7 +14,7 @@
 # so the package build needs neither; art/test_cursors.py checks it.
 #
 # The folders install next to the icon themes of the same name
-# (/usr/share/icons/Raye, /usr/share/icons/Raye-Dark) and share their
+# (/usr/share/icons/Slate, /usr/share/icons/Slate-Dark) and share their
 # index.theme, the way one theme folder carries icons and pointers.
 #
 # Every drawing is on a 32 unit canvas; at the nominal size 24 one unit
@@ -46,7 +46,7 @@ FRAME_MS = 40
 
 
 def _brand() -> dict:
-    with open(os.path.join(ROOT, "tokens", "raye-tokens.json")) as f:
+    with open(os.path.join(ROOT, "tokens", "slate-tokens.json")) as f:
         return json.load(f)["brand"]
 
 
@@ -65,8 +65,8 @@ class Colours:
 
 
 THEMES = {
-    "Raye": Colours(body="#FFFFFF", outline=INK, body_end="#E9E3F5"),
-    "Raye-Dark": Colours(body="#3A2C55", outline="#FFFFFF", body_end=INK),
+    "Slate": Colours(body="#FFFFFF", outline=INK, body_end="#E5E6E8"),
+    "Slate-Dark": Colours(body="#323336", outline="#FFFFFF", body_end=INK),
 }
 
 
@@ -514,7 +514,7 @@ def svg(name: str, c: Colours, frame: int = 0) -> str:
 # whatever the pointer is (arrow, text beam, hand) it gets the same ring
 # as the progress pointer. Frames and metadata like a scalable cursor;
 # no Xcursor file, nothing asks for it by name.
-RING = "raye-launch-ring"
+RING = "slate-launch-ring"
 RING_AT = (22.4, 22.6, 4.6, 2.3)
 
 
@@ -689,13 +689,13 @@ def write_theme(dest: str, c: Colours, jobs: int = 8) -> None:
 
 def sheet(path: str, sizes: tuple[int, ...] = (24, 36, 48)) -> None:
     """Contact sheet of the written Xcursor files, at 100, 150 and 200 %:
-    each theme on Raye Night and Raye Day, the hotspot marked by a small
+    each theme on Slate Night and Slate Day, the hotspot marked by a small
     red cross under the pointer, first frames only."""
     from PIL import Image, ImageDraw
     names = list(drawings())
     cols = 12
     rows = (len(names) + cols - 1) // cols
-    bands = [(t, bg) for t in THEMES for bg in ("#141318", "#F5F4F7")]
+    bands = [(t, bg) for t in THEMES for bg in ("#131414", "#F4F4F4")]
     cells = [image_px(size) + 16 for size in sizes]
     img = Image.new("RGB", (cols * max(cells), sum(rows * c * len(bands) for c in cells)))
     draw = ImageDraw.Draw(img)

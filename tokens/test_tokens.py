@@ -1,4 +1,4 @@
-# Tests for the Raye design tokens and their generator.
+# Tests for the Slate design tokens and their generator.
 #
 #   python3 -m pytest tokens/
 #
@@ -31,12 +31,12 @@ FORBIDDEN = ("segoe", "fluent", "windows 11", "tahoma")
 # --- colour arithmetic ------------------------------------------------
 
 def test_rgb_round_trip():
-    assert g.rgb("#7B3CFF") == (123, 60, 255)
-    assert g.hexstr((123, 60, 255)) == "#7B3CFF"
-    assert g.hexstr(g.rgb("#0e0a17")) == "#0E0A17"
+    assert g.rgb("#666B77") == (102, 107, 119)
+    assert g.hexstr((102, 107, 119)) == "#666B77"
+    assert g.hexstr(g.rgb("#0c0c0c")) == "#0C0C0C"
 
 
-@pytest.mark.parametrize("bad", ["7B3CFF", "#7B3CF", "#GGGGGG", "", "#7B3CFFFF"])
+@pytest.mark.parametrize("bad", ["7B3CFF", "#7B3CF", "#GGGGGG", "", "#666B77FF"])
 def test_rgb_refuses_anything_else(bad):
     with pytest.raises(ValueError):
         g.rgb(bad)
@@ -53,9 +53,9 @@ def test_luminance_and_contrast_known_values():
     assert g.luminance("#FFFFFF") == pytest.approx(1.0)
     # the widest pair WCAG allows
     assert g.contrast("#000000", "#FFFFFF") == pytest.approx(21.0)
-    assert g.contrast("#7B3CFF", "#7B3CFF") == pytest.approx(1.0)
+    assert g.contrast("#666B77", "#666B77") == pytest.approx(1.0)
     # order does not matter
-    assert g.contrast("#130E1F", "#F3EAFF") == pytest.approx(g.contrast("#F3EAFF", "#130E1F"))
+    assert g.contrast("#101112", "#EDEEEF") == pytest.approx(g.contrast("#EDEEEF", "#101112"))
 
 
 # --- the token file ---------------------------------------------------
@@ -84,7 +84,7 @@ def test_declared_solids_match_the_drawn_colour(mode):
     make the shade jump.
 
     The solids are tuned a touch more violet than a plain white-over-base
-    mix (that is the Raye depth), so the bound is perceptual: same
+    mix (that is the Slate depth), so the bound is perceptual: same
     brightness within 8 %, no channel more than 14 steps away. A wrong
     mode, a typo or a stale value lands far outside."""
     base = TOKENS["color"]["bg.base"][mode]
@@ -165,9 +165,9 @@ def test_the_rule_reproduces_the_hand_tuned_default_accent(mode):
 
 
 @pytest.mark.parametrize("mode", MODES)
-@pytest.mark.parametrize("accent", ["#7B3CFF", "#0078D4", "#107C10", "#C50F1F",
+@pytest.mark.parametrize("accent", ["#666B77", "#0078D4", "#107C10", "#C50F1F",
                                     "#FFB900", "#000000", "#FFFFFF", "#767676",
-                                    "#2D7D9A", "#E3008C", "#808080"])
+                                    "#2D7D9A", "#717683", "#808080"])
 def test_any_accent_the_user_picks_stays_readable(accent, mode):
     d = g.derive_accent(TOKENS, accent, mode)
     base = g.solid(TOKENS, "bg.base", mode)
@@ -181,8 +181,8 @@ def test_any_accent_the_user_picks_stays_readable(accent, mode):
 
 
 @pytest.mark.parametrize("mode", MODES)
-@pytest.mark.parametrize("accent", ["#7B3CFF", "#0078D4", "#107C10", "#C50F1F",
-                                    "#FFB900", "#767676", "#2D7D9A", "#E3008C",
+@pytest.mark.parametrize("accent", ["#666B77", "#0078D4", "#107C10", "#C50F1F",
+                                    "#FFB900", "#767676", "#2D7D9A", "#717683",
                                     "#808080", "#7A7A7A"])
 def test_hover_and_pressed_still_show(accent, mode):
     """Keeping the text readable must not flatten the states."""
@@ -259,7 +259,7 @@ def test_scheme_names_english_and_french(mode):
 
 @pytest.mark.parametrize("mode", MODES)
 def test_title_bar_does_not_change_colour_when_a_window_loses_focus(mode):
-    """Windows keeps the title bar the colour of the window; so does Raye."""
+    """Windows keeps the title bar the colour of the window; so does Slate."""
     wm = parse_ini(scheme(mode))["WM"]
     assert wm["activeBackground"] == wm["inactiveBackground"]
     assert wm["activeBackground"] == g.kde_rgb(g.solid(TOKENS, "bg.base", mode))
@@ -274,7 +274,7 @@ def test_inactive_windows_are_not_dimmed(mode):
 
 def test_the_complementary_group_is_dark_in_both_schemes():
     """Panels, the lock screen and the OSD sit on the night colours even
-    in Raye Day, so their white glyphs stay readable."""
+    in Slate Day, so their white glyphs stay readable."""
     night = parse_ini(scheme("night"))["Colors:Complementary"]
     day = parse_ini(scheme("day"))["Colors:Complementary"]
     assert night == day
@@ -409,13 +409,13 @@ def test_qml_hard_codes_no_colour_outside_the_tokens():
 QML_TOOL = shutil.which("qml6") or "/usr/lib/qt6/bin/qml"
 KDE_PLATFORM_THEME = "/usr/lib/%s/qt6/plugins/platformthemes/KDEPlasmaPlatformTheme6.so" % (
     os.environ.get("DEB_HOST_MULTIARCH") or "x86_64-linux-gnu")
-ACCENTS = ["#7B3CFF", "#0078D4", "#107C10", "#C50F1F", "#FFB900", "#E3008C",
+ACCENTS = ["#666B77", "#0078D4", "#107C10", "#C50F1F", "#FFB900", "#717683",
            "#000000", "#FFFFFF", "#767676", "#2D7D9A", "#808080", "#7A7A7A"]
 USER_ACCENT = "#0078D4"
 
 PROBE = """
 import QtQuick
-import org.raye.ui
+import org.slate.ui
 
 Item {
     Component.onCompleted: {
@@ -482,11 +482,11 @@ Item {
 # what readScheme() is asked: (window background, text, highlight)
 SCHEME_CASES = [
     ("#000000", "#000000", "#000000"),   # plugin not loaded yet: all black
-    ("#F6F3FB", "#1A1028", "#7B3CFF"),   # Raye Day
-    ("#130E1F", "#F3EAFF", USER_ACCENT),  # Raye Night, accent changed
+    ("#F4F4F4", "#141516", "#666B77"),   # Slate Day
+    ("#101112", "#EDEEEF", USER_ACCENT),  # Slate Night, accent changed
     ("#EFEFEF", "#000000", "#308CC6"),   # Qt's own palette: no platform theme
     ("#EFF0F1", "#232629", "#3DAEE9"),   # Plasma's built-in one: no scheme written
-    ("#EFF0F1", "#232629", "#7B3CFF"),   # a light scheme with the Raye accent is one
+    ("#EFF0F1", "#232629", "#666B77"),   # a light scheme with the Slate accent is one
 ]
 
 
@@ -513,10 +513,10 @@ def kdeglobals(scheme, accent=None):
 
 def run_probe(root, scheme, accent=None, globals_text=None, platform_theme=True,
               label=None):
-    module = root / "org" / "raye" / "ui"
+    module = root / "org" / "slate" / "ui"
     module.mkdir(parents=True, exist_ok=True)
-    shutil.copy(os.path.join(g.ROOT, "qml", "org", "raye", "ui", "Tokens.qml"), module)
-    (module / "qmldir").write_text("module org.raye.ui\nsingleton Tokens 1.0 Tokens.qml\n")
+    shutil.copy(os.path.join(g.ROOT, "qml", "org", "slate", "ui", "Tokens.qml"), module)
+    (module / "qmldir").write_text("module org.slate.ui\nsingleton Tokens 1.0 Tokens.qml\n")
     config = root / ("config-%s" % (label or "%s-%s" % (scheme, accent or "default")))
     config.mkdir()
     (config / "kdeglobals").write_text(globals_text if globals_text is not None
@@ -554,17 +554,17 @@ def qml_runs(tmp_path_factory):
     if not os.path.exists(KDE_PLATFORM_THEME):
         missing_tool("Plasma's platform theme (plasma-integration) is not installed")
     root = tmp_path_factory.mktemp("qml")
-    night = kdeglobals("RayeNight")
+    night = kdeglobals("SlateNight")
     return {
-        "night": run_probe(root, "RayeNight"),
-        "day": run_probe(root, "RayeDay"),
-        "accent": run_probe(root, "RayeDay", USER_ACCENT),
+        "night": run_probe(root, "SlateNight"),
+        "day": run_probe(root, "SlateDay"),
+        "accent": run_probe(root, "SlateDay", USER_ACCENT),
         # a login screen or setup program with no colour scheme at all
-        "unthemed": run_probe(root, "RayeNight", platform_theme=False, label="unthemed"),
+        "unthemed": run_probe(root, "SlateNight", platform_theme=False, label="unthemed"),
         # a kdeglobals that only names the scheme gets Plasma's built-in colours
-        "name-only": run_probe(root, "RayeNight", label="name-only",
-                               globals_text="[General]\nColorScheme=RayeNight\n"),
-        "no-animations": run_probe(root, "RayeNight", label="no-animations",
+        "name-only": run_probe(root, "SlateNight", label="name-only",
+                               globals_text="[General]\nColorScheme=SlateNight\n"),
+        "no-animations": run_probe(root, "SlateNight", label="no-animations",
                                    globals_text=night.replace(
                                        "[KDE]\n", "[KDE]\nAnimationDurationFactor=0\n", 1)),
     }
@@ -659,7 +659,7 @@ def test_qml_selection_tints_follow_the_accent(qml_runs):
     assert night["selectionInactive"].upper() == g.solid(TOKENS, "selection.inactive", "night")
 
 
-def test_qml_follows_raye_night(qml_runs):
+def test_qml_follows_slate_night(qml_runs):
     r = qml_runs["night"][0]
     assert r["night"] is True and r["day"] is False
     assert r["defaultAccent"] is True
@@ -669,8 +669,8 @@ def test_qml_follows_raye_night(qml_runs):
     assert r["accentText"].upper() == g.solid(TOKENS, "accent.text", "night")
 
 
-def test_qml_follows_raye_day(qml_runs):
-    """The scheme decides: an app under Raye Day must not paint Night."""
+def test_qml_follows_slate_day(qml_runs):
+    """The scheme decides: an app under Slate Day must not paint Night."""
     r = qml_runs["day"][0]
     assert r["night"] is False and r["day"] is True
     assert r["defaultAccent"] is True
@@ -692,9 +692,9 @@ def test_qml_follows_the_users_accent(qml_runs):
 
 
 @pytest.mark.parametrize("run", ["unthemed", "name-only"])
-def test_qml_paints_raye_night_with_no_colour_scheme(qml_runs, run):
+def test_qml_paints_slate_night_with_no_colour_scheme(qml_runs, run):
     """The login screen, setup and root dialogs may get no scheme at all:
-    they must still look like Raye, never like a blue light desktop."""
+    they must still look like Slate, never like a blue light desktop."""
     r = qml_runs[run][0]
     assert r["night"] is True, r["bgBase"]
     assert r["accent"].upper() == TOKENS["accent_rule"]["default"].upper()
@@ -721,19 +721,19 @@ def test_qml_durations_are_zero_with_animations_off(qml_runs):
 
 
 def test_qml_reads_a_scheme_the_same_way_everywhere(qml_run):
-    black, day, user, qt_own, plasma_own, light_raye = qml_run[0]["schemes"]
+    black, day, user, qt_own, plasma_own, light_slate = qml_run[0]["schemes"]
     # before the platform plugin answers every colour is black: paint
-    # Raye Night with the Raye accent, never a black application
+    # Slate Night with the Slate accent, never a black application
     assert black["night"] is True
     assert black["accent"].upper() == TOKENS["accent_rule"]["default"].upper()
     assert day["night"] is False
-    assert day["accent"].upper() == "#7B3CFF"
+    assert day["accent"].upper() == "#666B77"
     assert user["night"] is True
     assert user["accent"].upper() == USER_ACCENT
     for unthemed in (qt_own, plasma_own):
         assert unthemed["night"] is True
         assert unthemed["accent"].upper() == TOKENS["accent_rule"]["default"].upper()
-    assert light_raye["night"] is False
+    assert light_slate["night"] is False
 
 
 def test_qml_sizes_and_motion_come_from_the_tokens(qml_run):
@@ -762,7 +762,7 @@ def test_qml_selected_row_follows_the_accent(qml_runs):
 
 def test_the_desktop_kdeglobals_matches_the_tokens():
     """config/kdeglobals (the look-and-feel defaults) must carry the lines
-    the token file keeps for it, and, once it names a Raye scheme, the
+    the token file keeps for it, and, once it names a Slate scheme, the
     full colour groups: a kdeglobals that only names the scheme gives
     every program Plasma's built-in light colours."""
     path = os.path.join(g.ROOT, "config", "kdeglobals")
@@ -776,7 +776,7 @@ def test_the_desktop_kdeglobals_matches_the_tokens():
     names = {info["scheme"]: mode for mode, info in TOKENS["modes"].items()}
     scheme_name = ini.get("General", {}).get("ColorScheme")
     if scheme_name not in names:
-        pytest.skip("config/kdeglobals does not use a Raye scheme yet")
+        pytest.skip("config/kdeglobals does not use a Slate scheme yet")
     for section, keys in want.items():
         if section == "about":
             continue
@@ -818,9 +818,9 @@ def test_check_mode_agrees():
 def test_the_qt_style_carries_the_tables_default_shades():
     """The Qt style keeps the default accent's shades as its own constants.
 
-    🚨 nightDefaultHover had drifted to #8B52FF -- the plain 12 % toward
+    🚨 nightDefaultHover had drifted to #727885 -- the plain 12 % toward
     white, which is what the table deliberately does NOT use: it deepens
-    the night hover to #8950FF so white text keeps 4.5:1 on it (#8B52FF
+    the night hover to #707682 so white text keeps 4.5:1 on it (#727885
     leaves 4.42:1). The schemes and Tokens.qml both carried the right
     value; only this copy was wrong, and it is the shade every user who
     never picked an accent sees on a hovered accent button.
@@ -828,7 +828,7 @@ def test_the_qt_style_carries_the_tables_default_shades():
     A constant copied out of the table is a copy that drifts, so it is
     tied back to the table here rather than trusted.
     """
-    path = os.path.join(g.ROOT, "style", "kstyle", "rayetokens.cpp")
+    path = os.path.join(g.ROOT, "style", "kstyle", "slatetokens.cpp")
     with open(path, encoding="utf-8") as f:
         source = f.read()
     for name, token, mode in (("nightDefaultHover", "accent.hover", "night"),

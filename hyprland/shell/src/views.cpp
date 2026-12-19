@@ -38,7 +38,7 @@ Views::Views(QObject *parent)
 QUrl Views::url(const QString &applet, const QString &file) const
 {
     const QString relative = applet + QStringLiteral("/contents/ui/") + file;
-    const QString forced = qEnvironmentVariable("RAYE_PLASMOIDS_DIR");
+    const QString forced = qEnvironmentVariable("SLATE_PLASMOIDS_DIR");
     QString path;
     if (!forced.isEmpty()) {
         path = forced + QLatin1Char('/') + relative;
@@ -46,18 +46,18 @@ QUrl Views::url(const QString &applet, const QString &file) const
             path.clear();
     } else {
         path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("plasma/plasmoids/") + relative);
-        // a compiled applet (org.raye.clock) keeps its QML in its plugin:
-        // raye-hyprland installs a copy of those views here
+        // a compiled applet (org.slate.clock) keeps its QML in its plugin:
+        // slate-hyprland installs a copy of those views here
         if (path.isEmpty())
-            path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/hyprland/views/") + relative);
+            path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("slate/hyprland/views/") + relative);
     }
     return path.isEmpty() ? QUrl() : QUrl::fromLocalFile(path);
 }
 
 QUrl Views::osd(const QString &file) const
 {
-    const QString forced = qEnvironmentVariable("RAYE_SHELL_OSD_DIR");
-    const QString path = forced.isEmpty() ? QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/hyprland/views/osd/") + file)
+    const QString forced = qEnvironmentVariable("SLATE_SHELL_OSD_DIR");
+    const QString path = forced.isEmpty() ? QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("slate/hyprland/views/osd/") + file)
                                           : forced + QLatin1Char('/') + file;
     return !path.isEmpty() && QFileInfo::exists(path) ? QUrl::fromLocalFile(path) : QUrl();
 }
@@ -97,7 +97,7 @@ QVariantMap Views::readBackground(const QString &appletsrc, int screen, const QS
 {
     if (!QFileInfo::exists(appletsrc))
         return {};
-    // the same choice as Raye Settings: desktops only (form factor 0),
+    // the same choice as Slate Settings: desktops only (form factor 0),
     // this screen's, else the first screen's, else the first one
     KConfig file(appletsrc, KConfig::SimpleConfig);
     const KConfigGroup containments = file.group(QStringLiteral("Containments"));

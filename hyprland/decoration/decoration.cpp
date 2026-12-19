@@ -1,16 +1,16 @@
-// Raye title bars for Qt apps on Hyprland, a QtWayland decoration plugin
-// (QT_WAYLAND_DECORATION=raye, set by the Raye Hyprland session).
+// Slate title bars for Qt apps on Hyprland, a QtWayland decoration plugin
+// (QT_WAYLAND_DECORATION=slate, set by the Slate Hyprland session).
 // Hyprland draws no title bars, so Qt draws its own: this one looks like
 // the KWin decoration of the Plasma desktop.
 //
-// Hyprland ignores xdg_toplevel.set_minimized, so Minimize asks the Raye
+// Hyprland ignores xdg_toplevel.set_minimized, so Minimize asks the Slate
 // shell to put the window away, the way the taskbar does.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "titlebar.h"
 
-#include "rayedecorationmetrics.h"
+#include "slatedecorationmetrics.h"
 
 #include <QCoreApplication>
 #include <QDBusConnection>
@@ -37,15 +37,15 @@
 
 #include <cmath>
 
-using namespace Raye;
+using namespace Slate;
 using TitleBar::Part;
 
 namespace QtWaylandClient
 {
-class RayeDecoration : public QWaylandAbstractDecoration
+class SlateDecoration : public QWaylandAbstractDecoration
 {
 public:
-    RayeDecoration()
+    SlateDecoration()
     {
         // the pointer can leave the window straight from a button, and
         // Qt tells the decoration nothing then
@@ -74,7 +74,7 @@ protected:
 
 private:
     // Files draws its own title row (tabs and caption buttons) in its main
-    // window, and KWin's Raye decoration leaves its bar out for it (rayerc):
+    // window, and KWin's Slate decoration leaves its bar out for it (slaterc):
     // so does this one, else Files shows two bars and two sets of buttons.
     // Its dialogs keep the bar.
     bool hidden() const
@@ -87,7 +87,7 @@ private:
     }
     // Hyprland ignores a window's own minimize request: Files' own Minimize
     // button, or an app's menu or key, did nothing. When the app asks Qt for
-    // it, the Raye shell puts the window away as the taskbar does, and the
+    // it, the Slate shell puts the window away as the taskbar does, and the
     // window is back to its normal state for the next time.
     void watchMinimize() const
     {
@@ -105,8 +105,8 @@ private:
     }
     static bool askShellToMinimize(QWindow *w)
     {
-        QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.raye.HyprShell"), QStringLiteral("/Shell"),
-                                                           QStringLiteral("org.raye.HyprShell"), QStringLiteral("Minimize"));
+        QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.slate.HyprShell"), QStringLiteral("/Shell"),
+                                                           QStringLiteral("org.slate.HyprShell"), QStringLiteral("Minimize"));
         call << qlonglong(QCoreApplication::applicationPid()) << w->title();
         return QDBusConnection::sessionBus().send(call);
     }
@@ -131,7 +131,7 @@ private:
     mutable bool m_watching = false;
 };
 
-void RayeDecoration::repaint()
+void SlateDecoration::repaint()
 {
     update();
     // an update request alone draws nothing when the app has nothing new
@@ -148,7 +148,7 @@ void RayeDecoration::repaint()
     }
 }
 
-void RayeDecoration::setHovered(Part part)
+void SlateDecoration::setHovered(Part part)
 {
     if (part != Part::Minimize && part != Part::Maximize && part != Part::Close)
         part = Part::None;
@@ -162,7 +162,7 @@ void RayeDecoration::setHovered(Part part)
     repaint();
 }
 
-void RayeDecoration::act(Part part)
+void SlateDecoration::act(Part part)
 {
     QWindow *w = window();
     switch (part) {
@@ -181,7 +181,7 @@ void RayeDecoration::act(Part part)
     }
 }
 
-bool RayeDecoration::handleMouse(QWaylandInputDevice *inputDevice, const QPointF &local, const QPointF &global,
+bool SlateDecoration::handleMouse(QWaylandInputDevice *inputDevice, const QPointF &local, const QPointF &global,
                                  Qt::MouseButtons b, Qt::KeyboardModifiers mods)
 {
     Q_UNUSED(global)
@@ -234,7 +234,7 @@ bool RayeDecoration::handleMouse(QWaylandInputDevice *inputDevice, const QPointF
     return true;
 }
 
-bool RayeDecoration::handleTouch(QWaylandInputDevice *inputDevice, const QPointF &local, const QPointF &global,
+bool SlateDecoration::handleTouch(QWaylandInputDevice *inputDevice, const QPointF &local, const QPointF &global,
                                  QEventPoint::State state, Qt::KeyboardModifiers mods)
 {
     Q_UNUSED(global)
@@ -251,7 +251,7 @@ bool RayeDecoration::handleTouch(QWaylandInputDevice *inputDevice, const QPointF
     return true;
 }
 
-void RayeDecoration::drawGlyph(QPainter &p, Part part, const QRectF &rect, const QColor &color) const
+void SlateDecoration::drawGlyph(QPainter &p, Part part, const QRectF &rect, const QColor &color) const
 {
     // 10 px monoline glyphs on the device pixel grid, 1 px strokes, as the
     // KWin decoration draws them
@@ -302,7 +302,7 @@ void RayeDecoration::drawGlyph(QPainter &p, Part part, const QRectF &rect, const
     }
 }
 
-void RayeDecoration::paint(QPaintDevice *device)
+void SlateDecoration::paint(QPaintDevice *device)
 {
     if (hidden())
         return;
@@ -349,16 +349,16 @@ void RayeDecoration::paint(QPaintDevice *device)
     }
 }
 
-class RayeDecorationPlugin : public QWaylandDecorationPlugin
+class SlateDecorationPlugin : public QWaylandDecorationPlugin
 {
     Q_OBJECT
-    Q_PLUGIN_METADATA(IID QWaylandDecorationFactoryInterface_iid FILE "raye.json")
+    Q_PLUGIN_METADATA(IID QWaylandDecorationFactoryInterface_iid FILE "slate.json")
 public:
     QWaylandAbstractDecoration *create(const QString &key, const QStringList &params) override
     {
         Q_UNUSED(key)
         Q_UNUSED(params)
-        return new RayeDecoration();
+        return new SlateDecoration();
     }
 };
 }

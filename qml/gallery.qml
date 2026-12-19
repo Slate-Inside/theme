@@ -1,11 +1,11 @@
-// Every org.raye.ui piece in its states, Night and Day, to look at next
+// Every org.slate.ui piece in its states, Night and Day, to look at next
 // to the Windows 11 controls. Not installed.
 //
-//   qml6 -I <build>/qml qml/gallery.qml            (Raye Night)
-//   qml6 -I <build>/qml qml/gallery.qml -- day     (Raye Day)
+//   qml6 -I <build>/qml qml/gallery.qml            (Slate Night)
+//   qml6 -I <build>/qml qml/gallery.qml -- day     (Slate Day)
 import QtQuick
 import QtQuick.Layouts
-import org.raye.ui
+import org.slate.ui
 
 MicaWindow {
     id: win
@@ -15,7 +15,7 @@ MicaWindow {
     width: 1280
     height: 800
     visible: true
-    title: "Raye UI"
+    title: "Slate UI"
 
     Component.onCompleted: Tokens.forceMode = args.indexOf("day") >= 0 ? "day" : "night"
 
@@ -41,7 +41,7 @@ MicaWindow {
             spacing: Tokens.s2
 
             Text {
-                text: "Raye UI"
+                text: "Slate UI"
                 font: Tokens.subtitle
                 color: Tokens.textPrimary
                 bottomPadding: Tokens.s5
@@ -157,7 +157,7 @@ MicaWindow {
                         Layout.fillWidth: true
                         icon.name: "preferences-desktop-theme"
                         title: "Dark mode"
-                        description: "Raye Night for apps and the desktop"
+                        description: "Slate Night for apps and the desktop"
                         Switch { checked: true }
                     }
                     SettingsCard {
@@ -188,7 +188,7 @@ MicaWindow {
                     InfoBar {
                         Layout.fillWidth: true
                         title: "Information"
-                        message: "Raye checks for updates once a day."
+                        message: "Slate checks for updates once a day."
                     }
                     InfoBar {
                         Layout.fillWidth: true

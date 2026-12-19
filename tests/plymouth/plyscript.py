@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Runs raye.script the way plymouth's script plugin does, on fake screens.
+"""Runs slate.script the way plymouth's script plugin does, on fake screens.
 
 plymouthd needs root and its own mounts to draw, so the package build
 cannot start it. This reads the same script, with the subset of the

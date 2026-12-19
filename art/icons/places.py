@@ -1,4 +1,4 @@
-# Places and devices of the Raye icon theme (theming 3.8, list 1): the
+# Places and devices of the Slate icon theme (theming 3.8, list 1): the
 # folders and the drives Files shows in its side bar and in This PC.
 # The places are drawn by hand (art/icons/drawn, see drawn.py); the
 # devices are drawn by lib.py, see there for how a drawing works.
@@ -9,14 +9,14 @@ from lib import (GLOW, GRAPHITE, INK, METAL, VIOLET, IconSet, Svg, circle,
                  half, poly, rrect)
 
 # a screen showing the default wallpaper: graphite, one violet corner
-SCREEN = ("#2C2B31", "#1B1A20", "#4B2FA0")
+SCREEN = ("#2B2C2C", "#1A1B1B", "#43464D")
 
 
 # ------------------------------------------------------------- devices
 
 def _graphite(s: Svg, d: str, x0: float, y0: float, x1: float, y1: float) -> None:
-    """A graphite body with a light rim along its top: readable on Raye
-    Night as well as on Raye Day."""
+    """A graphite body with a light rim along its top: readable on Slate
+    Night as well as on Slate Day."""
     n = s.n
     if n >= 32:
         s.shadow(d, n / 40, 0.35, blur=n / 48)
@@ -41,7 +41,7 @@ def computer(n: int) -> Svg:
     stand_w = round(n * 0.18)
     s.path(poly((n / 2 - stand_w / 2, scr_b), (n / 2 + stand_w / 2, scr_b),
                 (n / 2 + stand_w / 2 + 1, n - round(n * 0.16)), (n / 2 - stand_w / 2 - 1, n - round(n * 0.16))),
-           fill=s.linear(0, scr_b, 0, n, ("#4F4D56", "#323137")))
+           fill=s.linear(0, scr_b, 0, n, ("#4E4E4F", "#313232")))
     base = rrect(round(n * 0.27), n - round(n * 0.16), n - 2 * round(n * 0.27),
                  max(1, round(n * 0.07)), max(0.5, n / 40))
     _graphite(s, base, 0, n - round(n * 0.16), n, n)
@@ -73,9 +73,9 @@ def harddisk(n: int, mark: str | None = None) -> Svg:
         y = half(top + (bot - top) * 0.42)
         s.path(f"M{x0 + n * 0.1} {y}H{x1 - n * 0.1}", stroke="#000000", width=1, opacity=0.35)
     if mark == "eye":
-        # the system drive carries the Raye logo
+        # the system drive carries the Slate logo
         cx, cy, r = x0 + (bot - top) * 0.55, bot - (bot - top) * 0.32, (bot - top) * 0.3
-        s.path(mark_path(cx, cy, r * 2), fill=s.linear(cx - r, cy - r, cx + r, cy + r, ("#7FA0FF", GLOW)))
+        s.path(mark_path(cx, cy, r * 2), fill=s.linear(cx - r, cy - r, cx + r, cy + r, ("#C4C6CC", "#7C7F87")))
     return s
 
 
@@ -90,7 +90,7 @@ def solidstate(n: int) -> Svg:
         for i in range(3):
             x = m + round(n * 0.1) + i * (cw + max(1, round(n * 0.05)))
             s.path(rrect(x, top + (bot - top - ch) / 2, cw, ch, max(0.5, n / 48)),
-                   fill="#232326", stroke="#FFFFFF", width=1 if n < 48 else 1.5, opacity=0.6)
+                   fill="#232323", stroke="#FFFFFF", width=1 if n < 48 else 1.5, opacity=0.6)
     h = max(1, round(n * 0.06))
     _light(s, n - m - round(n * 0.2), bot - h - max(1, round(n * 0.08)), round(n * 0.12), h)
     return s
@@ -106,10 +106,10 @@ def usb(n: int) -> Svg:
     sub = Svg(n)
     sub.defs = s.defs
     sub._ids = 100
-    sub.path(plug, fill=sub.linear(0, 0, n, 0, METAL), stroke="#918F9A", width=1)
+    sub.path(plug, fill=sub.linear(0, 0, n, 0, METAL), stroke="#909091", width=1)
     if n >= 22:
-        sub.path(rrect(n * 0.5 - w * 0.2, n * 0.13, w * 0.12, n * 0.07, 0.3), fill="#716F7B")
-        sub.path(rrect(n * 0.5 + w * 0.08, n * 0.13, w * 0.12, n * 0.07, 0.3), fill="#716F7B")
+        sub.path(rrect(n * 0.5 - w * 0.2, n * 0.13, w * 0.12, n * 0.07, 0.3), fill="#707071")
+        sub.path(rrect(n * 0.5 + w * 0.08, n * 0.13, w * 0.12, n * 0.07, 0.3), fill="#707071")
     sub.path(body, fill=sub.linear(0, n * 0.3, 0, n, GRAPHITE))
     sub.path(body, stroke="#FFFFFF", width=1, opacity=0.25)
     sub.path(rrect(n * 0.5 - w * 0.22, n * 0.78, w * 0.44, max(1, n * 0.05), n * 0.025),
@@ -124,14 +124,14 @@ def optical(n: int) -> Svg:
     d = circle(c, c, r)
     if n >= 32:
         s.shadow(d, n / 40, 0.3, blur=n / 48)
-    s.path(d, fill=s.radial(c * 0.8, c * 0.7, r * 1.4, ("#FFFFFF", "#E7E6EB", "#C5C4C9")))
-    s.path(d, stroke="#95939E", width=1)
+    s.path(d, fill=s.radial(c * 0.8, c * 0.7, r * 1.4, ("#FFFFFF", "#E6E7E7", "#C4C5C5")))
+    s.path(d, stroke="#949495", width=1)
     if n >= 22:
         s.path(f"M{c - r * 0.75} {c - r * 0.3}A{r * 0.8} {r * 0.8} 0 0 1 {c - r * 0.3} {c - r * 0.75}",
                stroke=GLOW, width=max(1, n / 24), opacity=0.5)
         s.path(f"M{c + r * 0.75} {c + r * 0.3}A{r * 0.8} {r * 0.8} 0 0 1 {c + r * 0.3} {c + r * 0.75}",
                stroke="#36C5F0", width=max(1, n / 24), opacity=0.45)
-    s.path(circle(c, c, r * 0.3), fill="#DCDBE1", stroke="#95939E", width=1)
+    s.path(circle(c, c, r * 0.3), fill="#DBDCDC", stroke="#949495", width=1)
     s.path(circle(c, c, max(1, r * 0.12)), fill=INK, opacity=0.8)
     return s
 
@@ -173,8 +173,8 @@ def phone(n: int) -> Svg:
 
 ICONS = IconSet(
     icons={
-        "places": {name: drawn.drawing("Raye", "places", name)
-                   for name in drawn.names("Raye", "places")},
+        "places": {name: drawn.drawing("Slate", "places", name)
+                   for name in drawn.names("Slate", "places")},
         "devices": {
             "computer": computer,
             "drive-harddisk": harddisk,
@@ -186,8 +186,8 @@ ICONS = IconSet(
             "phone": phone,
         },
     },
-    dark={"places": {name: drawn.drawing("Raye-Dark", "places", name)
-                     for name in drawn.names("Raye-Dark", "places")}},
+    dark={"places": {name: drawn.drawing("Slate-Dark", "places", name)
+                     for name in drawn.names("Slate-Dark", "places")}},
     aliases={
         "places": {
             "folder-home": "user-home",

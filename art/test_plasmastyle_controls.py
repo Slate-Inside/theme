@@ -108,7 +108,7 @@ NOT_HERE = {"widgets/background.svg", "widgets/panel-background.svg", "widgets/t
 
 def ids(text):
     return [n for n in re.findall(r'\bid="([^"]+)"', text)
-            if n != "current-color-scheme" and not n.startswith("raye-gradient-")]
+            if n != "current-color-scheme" and not n.startswith("slate-gradient-")]
 
 
 def boxes(text):
@@ -157,7 +157,7 @@ def test_plasma_names_and_nothing_else(path):
 @pytest.mark.parametrize("path", sorted(FILES))
 def test_colours_come_from_the_scheme(path):
     """Fills and strokes are scheme classes; fixed colours only where a
-    colour cannot follow the scheme: shadows (black), the Raye glow and the
+    colour cannot follow the scheme: shadows (black), the Slate glow and the
     sticky notes."""
     allowed = {"#000000", "#000", "#ff00ff", pc.GLOW} | set(pc.NOTES.values())
     text = FILES[path]
@@ -228,7 +228,7 @@ def test_clock_hands_turn_about_the_face_centre():
         assert b[hand][1] == face[1]
 
 
-def test_eye_is_raye_s():
+def test_eye_is_slate_s():
     assert "image/png;base64," in FILES["widgets/branding.svg"]
 
 

@@ -1,5 +1,5 @@
-# The login script that gets GTK and Flatpak apps the Raye look
-# (config/plasma-workspace/env/raye-apps-look.sh), the Flatpak overrides
+# The login script that gets GTK and Flatpak apps the Slate look
+# (config/plasma-workspace/env/slate-apps-look.sh), the Flatpak overrides
 # and the file dialog defaults.
 #   python3 -m pytest -q -p no:cacheprovider tests/apps/
 
@@ -15,8 +15,8 @@ import tempfile
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SCRIPT = os.path.join(ROOT, "config", "plasma-workspace", "env", "raye-apps-look.sh")
-FONTS = os.path.join(ROOT, "config", "fonts", "50-raye-fonts.conf")
+SCRIPT = os.path.join(ROOT, "config", "plasma-workspace", "env", "slate-apps-look.sh")
+FONTS = os.path.join(ROOT, "config", "fonts", "50-slate-fonts.conf")
 OVERRIDES = os.path.join(ROOT, "config", "flatpak", "overrides")
 
 
@@ -27,7 +27,7 @@ def login(home, fonts=FONTS, as_user=None, check=True, script=None,
     as_user is a pwd entry: the script then runs as that user, which is
     the only way a mode-0500 folder means anything to a root test run."""
     env = {"HOME": str(home), "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-           "RAYE_FONTS_CONF": str(fonts)}
+           "SLATE_FONTS_CONF": str(fonts)}
     extra = {}
     if as_user is not None:
         extra = dict(user=as_user.pw_uid, group=as_user.pw_gid, extra_groups=[])
@@ -118,7 +118,7 @@ def test_prints_and_exports_nothing(tmp_path):
     names = {line.split("=", 1)[0] for line in out.stdout.splitlines() if "=" in line}
     assert not {"cfg", "dir", "ini", "v", "fonts", "mine"} & names
     # the function is gone once sourced
-    check = subprocess.run(["sh", "-c", '. "$1"; command -v raye_apps_look', "sh", SCRIPT],
+    check = subprocess.run(["sh", "-c", '. "$1"; command -v slate_apps_look', "sh", SCRIPT],
                            env={"HOME": str(tmp_path), "PATH": "/usr/bin:/bin"},
                            capture_output=True, text=True)
     assert check.stdout == ""
@@ -126,7 +126,7 @@ def test_prints_and_exports_nothing(tmp_path):
 
 def test_font_rules_reach_flatpak_apps(tmp_path):
     login(tmp_path)
-    mine = tmp_path / ".config" / "fontconfig" / "conf.d" / "50-raye-fonts.conf"
+    mine = tmp_path / ".config" / "fontconfig" / "conf.d" / "50-slate-fonts.conf"
     assert mine.read_bytes() == open(FONTS, "rb").read()
 
 
@@ -135,7 +135,7 @@ def test_font_rules_follow_an_update(tmp_path):
     newer = tmp_path / "new.conf"
     newer.write_text(open(FONTS).read().replace("Cascadia Mono", "Inter"))
     login(tmp_path, fonts=newer)
-    mine = tmp_path / ".config" / "fontconfig" / "conf.d" / "50-raye-fonts.conf"
+    mine = tmp_path / ".config" / "fontconfig" / "conf.d" / "50-slate-fonts.conf"
     assert mine.read_text() == newer.read_text()
 
 
@@ -163,7 +163,7 @@ def test_a_read_only_home_does_not_stop_the_session():
                         " 'nobody' to borrow, so a read-only folder cannot be"
                         " made read-only here")
         # NOT "stderr is empty": the script ends with
-        # `raye_apps_look >/dev/null 2>&1`, so stderr is empty whatever
+        # `slate_apps_look >/dev/null 2>&1`, so stderr is empty whatever
         # happens and that assertion could never fail. It was the one this
         # test used to make, and the "running as root" skip meant nobody
         # ever saw that it proved nothing.
@@ -198,7 +198,7 @@ def flatpak_options():
 
 
 def test_overrides_pass_the_stores_filter():
-    # the same checks as raye-store.postinst: only --filesystem= and
+    # the same checks as slate-store.postinst: only --filesystem= and
     # --env=, and only plain characters
     for option in flatpak_options():
         assert option.startswith(("--filesystem=", "--env="))
@@ -229,10 +229,10 @@ def test_file_dialog_places_are_small():
 
 
 def test_everything_here_is_installed():
-    with open(os.path.join(ROOT, "debian", "raye-theme.install"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "debian", "slate-theme.install"), encoding="utf-8") as f:
         text = f.read()
-    for path in ("config/plasma-workspace/env/raye-apps-look.sh",
+    for path in ("config/plasma-workspace/env/slate-apps-look.sh",
                  "config/flatpak/overrides",
-                 "colors/editor/RayeNight.theme",
-                 "colors/editor/RayeDay.theme"):
+                 "colors/editor/SlateNight.theme",
+                 "colors/editor/SlateDay.theme"):
         assert re.search(r"^%s " % re.escape(path), text, re.M), path

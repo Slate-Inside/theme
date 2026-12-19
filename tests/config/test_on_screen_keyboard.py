@@ -9,7 +9,7 @@ Desktop: KWin only lets the keyboard come up after touch or pen input,
 unless KWIN_IM_SHOW_ALWAYS is set. It only matters once Settings has
 turned the keyboard on (kwinrc [Wayland] InputMethod).
 
-Taskbar: the Raye keyboard button, the one way to open it with a mouse.
+Taskbar: the Slate keyboard button, the one way to open it with a mouse.
 """
 import configparser
 import json
@@ -17,10 +17,10 @@ import unittest
 from pathlib import Path
 
 TOP = Path(__file__).resolve().parents[2]
-INSTALL = (TOP / "debian/raye-theme.install").read_text()
-SHELL_INSTALL = (TOP / "debian/raye-shell.install").read_text()
-KWIN_DROPIN = TOP / "config/systemd/user/plasma-kwin_wayland.service.d/raye-on-screen-keyboard.conf"
-BUTTON = TOP / "shell/plasmoids/org.raye.touchkeyboard"
+INSTALL = (TOP / "debian/slate-theme.install").read_text()
+SHELL_INSTALL = (TOP / "debian/slate-shell.install").read_text()
+KWIN_DROPIN = TOP / "config/systemd/user/plasma-kwin_wayland.service.d/slate-on-screen-keyboard.conf"
+BUTTON = TOP / "shell/plasmoids/org.slate.touchkeyboard"
 
 
 def read(path):
@@ -32,7 +32,7 @@ def read(path):
 
 class SignIn(unittest.TestCase):
     def test_greeter_types_with_the_on_screen_keys(self):
-        env = read(TOP / "config/sddm-raye.conf")["General"]["GreeterEnvironment"].split(",")
+        env = read(TOP / "config/sddm-slate.conf")["General"]["GreeterEnvironment"].split(",")
         self.assertIn("QT_IM_MODULE=qtvirtualkeyboard", env)
 
 
@@ -48,7 +48,7 @@ class Desktop(unittest.TestCase):
 class TaskbarButton(unittest.TestCase):
     def test_is_a_tray_item(self):
         meta = json.loads((BUTTON / "metadata.json").read_text())
-        self.assertEqual(meta["KPlugin"]["Id"], "org.raye.touchkeyboard")
+        self.assertEqual(meta["KPlugin"]["Id"], "org.slate.touchkeyboard")
         self.assertEqual(meta["X-Plasma-NotificationArea"], "true")
         self.assertTrue((BUTTON / "contents/ui/main.qml").is_file())
 
@@ -58,7 +58,7 @@ class TaskbarButton(unittest.TestCase):
         self.assertIn("active = false", qml)
 
     def test_is_installed(self):
-        self.assertIn("usr/share/plasma/plasmoids/org.raye.*", SHELL_INSTALL)
+        self.assertIn("usr/share/plasma/plasmoids/org.slate.*", SHELL_INSTALL)
 
 
 if __name__ == "__main__":

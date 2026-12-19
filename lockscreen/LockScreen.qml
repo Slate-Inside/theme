@@ -1,10 +1,10 @@
-// The Raye lock screen: the main file the screen locker's greeter loads
+// The Slate lock screen: the main file the screen locker's greeter loads
 // from the desktop shell package. Installed in place of the stock file
 // (which is kept beside it under another name).
 //
 // The root keeps the names the greeter looks for (the properties it
 // writes and the signals it connects); everything else comes from the
-// org.raye.signin module and the files next to this one, never from the
+// org.slate.signin module and the files next to this one, never from the
 // stock lock screen files, so their updates cannot break this one. If
 // this file ever fails to load, the greeter shows its own plain lock
 // screen: the session stays locked.
@@ -12,7 +12,7 @@
 // Context the greeter gives: authenticator, config, wallpaper,
 // kscreenlocker_userName, kscreenlocker_userImage.
 import QtQuick
-import org.raye.signin
+import org.slate.signin
 import "screens.js" as Screens
 
 Item {
@@ -65,7 +65,7 @@ Item {
     onClearPassword: ui.clearPassword()
 
     // the wallpaper plugin's own item sits under everything and is fully
-    // covered by the Raye picture: do not draw it
+    // covered by the Slate picture: do not draw it
     function hideWallpaperItem() {
         if (wallpaperItem && wallpaperItem.visible !== undefined)
             wallpaperItem.visible = false

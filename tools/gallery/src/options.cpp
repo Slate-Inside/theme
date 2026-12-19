@@ -177,15 +177,15 @@ QStringList relaunchArguments(const GalleryOptions &o, double scale)
 QString galleryUsage()
 {
     return QStringLiteral(
-        "Usage: raye-gallery [options]\n"
+        "Usage: slate-gallery [options]\n"
         "Every control and state, drawn by the style in use, for side by side checks.\n"
         "\n"
         "  --scheme night|day   colour scheme (default night)\n"
         "  --scale N            display scale, 0.5 to 3, also 125% (default: environment)\n"
         "  --page ID            page to open (see --list-pages)\n"
         "  --size WxH           window size (default: the whole screen)\n"
-        "  --style NAME         widget style (default Raye, else Breeze, else Fusion)\n"
-        "  --colors-dir DIR     folder with RayeNight.colors and RayeDay.colors\n"
+        "  --style NAME         widget style (default Slate, else Breeze, else Fusion)\n"
+        "  --colors-dir DIR     folder with SlateNight.colors and SlateDay.colors\n"
         "  --qml-import DIR     extra QML import folder (default: the repo's qml/)\n"
         "  --shoot FILE.png     capture the screen once the page has settled, then quit\n"
         "  --list-pages         print the page ids and quit\n");

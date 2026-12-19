@@ -20,7 +20,7 @@ NEUTRAL = [
     "text.primary", "text.secondary", "text.tertiary", "text.disabled",
     "focus.outer", "acrylic.tint", "acrylic.taskbar",
 ]
-# max - min of the RGB channels, out of 255; #130E1F was 17
+# max - min of the RGB channels, out of 255; #101112 was 17
 MAX_CHROMA = 12
 
 

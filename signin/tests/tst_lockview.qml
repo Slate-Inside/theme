@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "Setup.js" as Setup
 
 TestCase {
@@ -13,7 +13,7 @@ TestCase {
     visible: true
 
     function initTestCase() {
-        Setup.assets(RayePalette)
+        Setup.assets(SlatePalette)
         Strings.lang = "en"
     }
 
@@ -55,8 +55,8 @@ TestCase {
         amText: "am", pmText: "pm"
     })
 
-    FontMetrics { id: clockInk; font.family: RayePalette.displayFamily; font.weight: Font.DemiBold; font.pixelSize: 128 }
-    FontMetrics { id: dateInk; font.family: RayePalette.displayFamily; font.weight: Font.DemiBold; font.pixelSize: 20 }
+    FontMetrics { id: clockInk; font.family: SlatePalette.displayFamily; font.weight: Font.DemiBold; font.pixelSize: 128 }
+    FontMetrics { id: dateInk; font.family: SlatePalette.displayFamily; font.weight: Font.DemiBold; font.pixelSize: 20 }
 
     function inkGap(v) {
         var clock = findChild(v, "clock"), date = findChild(v, "date")

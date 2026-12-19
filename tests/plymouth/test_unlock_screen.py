@@ -11,8 +11,8 @@ pytest.importorskip("PIL")
 from plyscript import Plymouth  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-THEME = REPO / "plymouth" / "raye"
-HOOK = REPO / "initramfs" / "raye-plymouth"
+THEME = REPO / "plymouth" / "slate"
+HOOK = REPO / "initramfs" / "slate-plymouth"
 FPS = 60
 ASK = "Please unlock disk sda3_crypt:"
 F2 = "\x1b[[B"
@@ -22,9 +22,9 @@ def render(tmp_path_factory, lang):
     root = tmp_path_factory.mktemp("root")
     themes = root / "usr/share/plymouth/themes"
     themes.mkdir(parents=True)
-    (themes / "raye").symlink_to(THEME)
+    (themes / "slate").symlink_to(THEME)
     r = subprocess.run(["sh", str(HOOK), "render", lang, ""],
-                       env={"PATH": "/usr/bin:/bin", "RAYE_PLYMOUTH_ROOT": str(root)},
+                       env={"PATH": "/usr/bin:/bin", "SLATE_PLYMOUTH_ROOT": str(root)},
                        capture_output=True, text=True, check=True)
     return r.stdout
 
@@ -81,7 +81,7 @@ def test_tries_start_over_when_the_disk_opens(script):
     p = screen(script)
     wrong_once(p)
     wrong_once(p)
-    p.message("raye:disk-open")
+    p.message("slate:disk-open")
     p.frames(FPS)
     assert p.globals["tries"] == 0
 

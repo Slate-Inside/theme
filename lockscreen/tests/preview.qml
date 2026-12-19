@@ -1,4 +1,4 @@
-// The Raye lock screen with stand-ins for the greeter and the session, to
+// The Slate lock screen with stand-ins for the greeter and the session, to
 // look at every state without locking anything.
 //
 //   qml6 -I <repo>/signin preview.qml -- --view <name> [--lang fr]
@@ -7,10 +7,10 @@
 // Views: lock (media playing, battery), signin (caps lock, fingerprint
 // line, switch user, power), wrong, power (flyout open), passwordless,
 // layouts (two keyboard layouts), retry (finger not recognised),
-// updates (power flyout with Raye Update's rows).
+// updates (power flyout with Slate Update's rows).
 import QtQuick
 import QtQuick.Window
-import org.raye.signin
+import org.slate.signin
 import ".."
 
 Window {
@@ -33,15 +33,15 @@ Window {
     width: Screen.width
     height: Screen.height
     color: "#000000"
-    title: "Raye lock screen preview"
+    title: "Slate lock screen preview"
 
     Component.onCompleted: {
-        RayePalette.assets = Qt.resolvedUrl("../../assets/signin/")
-        RayePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Raye/contents/images/")
-        RayePalette.eye = Qt.resolvedUrl("../../assets/logo/raye-eye.png")
+        SlatePalette.assets = Qt.resolvedUrl("../../assets/signin/")
+        SlatePalette.wallpaperDir = Qt.resolvedUrl("../../wallpaper/Slate/contents/images/")
+        SlatePalette.eye = Qt.resolvedUrl("../../assets/logo/slate-eye.png")
         Strings.lang = arg("--lang", "")
-        RayePalette.highContrast = flag("--contrast")
-        RayePalette.largerText = flag("--larger")
+        SlatePalette.highContrast = flag("--contrast")
+        SlatePalette.largerText = flag("--larger")
         Motion.reducedMotion = true
         ready = true
         stage.start()

@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Description": "Modify the appearance of window decorations",
+        "Description[fr]": "Modifier l'apparence des décorations de fenêtres",
+        "Icon": "preferences-system-windows",
+        "Name": "Slate Window Decoration",
+        "Name[fr]": "Décoration de fenêtre pour Slate",
+        "ServiceTypes": [
+            "KCModule"
+        ]
+    },
+    "X-KDE-Keywords": "slate,decoration",
+    "X-KDE-Keywords[fr]": "slate, décoration",
+    "X-KDE-ParentApp": "kcontrol",
+    "X-KDE-Weight": 60
+}

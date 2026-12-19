@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Description": "Modify the appearance of widgets",
+        "Description[fr]": "Modifier l'apparence des composants graphiques",
+        "Icon": "preferences-desktop-theme",
+        "Name": "Slate Widget Style",
+        "Name[fr]": "Style des composants graphiques de Slate",
+        "ServiceTypes": [
+            "KCModule"
+        ]
+    },
+    "X-KDE-Keywords": "slate,widget,style",
+    "X-KDE-Keywords[fr]": "slate, composant graphique, style",
+    "X-KDE-ParentApp": "kcontrol",
+    "X-KDE-Weight": 50
+}

@@ -1,0 +1,69 @@
+#!/bin/sh
+# The Slate look. Lines with "? " name parts that land later (see
+# debian/install-built); the others must be in the tree.
+exec debian/install-built <<'LIST'
+lookandfeel/org.slate.night.desktop usr/share/plasma/look-and-feel
+? lookandfeel/org.slate.day.desktop usr/share/plasma/look-and-feel
+wallpaper/Slate usr/share/wallpapers
+wallpaper/Slate-Strata usr/share/wallpapers
+wallpaper/Slate-Ridge usr/share/wallpapers
+wallpaper/Slate-Paper usr/share/wallpapers
+wallpaper/Slate-Dune usr/share/wallpapers
+wallpaper/Slate-Lumen usr/share/wallpapers
+wallpaper/Slate-Voxel usr/share/wallpapers
+wallpaper-animated/org.slate.animated usr/share/plasma/wallpapers
+wallpaper-animated/motion usr/share/slate/wallpapers
+assets/logo/slate-eye.png usr/share/pixmaps
+assets/logo/slate-logo.png usr/share/slate
+assets/logo/slate-logo-night.png usr/share/slate
+assets/signin usr/share/slate
+config/kdeglobals etc/xdg
+config/kded5rc etc/xdg
+config/kconf_update/slate-accent-repair.upd usr/share/kconf_update
+config/kconf_update/slate-accent-repair.sh usr/share/kconf_update
+tokens/accent.py usr/share/slate/tokens
+tokens/generate.py usr/share/slate/tokens
+tokens/slate-tokens.json usr/share/slate/tokens
+config/ksplashrc etc/xdg
+config/kscreenlockerrc etc/xdg
+config/powerdevilrc etc/xdg
+config/kcm-about-distrorc etc/xdg
+? config/kwinrc etc/xdg
+config/kwinrulesrc etc/xdg
+config/ksmserverrc etc/xdg
+config/kcminputrc etc/xdg
+config/klaunchrc etc/xdg
+? config/gtk-3.0 etc/xdg
+? config/gtk-4.0 etc/xdg
+? config/fonts/50-slate-fonts.conf etc/fonts/conf.d
+config/plasma-workspace/env/slate-apps-look.sh etc/xdg/plasma-workspace/env
+session/slate-first-login.sh etc/xdg/plasma-workspace/env
+session/standard/00-slate-desktop-profile.sh etc/xdg/plasma-workspace/env
+session/standard/slate-desktop-profile usr/libexec
+config/flatpak/overrides usr/share/slate-store/flatpak
+config/mime/slate-documents.xml usr/share/mime/packages
+colors/editor/SlateNight.theme usr/share/org.kde.syntax-highlighting/themes
+colors/editor/SlateDay.theme usr/share/org.kde.syntax-highlighting/themes
+? kwin/effects/slate_popups usr/share/kwin-wayland/effects
+? kwin/effects/slate_maximize usr/share/kwin-wayland/effects
+? kwin/effects/slate_windows usr/share/kwin-wayland/effects
+sddm/breeze/theme.conf.user usr/share/sddm/themes/breeze
+config/sddm-slate.conf etc/sddm.conf.d
+config/kglobalshortcutsrc usr/share/slate
+config/slate-shortcut-defaults usr/libexec
+config/systemd/user/plasma-kglobalaccel.service.d usr/lib/systemd/user
+config/systemd/user/plasma-kwin_wayland.service.d usr/lib/systemd/user
+fetch/slate.txt usr/share/slate/fetch
+fetch/config.jsonc etc/xdg/fastfetch
+colors/SlateNight.colors usr/share/color-schemes
+colors/SlateDay.colors usr/share/color-schemes
+konsole/SlateNight.colorscheme usr/share/konsole
+konsole/SlateDay.colorscheme usr/share/konsole
+konsole/Slate.profile usr/share/konsole
+konsole/konsolerc etc/xdg
+desktoptheme/slate usr/share/plasma/desktoptheme
+config/plasmarc etc/xdg
+config/plasmaparc etc/xdg
+session/slate-tray-defaults usr/libexec
+session/slate-tray-defaults.desktop etc/xdg/autostart
+LIST

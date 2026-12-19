@@ -1,7 +1,7 @@
-# raye-taskbar-sync.service: a user unit for people's sessions only.
+# slate-taskbar-sync.service: a user unit for people's sessions only.
 #
 # The sign-in screen runs KWin as the sddm user, KWin loads the
-# org.raye.taskbarsync script there too, and that script starts this
+# org.slate.taskbarsync script there too, and that script starts this
 # service: in the greeter's own user manager, where Plasma never comes.
 # Measured on 1.0 Beta 2 (VM 130, 2026-11-20): the unit failed at every
 # boot ("Plasma did not start"). It now does not start for system users.
@@ -13,7 +13,7 @@ import subprocess
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UNIT = os.path.join(HERE, "..", "raye-taskbar-sync.service")
+UNIT = os.path.join(HERE, "..", "slate-taskbar-sync.service")
 
 
 def unit_section(text, name):

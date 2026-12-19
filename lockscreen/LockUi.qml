@@ -1,4 +1,4 @@
-// Everything the Raye lock screen draws, fed by plain properties so it can
+// Everything the Slate lock screen draws, fed by plain properties so it can
 // be tested without a greeter. LockScreen.qml (the greeter's main file)
 // passes the greeter's objects in.
 //
@@ -26,7 +26,7 @@
 //                      greeter must quit now
 // Do:  clearPassword()
 import QtQuick
-import org.raye.signin
+import org.slate.signin
 import "hints.js" as Hints
 
 FocusScope {
@@ -69,7 +69,7 @@ FocusScope {
     readonly property int _types: authenticator && authenticator.authenticatorTypes !== undefined
                                   ? authenticator.authenticatorTypes : 0
     readonly property string _lang: Strings.language
-    // Raye Update was asked to arm and has not answered yet
+    // Slate Update was asked to arm and has not answered yet
     property bool arming: false
     property string _armThen: ""
     // what PAM is told goes through the driver
@@ -90,7 +90,7 @@ FocusScope {
     readonly property string _wanted: Hints.lockPicture(wallpaperImage)
     readonly property url picture: _wanted !== "" && probe.status === Image.Ready
                                    ? _wanted
-                                   : RayePalette.defaultPicture(height * Screen.devicePixelRatio)
+                                   : SlatePalette.defaultPicture(height * Screen.devicePixelRatio)
 
     // tells whether the chosen picture loads, before it is used
     Image {
@@ -194,7 +194,7 @@ FocusScope {
             shared.focusRequested()
     }
 
-    // Raye Update arms its set, then restarts the session itself
+    // Slate Update arms its set, then restarts the session itself
     function updateAndPower(then) {
         if (!adapter || arming)
             return
@@ -485,8 +485,8 @@ FocusScope {
         objectName: "cornerBar"
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.rightMargin: RayePalette.edge
-        anchors.bottomMargin: RayePalette.edge + osk.occupied
+        anchors.rightMargin: SlatePalette.edge
+        anchors.bottomMargin: SlatePalette.edge + osk.occupied
         opacity: column.opacity
         visible: opacity > 0
         enabled: column.enabled
@@ -565,7 +565,7 @@ FocusScope {
         objectName: "mediaCard"
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: ui.shared.signingIn ? RayePalette.edge + 8 : 80
+        anchors.bottomMargin: ui.shared.signingIn ? SlatePalette.edge + 8 : 80
         model: ui.showMedia && ui.adapter ? ui.adapter.mediaModel : null
         visible: opacity > 0 && osk.occupied <= 0 && !ui.shared.unlocking
         onUsed: ui.poke()

@@ -1,7 +1,7 @@
-# Raye defaults for the terminal: tabs on top like the terminal people
-# know, no menu bar, the Raye profile.
+# Slate defaults for the terminal: tabs on top like the terminal people
+# know, no menu bar, the Slate profile.
 [Desktop Entry]
-DefaultProfile=Raye.profile
+DefaultProfile=Slate.profile
 
 [KonsoleWindow]
 ShowMenuBarByDefault=false

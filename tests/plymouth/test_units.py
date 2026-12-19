@@ -12,10 +12,10 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 UNITS = REPO / "plymouth" / "systemd"
-QUIT = UNITS / "plymouth-quit.service.d" / "raye-retain-splash.conf"
-INSTALL = REPO / "debian" / "plymouth-theme-raye.install"
-SCRIPT = REPO / "plymouth" / "raye" / "raye.script.in"
-HOOK = REPO / "initramfs" / "raye-plymouth"
+QUIT = UNITS / "plymouth-quit.service.d" / "slate-retain-splash.conf"
+INSTALL = REPO / "debian" / "plymouth-theme-slate.install"
+SCRIPT = REPO / "plymouth" / "slate" / "slate.script.in"
+HOOK = REPO / "initramfs" / "slate-plymouth"
 
 
 def service(path, key):
@@ -74,7 +74,7 @@ def test_drop_in_ships():
     assert ["plymouth/systemd/plymouth-quit.service.d", "usr/lib/systemd/system"] in lines
 
 
-RETAIN = ["plymouth display-message --text=raye:handoff", "plymouth quit --retain-splash"]
+RETAIN = ["plymouth display-message --text=slate:handoff", "plymouth quit --retain-splash"]
 
 
 def test_sign_in_screen_waiting_keeps_the_splash(tmp_path):
@@ -111,7 +111,7 @@ def test_drop_in_parses():
 
 def test_script_hides_ring_on_handoff_and_quit():
     text = SCRIPT.read_text()
-    assert 'str == "raye:handoff"' in text
+    assert 'str == "slate:handoff"' in text
     assert "Plymouth.SetQuitFunction(quit);" in text
     assert re.search(r"fun quit\(\) \{\s*hand_off\(\);", text)
     # handoff and the kernel screens both hide the ring
@@ -121,42 +121,42 @@ def test_script_hides_ring_on_handoff_and_quit():
 @pytest.fixture
 def tpm_initramfs(tmp_path):
     root = tmp_path / "root"
-    theme = root / "usr/share/plymouth/themes/raye"
+    theme = root / "usr/share/plymouth/themes/slate"
     theme.parent.mkdir(parents=True)
-    theme.symlink_to(REPO / "plymouth" / "raye")
+    theme.symlink_to(REPO / "plymouth" / "slate")
     (root / "etc").mkdir()
     (root / "etc/crypttab").write_text("root UUID=1111 none luks,tpm2-device=auto\n")
     (root / "usr/share/initramfs-tools").mkdir(parents=True)
     (root / "usr/share/initramfs-tools/scripts").symlink_to(REPO / "initramfs" / "scripts")
     dest = tmp_path / "initramfs"
-    d = dest / "usr/share/plymouth/themes/raye"
+    d = dest / "usr/share/plymouth/themes/slate"
     d.mkdir(parents=True)
-    for f in (REPO / "plymouth" / "raye").iterdir():
+    for f in (REPO / "plymouth" / "slate").iterdir():
         (d / f.name).write_bytes(f.read_bytes())
     b = tmp_path / "hookbin"
     b.mkdir()
     (b / "fc-cache").write_text("#!/bin/sh\nexit 0\n")
     (b / "fc-cache").chmod(0o755)
-    env = {"PATH": f"{b}:/usr/bin:/bin", "DESTDIR": str(dest), "RAYE_PLYMOUTH_ROOT": str(root)}
+    env = {"PATH": f"{b}:/usr/bin:/bin", "DESTDIR": str(dest), "SLATE_PLYMOUTH_ROOT": str(root)}
     r = subprocess.run(["sh", str(HOOK)], env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     return dest
 
 
 def test_tpm_watch_stops_with_the_initramfs(tpm_initramfs, tmp_path):
-    premount = (tpm_initramfs / "scripts/init-premount/raye-plymouth-tpm").read_text()
-    bottom = (tpm_initramfs / "scripts/init-bottom/raye-plymouth").read_text()
+    premount = (tpm_initramfs / "scripts/init-premount/slate-plymouth-tpm").read_text()
+    bottom = (tpm_initramfs / "scripts/init-bottom/slate-plymouth").read_text()
     run = tmp_path / "run"
     run.mkdir()
     # the watch, started the way init-premount starts it, with a long life
-    env = dict(os.environ, RAYE_PROC=str(tmp_path / "noproc"), RAYE_TICKS="100000",
-               RAYE_TICK="0.05")
+    env = dict(os.environ, SLATE_PROC=str(tmp_path / "noproc"), SLATE_TICKS="100000",
+               SLATE_TICK="0.05")
     subprocess.run(["sh", "-c", premount.replace("/run/", f"{run}/")], env=env, check=True,
                    timeout=10)
-    pid = int((run / "raye-plymouth-tpm.pid").read_text())
+    pid = int((run / "slate-plymouth-tpm.pid").read_text())
     os.kill(pid, 0)
     subprocess.run(["sh", "-c", bottom.replace("/run/", f"{run}/")], check=True, timeout=10)
-    assert not (run / "raye-plymouth-tpm.pid").exists()
+    assert not (run / "slate-plymouth-tpm.pid").exists()
     for _ in range(50):
         try:
             os.kill(pid, 0)

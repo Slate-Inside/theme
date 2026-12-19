@@ -31,8 +31,8 @@ bool FakeInput::press(const QList<quint32> &keys)
     if (!isActive() || QtWayland::org_kde_kwin_fake_input::version() < 4)
         return false;
     if (!m_authenticated) {
-        authenticate(i18nd("raye_shell_inputpanel", "Emoji and clipboard"),
-                     i18nd("raye_shell_inputpanel", "Paste what you picked into the window you were typing in"));
+        authenticate(i18nd("slate_shell_inputpanel", "Emoji and clipboard"),
+                     i18nd("slate_shell_inputpanel", "Paste what you picked into the window you were typing in"));
         m_authenticated = true;
     }
     // A keysym follows the keyboard layout (V is not on the same key in

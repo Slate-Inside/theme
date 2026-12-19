@@ -11,7 +11,7 @@
 #include <QString>
 #include <QVariantMap>
 
-namespace RayeMenu
+namespace SlateMenu
 {
 
 // which menu a containment gets
@@ -71,10 +71,10 @@ QList<Entry> entries(Kind kind, const FolderSettings &folder);
 // the Folder view settings an item changes; empty when it changes none
 QVariantMap changesFor(const QString &id, const FolderSettings &folder);
 
-// what an item opens: a Raye Settings page, or empty
+// what an item opens: a Slate Settings page, or empty
 QString settingsPageFor(const QString &id);
 
 // every id of an item that does something (for the tests)
 QStringList actionIds(const QList<Entry> &entries);
 
-} // namespace RayeMenu
+} // namespace SlateMenu

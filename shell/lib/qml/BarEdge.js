@@ -6,7 +6,7 @@
 // window. "Along" is the bar's own direction (x on the bottom or the top, y
 // on a side); "across" goes away from the bar, into the screen.
 //
-//   import org.raye.shell
+//   import org.slate.shell
 //   const p = BarEdge.place(ShellTokens.barEdge, screenRect, ShellTokens.taskbarHeight,
 //                           ShellTokens.flyoutGap, w, h, "anchor", buttonRect, 8)
 .pragma library

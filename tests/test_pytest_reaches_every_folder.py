@@ -5,7 +5,7 @@
 
 🚨 debian/rules used to name the folders it tested: plymouth, apps,
 lookandfeel, colors, config. tests/terminal/ existed, with 20 tests, and
-was in none of them -- and neither was art/, with 326. iso/tools/raye-tests
+was in none of them -- and neither was art/, with 326. iso/tools/slate-tests
 runs them; the PACKAGE BUILD, the gate that decides whether the ISO ships,
 did not. An enumerated list goes stale the first time a folder is added,
 and says nothing at all when it does.
@@ -33,7 +33,7 @@ BY_CTEST = {
                                 "taskbarsync-pins", "test_pins.py"),
     "hyprland/tests": ("hyprland/tests/CMakeLists.txt",
                        "hyprland-session", "test_session.py"),
-    "style/cmake": ("style/CMakeLists.txt", "raye-import-tools",
+    "style/cmake": ("style/CMakeLists.txt", "slate-import-tools",
                     "unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/cmake"),
 }
 

@@ -1,5 +1,5 @@
-// Plasma desktop script run by raye-taskbar-sync: makes the taskbars
-// match ~/.config/raye-taskbarrc, group [Taskbar]:
+// Plasma desktop script run by slate-taskbar-sync: makes the taskbars
+// match ~/.config/slate-taskbarrc, group [Taskbar]:
 //
 //   AllDisplays=true|false             (default true)
 //   MultiDisplayButtons=all|main-and-window|window-only   (default all)
@@ -10,47 +10,47 @@
 // with the same settings, but no notification area: as in Windows, its
 // icons are on the main taskbar only (and every tray item would be loaded
 // once more for each screen). Only the buttons follow MultiDisplayButtons
-// (raye-taskbar-sync also gives every stock Start button the main one's
-// order of pinned apps; the Raye taskbar and Start read theirs from
-// rayeshellrc). Those panels carry
-// [Raye] Role=secondary in their containment settings, so they are the
+// (slate-taskbar-sync also gives every stock Start button the main one's
+// order of pinned apps; the Slate taskbar and Start read theirs from
+// slateshellrc). Those panels carry
+// [Slate] Role=secondary in their containment settings, so they are the
 // only ones this script adds or removes. Running it again changes nothing
 // that already matches.
 
 var STOCK_TASKS = ["org.kde.plasma.icontasks", "org.kde.plasma.taskmanager"];
-var RAYE_TASKS = "org.raye.taskbar";
-var TASKS = STOCK_TASKS.concat([RAYE_TASKS]);
+var SLATE_TASKS = "org.slate.taskbar";
+var TASKS = STOCK_TASKS.concat([SLATE_TASKS]);
 var TRAY = "org.kde.plasma.systemtray";
 // items of the main taskbar the copies do without
-var NOT_ON_COPIES = [TRAY, "org.raye.quicksettings"];
-// the Raye clock draws the toasts and has the bell: the tray's own
+var NOT_ON_COPIES = [TRAY, "org.slate.quicksettings"];
+// the Slate clock draws the toasts and has the bell: the tray's own
 // notifications applet leaves the tray, or both would pop up. Without the
-// Raye clock it comes back: it is the only one showing them then
-var RAYE_CLOCK = "org.raye.clock";
+// Slate clock it comes back: it is the only one showing them then
+var SLATE_CLOCK = "org.slate.clock";
 var TRAY_NOTIFICATIONS = "org.kde.plasma.notifications";
-var BELL_GROUP = ["Raye"];
+var BELL_GROUP = ["Slate"];
 var BELL_TAKEN = "BellTaken";
-// the Raye USB icon takes the place of Plasma's "Disks & Devices"
-var RAYE_DEVICES = "org.raye.devices";
+// the Slate USB icon takes the place of Plasma's "Disks & Devices"
+var SLATE_DEVICES = "org.slate.devices";
 var STOCK_DEVICES = "org.kde.plasma.devicenotifier";
-// the Raye keyboard button takes the place of Plasma's "Virtual Keyboard",
+// the Slate keyboard button takes the place of Plasma's "Virtual Keyboard",
 // which only opens the keyboard in tablet mode
-var RAYE_KEYBOARD = "org.raye.touchkeyboard";
+var SLATE_KEYBOARD = "org.slate.touchkeyboard";
 var STOCK_KEYBOARD = "org.kde.plasma.manage-inputmethod";
-// the Raye pill between the tray and the clock takes the place of these
+// the Slate pill between the tray and the clock takes the place of these
 // tray items: their services (network, sound keys, power) do not need them
-var RAYE_QUICK_SETTINGS = "org.raye.quicksettings";
+var SLATE_QUICK_SETTINGS = "org.slate.quicksettings";
 var QUICK_SETTINGS_REPLACES = ["org.kde.plasma.networkmanagement", "org.kde.plasma.volume",
                                "org.kde.plasma.battery", "org.kde.plasma.bluetooth",
                                "org.kde.plasma.brightness", "org.kde.plasma.mediacontroller"];
-var ROLE_GROUP = ["Raye"];
+var ROLE_GROUP = ["Slate"];
 var SECONDARY = "secondary";
 // task manager settings the script decides itself, never copied
 var OWN_TASK_KEYS = ["launchers", "showOnlyCurrentScreen", "rowWidth"];
 var PANEL_PROPS = ["location", "height", "hiding", "floating", "alignment", "lengthMode", "opacity"];
 
 function readSettings() {
-    var cfg = ConfigFile("raye-taskbarrc", "Taskbar");
+    var cfg = ConfigFile("slate-taskbarrc", "Taskbar");
     var all = String(cfg.readEntry("AllDisplays") || "true").toLowerCase();
     var buttons = String(cfg.readEntry("MultiDisplayButtons") || "all").toLowerCase();
     if (buttons != "all" && buttons != "main-and-window" && buttons != "window-only")
@@ -253,8 +253,8 @@ function configureSecondary(panel, main, settings) {
         var type = String(mine[i].type);
         if (type == TRAY) {
             copyTray(from, mine[i]);
-        } else if (type == RAYE_TASKS) {
-            // its pins and window filter come from rayeshellrc
+        } else if (type == SLATE_TASKS) {
+            // its pins and window filter come from slateshellrc
             copyApplet(from, mine[i], OWN_TASK_KEYS);
         } else if (STOCK_TASKS.indexOf(type) >= 0) {
             copyApplet(from, mine[i], OWN_TASK_KEYS);
@@ -348,14 +348,14 @@ function restoreTrayBell(panel) {
     }
 }
 
-// the Raye USB icon in the tray in place of the stock one, and the stock
-// one back if the Raye one is gone
-function useRayeDevices(panel) {
+// the Slate USB icon in the tray in place of the stock one, and the stock
+// one back if the Slate one is gone
+function useSlateDevices(panel) {
     if (typeof knownWidgetTypes == "undefined")
         return;
-    var raye = knownWidgetTypes.indexOf(RAYE_DEVICES) >= 0;
-    var want = raye ? RAYE_DEVICES : STOCK_DEVICES;
-    var drop = raye ? STOCK_DEVICES : RAYE_DEVICES;
+    var slate = knownWidgetTypes.indexOf(SLATE_DEVICES) >= 0;
+    var want = slate ? SLATE_DEVICES : STOCK_DEVICES;
+    var drop = slate ? STOCK_DEVICES : SLATE_DEVICES;
     var trays = panel.widgets(TRAY);
     for (var i = 0; i < trays.length; ++i) {
         var box = trayBox(trays[i]);
@@ -366,7 +366,7 @@ function useRayeDevices(panel) {
         // an empty list is the tray's own defaults: never written here
         if (items.length == 0)
             continue;
-        if (!raye && items.indexOf(RAYE_DEVICES) < 0)
+        if (!slate && items.indexOf(SLATE_DEVICES) < 0)
             continue;
         var out = items.filter(function (t) { return t != drop; });
         if (out.indexOf(want) < 0)
@@ -376,10 +376,10 @@ function useRayeDevices(panel) {
     }
 }
 
-// the Raye keyboard button in the tray in place of the stock one; without
+// the Slate keyboard button in the tray in place of the stock one; without
 // it, the tray is left as it is
-function useRayeKeyboard(panel) {
-    if (typeof knownWidgetTypes == "undefined" || knownWidgetTypes.indexOf(RAYE_KEYBOARD) < 0)
+function useSlateKeyboard(panel) {
+    if (typeof knownWidgetTypes == "undefined" || knownWidgetTypes.indexOf(SLATE_KEYBOARD) < 0)
         return;
     var trays = panel.widgets(TRAY);
     for (var i = 0; i < trays.length; ++i) {
@@ -392,8 +392,8 @@ function useRayeKeyboard(panel) {
         if (items.length == 0)
             continue;
         var out = items.filter(function (t) { return t != STOCK_KEYBOARD; });
-        if (out.indexOf(RAYE_KEYBOARD) < 0)
-            out.push(RAYE_KEYBOARD);
+        if (out.indexOf(SLATE_KEYBOARD) < 0)
+            out.push(SLATE_KEYBOARD);
         if (out.join(",") != items.join(","))
             setConfig(box, ["General"], "extraItems", out);
     }
@@ -410,7 +410,7 @@ function useRayeKeyboard(panel) {
 // for the other screen got both clocks.
 function pillBeforeClock(panel, pill, clock) {
     // any other pill is one this run dropped again: Plasma deletes it later
-    var ids = itemsOf(panel).filter(function (w) { return String(w.type) != RAYE_QUICK_SETTINGS; })
+    var ids = itemsOf(panel).filter(function (w) { return String(w.type) != SLATE_QUICK_SETTINGS; })
                             .map(function (w) { return String(w.id); });
     var at = ids.indexOf(String(clock.id));
     if (at < 0)
@@ -435,10 +435,10 @@ function saveOrder(panel, ids) {
 // "Show Alternatives" on Start and back can leave Start after the taskbar,
 // or gone: it goes back right before it, unless another menu took its place.
 function startBeforeTaskbar(panel) {
-    var bar = firstWidget(panel, "org.raye.taskbar");
+    var bar = firstWidget(panel, "org.slate.taskbar");
     if (!bar || firstWidget(panel, "org.kde.plasma.kickoff") || firstWidget(panel, "org.kde.plasma.kicker"))
         return;
-    var start = firstWidget(panel, "org.raye.start") || panel.addWidget("org.raye.start");
+    var start = firstWidget(panel, "org.slate.start") || panel.addWidget("org.slate.start");
     if (!start)
         return;
     var ids = itemsOf(panel).map(function (w) { return String(w.id); });
@@ -455,27 +455,27 @@ function shownAfter(widget, place) {
     return !!(g && g.width > 0 && (g.x - place.x) + (g.y - place.y) > 0);
 }
 
-// Only on a bar with the Raye clock. A person's first sign-in and an older
+// Only on a bar with the Slate clock. A person's first sign-in and an older
 // account come through here alike: the default layout has no say in it.
-function useRayeQuickSettings(panel) {
-    if (typeof knownWidgetTypes == "undefined" || knownWidgetTypes.indexOf(RAYE_QUICK_SETTINGS) < 0)
+function useSlateQuickSettings(panel) {
+    if (typeof knownWidgetTypes == "undefined" || knownWidgetTypes.indexOf(SLATE_QUICK_SETTINGS) < 0)
         return;
-    var clock = firstWidget(panel, RAYE_CLOCK);
+    var clock = firstWidget(panel, SLATE_CLOCK);
     if (!clock)
         return;
     // as on Windows, the pill stands before the clock: dropped on the clock
     // when the bar is on screen, it goes in just before it
     var at = clock.geometry;
     var onScreen = at && at.width > 0;
-    var pill = firstWidget(panel, RAYE_QUICK_SETTINGS);
+    var pill = firstWidget(panel, SLATE_QUICK_SETTINGS);
     if (!pill) {
-        pill = onScreen ? panel.addWidget(RAYE_QUICK_SETTINGS, at.x, at.y)
-                        : panel.addWidget(RAYE_QUICK_SETTINGS);
+        pill = onScreen ? panel.addWidget(SLATE_QUICK_SETTINGS, at.x, at.y)
+                        : panel.addWidget(SLATE_QUICK_SETTINGS);
     } else if (onScreen && shownAfter(pill, at)) {
         // A bar not laid out yet when the pill came (the first sign-in) put
         // it last. Once the bar is on screen and loaded, only the pill is
         // dropped again on the clock: it has nothing of its own to lose.
-        var again = panel.addWidget(RAYE_QUICK_SETTINGS, at.x, at.y);
+        var again = panel.addWidget(SLATE_QUICK_SETTINGS, at.x, at.y);
         if (again) {
             copyApplet(pill, again, null);
             pill.remove();
@@ -511,7 +511,7 @@ function sync() {
     var all = panels();
     var main = findMain(all);
     if (!main) {
-        print("raye-taskbar-sync: no taskbar with apps, nothing to copy");
+        print("slate-taskbar-sync: no taskbar with apps, nothing to copy");
         return { added: 0, removed: 0, starts: [] };
     }
 
@@ -530,7 +530,7 @@ function sync() {
         main.screen = 0;
 
     // before the copies are matched: it is not one of the items they copy
-    useRayeQuickSettings(main);
+    useSlateQuickSettings(main);
     startBeforeTaskbar(main);
 
     var mainScreen = screenOf(main);
@@ -594,16 +594,16 @@ function sync() {
     }
 
     var now = panels();
-    var hasRayeClock = false;
+    var hasSlateClock = false;
     for (var c1 = 0; c1 < now.length; ++c1)
-        hasRayeClock = hasRayeClock || now[c1].widgets(RAYE_CLOCK).length > 0;
+        hasSlateClock = hasSlateClock || now[c1].widgets(SLATE_CLOCK).length > 0;
     for (var a = 0; a < now.length; ++a) {
-        if (hasRayeClock)
+        if (hasSlateClock)
             dropTrayBell(now[a]);
         else
             restoreTrayBell(now[a]);
-        useRayeDevices(now[a]);
-        useRayeKeyboard(now[a]);
+        useSlateDevices(now[a]);
+        useSlateKeyboard(now[a]);
     }
 
     for (var key in kept) {
@@ -624,6 +624,6 @@ function sync() {
     return { added: added, removed: removed, starts: starts };
 }
 
-var rayeTaskbarResult = sync();
-print("raye-taskbar-sync: added " + rayeTaskbarResult.added + ", removed " + rayeTaskbarResult.removed + "\n");
-print("raye-taskbar-starts: " + rayeTaskbarResult.starts.join(" ") + "\n");
+var slateTaskbarResult = sync();
+print("slate-taskbar-sync: added " + slateTaskbarResult.added + ", removed " + slateTaskbarResult.removed + "\n");
+print("slate-taskbar-starts: " + slateTaskbarResult.starts.join(" ") + "\n");

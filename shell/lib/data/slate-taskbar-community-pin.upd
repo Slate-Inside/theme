@@ -1,0 +1,6 @@
+# Pin Slate Community next to Slate Settings on the taskbar for existing
+# accounts once after the update: see slate-taskbar-community-pin.sh
+Version=6
+
+Id=slate-taskbar-community-pin-1
+Script=slate-taskbar-community-pin.sh

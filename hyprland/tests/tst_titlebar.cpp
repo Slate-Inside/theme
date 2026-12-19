@@ -1,4 +1,4 @@
-// The Raye title bar of Qt apps on Hyprland: where the buttons sit, what
+// The Slate title bar of Qt apps on Hyprland: where the buttons sit, what
 // a click hits, double clicks and colours.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -12,7 +12,7 @@
 #include <KConfig>
 #include <KConfigGroup>
 
-using namespace Raye;
+using namespace Slate;
 using TitleBar::Part;
 
 class TestTitleBar : public QObject
@@ -90,23 +90,23 @@ private Q_SLOTS:
 
     void colours()
     {
-        const QColor night(0x14, 0x0f, 0x1f);
+        const QColor night(0x11, 0x12, 0x13);
         QVERIFY(TitleBar::isDark(night));
         QVERIFY(!TitleBar::isDark(QColor(0xf3, 0xf3, 0xf3)));
         // red under Close with a white cross, a light veil under the others
         QCOMPARE(TitleBar::buttonBackground(Part::Close, true, false, night), QColor(0xE5, 0x33, 0x4F));
-        QCOMPARE(TitleBar::glyphColor(Part::Close, true, false, QColor(0xf3, 0xea, 0xff)), QColor(Qt::white));
+        QCOMPARE(TitleBar::glyphColor(Part::Close, true, false, QColor(0xed, 0xee, 0xef)), QColor(Qt::white));
         const QColor veil = TitleBar::buttonBackground(Part::Minimize, true, false, night);
         QVERIFY(veil.isValid() && veil.lightness() > night.lightness());
         QVERIFY(!TitleBar::buttonBackground(Part::Minimize, false, false, night).isValid());
         QVERIFY(!TitleBar::buttonBackground(Part::Title, true, false, night).isValid());
-        QCOMPARE(TitleBar::glyphColor(Part::Maximize, true, false, QColor(0xf3, 0xea, 0xff)), QColor(0xf3, 0xea, 0xff));
+        QCOMPARE(TitleBar::glyphColor(Part::Maximize, true, false, QColor(0xed, 0xee, 0xef)), QColor(0xed, 0xee, 0xef));
         // an inactive window's title fades
-        QVERIFY(TitleBar::textColor(QColor(0xf3, 0xea, 0xff), false).alphaF() < 0.6);
-        QCOMPARE(TitleBar::textColor(QColor(0xf3, 0xea, 0xff), true), QColor(0xf3, 0xea, 0xff));
+        QVERIFY(TitleBar::textColor(QColor(0xed, 0xee, 0xef), false).alphaF() < 0.6);
+        QCOMPARE(TitleBar::textColor(QColor(0xed, 0xee, 0xef), true), QColor(0xed, 0xee, 0xef));
     }
     // Files draws its own row with the tabs and the caption buttons, and
-    // KWin's Raye decoration leaves its bar out for it (rayerc's
+    // KWin's Slate decoration leaves its bar out for it (slaterc's
     // "Windeco Exception" groups). The bar on Hyprland follows the same
     // list, or Files shows two title bars and two sets of buttons.
     void exceptionsHideTheBar()
@@ -114,11 +114,11 @@ private Q_SLOTS:
         QTemporaryDir dir;
         QVERIFY(dir.isValid());
         const QString kwinrc = dir.filePath(QStringLiteral("kwinrc"));
-        const QString rayerc = dir.filePath(QStringLiteral("rayerc"));
+        const QString slaterc = dir.filePath(QStringLiteral("slaterc"));
         {
             KConfig k(kwinrc, KConfig::SimpleConfig);
-            k.group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", "org.raye.decoration");
-            KConfig r(rayerc, KConfig::SimpleConfig);
+            k.group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", "org.slate.decoration");
+            KConfig r(slaterc, KConfig::SimpleConfig);
             KConfigGroup off = r.group(QStringLiteral("Windeco Exception 0"));
             off.writeEntry("Enabled", false);
             off.writeEntry("ExceptionPattern", "org\\.kde\\.kate");
@@ -134,12 +134,12 @@ private Q_SLOTS:
             title.writeEntry("ExceptionType", 1);
             title.writeEntry("HideTitleBar", true);
         }
-        QVERIFY(TitleBar::hiddenByException(QStringLiteral("org.kde.dolphin"), kwinrc, rayerc));
+        QVERIFY(TitleBar::hiddenByException(QStringLiteral("org.kde.dolphin"), kwinrc, slaterc));
         // the second group is reached after a disabled first one
-        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.kde.kate"), kwinrc, rayerc));
+        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.kde.kate"), kwinrc, slaterc));
         // a window-title exception is not a class one
-        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.raye.settings"), kwinrc, rayerc));
-        QVERIFY(!TitleBar::hiddenByException(QString(), kwinrc, rayerc));
+        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.slate.settings"), kwinrc, slaterc));
+        QVERIFY(!TitleBar::hiddenByException(QString(), kwinrc, slaterc));
 
         // with another decoration in Plasma, Files draws no buttons of its
         // own: the bar stays
@@ -147,22 +147,22 @@ private Q_SLOTS:
             KConfig k(kwinrc, KConfig::SimpleConfig);
             k.group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", "org.kde.breeze");
         }
-        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.kde.dolphin"), kwinrc, rayerc));
+        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.kde.dolphin"), kwinrc, slaterc));
     }
 
-    // the theme's own rayerc, as installed: Files is in it
+    // the theme's own slaterc, as installed: Files is in it
     void filesIsAnException()
     {
         QTemporaryDir dir;
         const QString kwinrc = dir.filePath(QStringLiteral("kwinrc"));
         {
             KConfig k(kwinrc, KConfig::SimpleConfig);
-            k.group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", "org.raye.decoration");
+            k.group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", "org.slate.decoration");
         }
-        const QString rayerc = QStringLiteral(RAYE_RAYERC);
-        QVERIFY(QFile::exists(rayerc));
-        QVERIFY(TitleBar::hiddenByException(QStringLiteral("org.kde.dolphin"), kwinrc, rayerc));
-        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.raye.settings"), kwinrc, rayerc));
+        const QString slaterc = QStringLiteral(SLATE_SLATERC);
+        QVERIFY(QFile::exists(slaterc));
+        QVERIFY(TitleBar::hiddenByException(QStringLiteral("org.kde.dolphin"), kwinrc, slaterc));
+        QVERIFY(!TitleBar::hiddenByException(QStringLiteral("org.slate.settings"), kwinrc, slaterc));
     }
 };
 

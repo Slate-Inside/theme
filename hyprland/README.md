@@ -1,25 +1,25 @@
-# Raye on Hyprland
+# Slate on Hyprland
 
-The `raye-hyprland` package: the Raye desktop on the Hyprland compositor,
-chosen at sign-in next to the Plasma one ("Raye (Hyprland)").
+The `slate-hyprland` package: the Slate desktop on the Hyprland compositor,
+chosen at sign-in next to the Plasma one ("Slate (Hyprland)").
 
 | Path | What it is |
 |---|---|
-| `session/raye-hyprland.desktop` | the sign-in screen's entry (`/usr/share/wayland-sessions`) |
-| `session/raye-hyprland-session` | the session command: writes `~/.config/raye-hyprland/` and starts Hyprland |
-| `session/raye-hyprland-start` | run once Hyprland is up: the shell, hypridle, the root prompt, autostart |
-| `config/hyprland.conf` | Raye's Hyprland settings: keys, window rules, motion, blur |
+| `session/slate-hyprland.desktop` | the sign-in screen's entry (`/usr/share/wayland-sessions`) |
+| `session/slate-hyprland-session` | the session command: writes `~/.config/slate-hyprland/` and starts Hyprland |
+| `session/slate-hyprland-start` | run once Hyprland is up: the shell, hypridle, the root prompt, autostart |
+| `config/hyprland.conf` | Slate's Hyprland settings: keys, window rules, motion, blur |
 | `config/hyprlock.conf`, `config/hypridle.conf` | the lock screen and when it comes up |
-| `config/dms.conf` | the keys of an account that uses DankMaterialShell instead of the Raye shell (`raye-hyprland-config shell dms`) |
-| `shell/` | `raye-hypr-shell`, the host of the Raye taskbar, Start, quick settings and toasts |
-| `tools/raye-hypr-screenshot` | Win+Shift+S |
+| `config/dms.conf` | the keys of an account that uses DankMaterialShell instead of the Slate shell (`slate-hyprland-config shell dms`) |
+| `shell/` | `slate-hypr-shell`, the host of the Slate taskbar, Start, quick settings and toasts |
+| `tools/slate-hypr-screenshot` | Win+Shift+S |
 
 ## How the shell works
 
-Plasma's shell cannot run on Hyprland, but the Raye views can: the
+Plasma's shell cannot run on Hyprland, but the Slate views can: the
 taskbar row, Start, quick settings and the toast card know nothing of
-Plasma (the applets wrap them). `raye-hypr-shell` loads those files from
-the installed applets (`plasma/plasmoids/org.raye.*/contents/ui`, see
+Plasma (the applets wrap them). `slate-hypr-shell` loads those files from
+the installed applets (`plasma/plasmoids/org.slate.*/contents/ui`, see
 `shell/src/views.h`), puts them in layer-shell windows (LayerShellQt) and
 feeds them from Hyprland:
 
@@ -28,14 +28,14 @@ feeds them from Hyprland:
   controller the taskbar row expects;
 - `shell/qml/hyprlogic.js` holds the decisions (rows, requests, Win+arrows);
 - the keys in `hyprland.conf` reach the shell over D-Bus
-  (`raye-hypr-shell --toggle start`, `--snap left`...).
+  (`slate-hypr-shell --toggle start`, `--snap left`...).
 
 So a change to the taskbar or Start shows on both desktops, and
-`raye-hyprland` depends on the very same build of `raye-shell`.
+`slate-hyprland` depends on the very same build of `slate-shell`.
 
 ## User settings
 
-`~/.config/raye-hyprland/hyprland.conf` sources Raye's file, the keyboard
+`~/.config/slate-hyprland/hyprland.conf` sources Slate's file, the keyboard
 of the machine, then `user.conf`: a user's own lines go in `user.conf` and
 win.
 

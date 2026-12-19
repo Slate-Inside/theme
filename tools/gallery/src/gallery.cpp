@@ -66,7 +66,7 @@ GallerySetup setupApplication(const GalleryOptions &options)
     // next to the program when it is built in the repo, else the source
     // folder it was built from
     const QString start = QCoreApplication::applicationDirPath();
-    const QString source = QStringLiteral(RAYE_GALLERY_SOURCE_DIR);
+    const QString source = QStringLiteral(SLATE_GALLERY_SOURCE_DIR);
     QString colorsDir = options.colorsDir;
     for (const QString &dir : {start, source}) {
         if (colorsDir.isEmpty()) {

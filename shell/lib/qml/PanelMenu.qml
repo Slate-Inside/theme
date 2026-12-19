@@ -1,13 +1,13 @@
 // A menu of the taskbar (an app's right-click menu, the taskbar's own,
-// the clock's): the rows of a RayeMenu on the Raye acrylic, in a window
+// the clock's): the rows of a SlateMenu on the Slate acrylic, in a window
 // of its own placed above the bar, centred over a point, the flyout gap
-// above the taskbar, as Windows draws them. (A RayeMenu opened from the
+// above the taskbar, as Windows draws them. (A SlateMenu opened from the
 // panel's window lands on the bar itself.)
 //
 //   PanelMenu {
 //       id: menu
-//       RayeMenuItem { text: i18nd("raye_shell_x", "Task Manager"); onTriggered: ... }
-//       RayeMenuSeparator {}
+//       SlateMenuItem { text: i18nd("slate_shell_x", "Task Manager"); onTriggered: ... }
+//       SlateMenuSeparator {}
 //   }
 //   ... menu.open(button, button.width / 2)
 //
@@ -16,8 +16,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import org.kde.plasma.core as PlasmaCore
-import org.raye.ui
-import org.raye.shell
+import org.slate.ui
+import org.slate.shell
 
 Item {
     id: panelMenu

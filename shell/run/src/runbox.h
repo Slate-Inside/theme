@@ -14,7 +14,7 @@ class QWindow;
 class RunBox : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.raye.Run")
+    Q_CLASSINFO("D-Bus Interface", "org.slate.Run")
     Q_PROPERTY(QStringList history READ history NOTIFY historyChanged)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
@@ -35,7 +35,7 @@ public:
     Q_INVOKABLE QString textForFile(const QUrl &url) const;
 
 public Q_SLOTS:
-    // Called by a second "raye-run": bring this box back to the front.
+    // Called by a second "slate-run": bring this box back to the front.
     Q_SCRIPTABLE void activate();
 
 Q_SIGNALS:

@@ -52,7 +52,7 @@ namespace PasteKeys
 bool isTerminal(const QString &windowClass)
 {
     static const QStringList terminals = {
-        QStringLiteral("konsole"),        QStringLiteral("org.kde.konsole"), QStringLiteral("org.raye.terminal"),
+        QStringLiteral("konsole"),        QStringLiteral("org.kde.konsole"), QStringLiteral("org.slate.terminal"),
         QStringLiteral("yakuake"),        QStringLiteral("org.kde.yakuake"), QStringLiteral("kitty"),
         QStringLiteral("alacritty"),      QStringLiteral("foot"),            QStringLiteral("footclient"),
         QStringLiteral("wezterm"),        QStringLiteral("org.wezfurlong.wezterm"), QStringLiteral("ghostty"),

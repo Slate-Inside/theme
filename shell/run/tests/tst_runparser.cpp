@@ -36,7 +36,7 @@ private:
         };
         env.installedApp = [](const QStringList &ids) {
             static const QStringList installed = {QStringLiteral("org.kde.konsole"), QStringLiteral("org.kde.kwrite"),
-                                                  QStringLiteral("org.raye.settings"), QStringLiteral("org.kde.dolphin"),
+                                                  QStringLiteral("org.slate.settings"), QStringLiteral("org.kde.dolphin"),
                                                   QStringLiteral("org.kde.gwenview")};
             for (const QString &id : ids) {
                 if (installed.contains(id))
@@ -69,7 +69,7 @@ private Q_SLOTS:
     {
         QTest::addColumn<QString>("text");
         QTest::addColumn<QString>("url");
-        QTest::newRow("https") << "https://raye.example.org/a?b=c" << "https://raye.example.org/a?b=c";
+        QTest::newRow("https") << "https://slate.example.org/a?b=c" << "https://slate.example.org/a?b=c";
         QTest::newRow("http, spaces around") << "  http://example.com  " << "http://example.com";
         QTest::newRow("mailto") << "mailto:ana@example.com" << "mailto:ana@example.com";
         QTest::newRow("kio scheme") << "smb://nas/share" << "smb://nas/share";
@@ -182,7 +182,7 @@ private Q_SLOTS:
         QTest::newRow("cmd") << "cmd" << "org.kde.konsole";
         QTest::newRow("cmd.exe, any case") << "CMD.EXE" << "org.kde.konsole";
         QTest::newRow("notepad falls back") << "notepad" << "org.kde.kwrite";
-        QTest::newRow("control") << "control" << "org.raye.settings";
+        QTest::newRow("control") << "control" << "org.slate.settings";
         QTest::newRow("explorer") << "explorer.exe" << "org.kde.dolphin";
         QTest::newRow("desktop id") << "org.kde.gwenview" << "org.kde.gwenview";
     }
@@ -210,16 +210,16 @@ private Q_SLOTS:
         };
         const auto apps = env.installedApp;
         env.installedApp = [apps](const QStringList &ids) {
-            return ids.contains(QStringLiteral("org.raye.regedit")) ? QStringLiteral("org.raye.regedit") : apps(ids);
+            return ids.contains(QStringLiteral("org.slate.regedit")) ? QStringLiteral("org.slate.regedit") : apps(ids);
         };
 
         RunTarget t = RunParser::parse(QStringLiteral("regedit"), env);
         QCOMPARE(t.kind, Kind::Application);
-        QCOMPARE(t.desktopId, QStringLiteral("org.raye.regedit"));
+        QCOMPARE(t.desktopId, QStringLiteral("org.slate.regedit"));
         t = RunParser::parse(QStringLiteral("notepad notes.txt"), env);
         QCOMPARE(t.kind, Kind::Application);
         QCOMPARE(t.desktopId, QStringLiteral("org.kde.kwrite"));
-        // nothing of Raye's by that name: the program itself runs
+        // nothing of Slate's by that name: the program itself runs
         t = RunParser::parse(QStringLiteral("winecfg"), env);
         QCOMPARE(t.kind, Kind::Command);
         QCOMPARE(t.program, QStringLiteral("/usr/bin/winecfg"));
@@ -229,13 +229,13 @@ private Q_SLOTS:
     {
         QTest::addColumn<QString>("path");
         QTest::addColumn<bool>("layer");
-        QTest::newRow("raye command") << "/usr/lib/raye/windows/raye-windows-command" << true;
-        QTest::newRow("raye command link") << "/usr/lib/raye/windows/commands/notepad" << true;
-        QTest::newRow("raye wine") << "/opt/raye-wine/bin/wine" << true;
+        QTest::newRow("slate command") << "/usr/lib/slate/windows/slate-windows-command" << true;
+        QTest::newRow("slate command link") << "/usr/lib/slate/windows/commands/notepad" << true;
+        QTest::newRow("slate wine") << "/opt/slate-wine/bin/wine" << true;
         QTest::newRow("winehq") << "/opt/wine-stable/bin/wine" << true;
         QTest::newRow("debian wine") << "/usr/lib/wine/wine64" << true;
         QTest::newRow("kwrite") << "/usr/bin/kwrite" << false;
-        QTest::newRow("raye tool") << "/usr/lib/raye/settings/raye-settings" << false;
+        QTest::newRow("slate tool") << "/usr/lib/slate/settings/slate-settings" << false;
         QTest::newRow("nothing") << "" << false;
     }
 
@@ -262,7 +262,7 @@ private Q_SLOTS:
         QCOMPARE(RunParser::parse(QStringLiteral("kate \"unclosed"), fake()).kind, Kind::NotFound);
     }
 
-    // Control Panel and Settings names open their Raye Settings page
+    // Control Panel and Settings names open their Slate Settings page
     void settingsPages_data()
     {
         QTest::addColumn<QString>("text");
@@ -288,12 +288,12 @@ private Q_SLOTS:
         QCOMPARE(t.url, QUrl(url));
     }
 
-    void settingsPageRayeLacks()
+    void settingsPageSlateLacks()
     {
-        // a page Raye has no match for: Settings itself
+        // a page Slate has no match for: Settings itself
         const RunTarget t = RunParser::parse(QStringLiteral("ms-settings:holographic"), fake());
         QCOMPARE(t.kind, Kind::Application);
-        QCOMPARE(t.desktopId, QStringLiteral("org.raye.settings"));
+        QCOMPARE(t.desktopId, QStringLiteral("org.slate.settings"));
     }
 
     void controlWordsOnlyAfterControl()
@@ -375,13 +375,13 @@ private Q_SLOTS:
 
     void aliasTable()
     {
-        QCOMPARE(RunParser::windowsAlias(QStringLiteral("taskmgr")).first(), QStringLiteral("org.raye.taskmanager"));
+        QCOMPARE(RunParser::windowsAlias(QStringLiteral("taskmgr")).first(), QStringLiteral("org.slate.taskmanager"));
         // control opens the Control Panel, and Settings where it is not installed
         QCOMPARE(RunParser::windowsAlias(QStringLiteral("control")),
-                 (QStringList{QStringLiteral("org.raye.controlpanel"), QStringLiteral("org.raye.settings")}));
-        QCOMPARE(RunParser::windowsAlias(QStringLiteral("ms-settings:")), QStringList{QStringLiteral("org.raye.settings")});
-        QCOMPARE(RunParser::windowsAlias(QStringLiteral("regedit")).first(), QStringLiteral("org.raye.regedit"));
-        QCOMPARE(RunParser::windowsAlias(QStringLiteral("regedt32")).first(), QStringLiteral("org.raye.regedit"));
+                 (QStringList{QStringLiteral("org.slate.controlpanel"), QStringLiteral("org.slate.settings")}));
+        QCOMPARE(RunParser::windowsAlias(QStringLiteral("ms-settings:")), QStringList{QStringLiteral("org.slate.settings")});
+        QCOMPARE(RunParser::windowsAlias(QStringLiteral("regedit")).first(), QStringLiteral("org.slate.regedit"));
+        QCOMPARE(RunParser::windowsAlias(QStringLiteral("regedt32")).first(), QStringLiteral("org.slate.regedit"));
         QVERIFY(RunParser::windowsAlias(QStringLiteral("firefox")).isEmpty());
         QVERIFY(RunParser::windowsAlias(QStringLiteral(".exe")).isEmpty());
     }

@@ -1,6 +1,6 @@
 """The bar's layout keys: what ships, and that both shells read them.
 
-The numbers the Raye taskbar was built with (48 px bar, 24 px icons, the
+The numbers the Slate taskbar was built with (48 px bar, 24 px icons, the
 alignment following the look) must stay the defaults, and the Hyprland panel
 must take its size, its reserved space and its hiding from the same keys as
 the Plasma applets, not from constants.
@@ -17,7 +17,7 @@ def read(*parts):
 
 
 def rc():
-    return read("shell", "lib", "rayeshellrc")
+    return read("shell", "lib", "slateshellrc")
 
 
 def test_shipped_defaults_are_the_old_bar():
@@ -72,11 +72,11 @@ def test_centre_also_works_in_the_windows_10_look():
     panel = code_of("hyprland", "shell", "qml", "Panel.qml")
     centred = re.search(r"property bool centred:\s*(.+)", panel).group(1)
     assert "windows10" not in centred
-    start = code_of("shell", "plasmoids", "org.raye.start", "contents", "ui", "main.qml")
+    start = code_of("shell", "plasmoids", "org.slate.start", "contents", "ui", "main.qml")
     relayout = start[start.index("function relayout()"):]
     relayout = relayout[:relayout.index("\n    }\n")]
     # only a left aligned Windows 10 bar starts at the very edge
     guard = re.search(r"if \((.*)\) \{\s*row\.leadingSpace = 0", relayout).group(1)
     assert "windows10" not in guard or 'alignment === "left"' in guard
-    row = code_of("shell", "plasmoids", "org.raye.start", "contents", "ui", "StartRow.qml")
+    row = code_of("shell", "plasmoids", "org.slate.start", "contents", "ui", "StartRow.qml")
     assert re.search(r'atLeftEdge:\s*settings\.alignment === "left"\s*$', row, re.M)

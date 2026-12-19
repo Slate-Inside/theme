@@ -13,7 +13,7 @@
 //      used()  a button was pressed (the lock screen counts it as input)
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.signin
+import org.slate.signin
 import "hints.js" as Hints
 
 Item {
@@ -83,10 +83,10 @@ Item {
 
             Rectangle {
                 anchors.fill: parent
-                radius: RayePalette.flyoutRadius
-                color: RayePalette.flyoutFill
+                radius: SlatePalette.flyoutRadius
+                color: SlatePalette.flyoutFill
                 border.width: 1
-                border.color: RayePalette.flyoutBorder
+                border.color: SlatePalette.flyoutBorder
             }
 
             // the cover, or a plain tile with a note when there is none
@@ -96,8 +96,8 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 48
                 height: 48
-                radius: RayePalette.controlRadius
-                color: RayePalette.nightHigh
+                radius: SlatePalette.controlRadius
+                color: SlatePalette.nightHigh
                 clip: true
 
                 Image {
@@ -118,8 +118,8 @@ Item {
                     onPaint: {
                         var c = getContext("2d")
                         c.reset()
-                        c.fillStyle = RayePalette.textSecondary
-                        c.strokeStyle = RayePalette.textSecondary
+                        c.fillStyle = SlatePalette.textSecondary
+                        c.strokeStyle = SlatePalette.textSecondary
                         c.lineWidth = 2
                         c.beginPath()
                         c.moveTo(8, 15); c.lineTo(8, 3); c.lineTo(17, 1); c.lineTo(17, 13)
@@ -144,10 +144,10 @@ Item {
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: row.model.track ? row.model.track : Hints.text("noTitle", card.lang)
-                    color: RayePalette.text
-                    font.family: RayePalette.family
+                    color: SlatePalette.text
+                    font.family: SlatePalette.family
                     font.weight: Font.DemiBold
-                    font.pixelSize: Math.round(14 * RayePalette.textScale)
+                    font.pixelSize: Math.round(14 * SlatePalette.textScale)
                 }
                 Text {
                     objectName: "mediaArtist"
@@ -158,9 +158,9 @@ Item {
                     text: row.model.artist ? row.model.artist
                                            : (row.model.identity ? row.model.identity : "")
                     visible: text !== ""
-                    color: RayePalette.textSecondary
-                    font.family: RayePalette.family
-                    font.pixelSize: Math.round(12 * RayePalette.textScale)
+                    color: SlatePalette.textSecondary
+                    font.family: SlatePalette.family
+                    font.pixelSize: Math.round(12 * SlatePalette.textScale)
                 }
             }
 
@@ -215,11 +215,11 @@ Item {
         Keys.onSpacePressed: clicked()
 
         background: Rectangle {
-            radius: RayePalette.controlRadius
-            color: button.pressed ? RayePalette.pressFill
-                 : button.hovered ? RayePalette.hoverFill : "transparent"
-            border.width: button.visualFocus ? RayePalette.focusWidth : 0
-            border.color: RayePalette.focus
+            radius: SlatePalette.controlRadius
+            color: button.pressed ? SlatePalette.pressFill
+                 : button.hovered ? SlatePalette.hoverFill : "transparent"
+            border.width: button.visualFocus ? SlatePalette.focusWidth : 0
+            border.color: SlatePalette.focus
         }
 
         contentItem: Canvas {
@@ -227,7 +227,7 @@ Item {
             implicitWidth: 16
             implicitHeight: 16
             property string glyph: button.glyph
-            property color ink: RayePalette.text
+            property color ink: SlatePalette.text
             onGlyphChanged: requestPaint()
             onInkChanged: requestPaint()
             onPaint: {

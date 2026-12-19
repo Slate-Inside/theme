@@ -1,32 +1,32 @@
-add_definitions(-DTRANSLATION_DOMAIN="raye_decoration")
+add_definitions(-DTRANSLATION_DOMAIN="slate_decoration")
 
 ################# includes #################
-include_directories(${CMAKE_SOURCE_DIR}/libraye-common)
-include_directories(${CMAKE_BINARY_DIR}/libraye-common)
+include_directories(${CMAKE_SOURCE_DIR}/libslate-common)
+include_directories(${CMAKE_BINARY_DIR}/libslate-common)
 
 ################# newt target #################
 ### plugin classes
-set(rayedecoration_SRCS
-    rayebutton.cpp
-    rayedecoration.cpp
-    rayesettingsprovider.cpp
-    rayeexceptionlist.cpp
-    rayedecorationmetrics.cpp
+set(slatedecoration_SRCS
+    slatebutton.cpp
+    slatedecoration.cpp
+    slatesettingsprovider.cpp
+    slateexceptionlist.cpp
+    slatedecorationmetrics.cpp
 )
 
 ### build library
-kconfig_add_kcfg_files(rayedecoration_SRCS rayesettings.kcfgc)
-add_library(rayedecoration MODULE
-    ${rayedecoration_SRCS}
-    ${rayedecoration_config_PART_FORMS_HEADERS})
+kconfig_add_kcfg_files(slatedecoration_SRCS slatesettings.kcfgc)
+add_library(slatedecoration MODULE
+    ${slatedecoration_SRCS}
+    ${slatedecoration_config_PART_FORMS_HEADERS})
 
-set_target_properties(rayedecoration PROPERTIES
-    OUTPUT_NAME org.raye.decoration
+set_target_properties(slatedecoration PROPERTIES
+    OUTPUT_NAME org.slate.decoration
 )
 
-target_link_libraries(rayedecoration
+target_link_libraries(slatedecoration
     PRIVATE
-        rayecommon6
+        slatecommon6
         Qt6::DBus
         KF6::CoreAddons
         KF6::ConfigGui
@@ -37,7 +37,7 @@ target_link_libraries(rayedecoration
         KF6::ColorScheme
 )
 
-install(TARGETS rayedecoration DESTINATION ${KDE_INSTALL_PLUGINDIR}/${KDECORATION_PLUGIN_DIR})
+install(TARGETS slatedecoration DESTINATION ${KDE_INSTALL_PLUGINDIR}/${KDECORATION_PLUGIN_DIR})
 
 add_subdirectory(config)
 

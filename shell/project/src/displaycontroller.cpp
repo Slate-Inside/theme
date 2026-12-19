@@ -47,7 +47,7 @@ void DisplayController::read()
     auto *op = new KScreen::GetConfigOperation();
     connect(op, &KScreen::GetConfigOperation::finished, this, [this](KScreen::ConfigOperation *done) {
         if (done->hasError()) {
-            qWarning() << "raye-project: cannot read the screens:" << done->errorString();
+            qWarning() << "slate-project: cannot read the screens:" << done->errorString();
             loaded({});
             return;
         }
@@ -160,7 +160,7 @@ void DisplayController::sent(const KScreen::ConfigPtr &config, bool ok, const QS
     m_busy = false;
     Q_EMIT busyChanged();
     if (!ok) {
-        qWarning() << "raye-project: the screens refused the change:" << error;
+        qWarning() << "slate-project: the screens refused the change:" << error;
         Q_EMIT failed();
         // some of it may have gone through: ask them where they are now
         read();

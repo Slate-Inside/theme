@@ -7,8 +7,8 @@ QtObject {
 
     property string appName: "Settings"
     property string appIcon: ""
-    property string publisher: "Raye Linux"
-    property string program: "/usr/bin/raye-settings"
+    property string publisher: "SlateOS"
+    property string program: "/usr/bin/slate-settings"
     property string command: ""
     property string actionId: "org.freedesktop.timedate1.set-timezone"
     property string message: "Authentication is required to set the system timezone."

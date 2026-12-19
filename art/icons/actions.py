@@ -1,4 +1,4 @@
-# Action icons of the Raye icon theme: what the toolbars and menus of every
+# Action icons of the Slate icon theme: what the toolbars and menus of every
 # app show. Drawn by lib.py; see symbolic.py for the glyph model they share
 # with the status icons: a 16 unit grid, 1 unit lines, round joins, in the
 # colour scheme's text colour, the accent for the one part a button acts on.
@@ -107,14 +107,14 @@ ACTIONS = {
     "view-fullscreen": lambda: G().line("M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10"),
     "view-list-details": lambda: G().line("M5 3.5H14M5 8H14M5 12.5H14")
                                     .fill(circle(2.5, 3.5, 1)).fill(circle(2.5, 8, 1)).fill(circle(2.5, 12.5, 1)),
-    "view-list-icons": lambda: G().line(rrect(2, 2, 5, 5, 1)).line(rrect(9, 2, 5, 5, 1))
+    "view-list-icons": lambda: G().line(rrect(2, 2, 5, 5, 1)).line(rrect(4, 4, 4, 5, 1))
                                   .line(rrect(2, 9, 5, 5, 1)).line(rrect(9, 9, 5, 5, 1)),
     "view-sort": lambda: G().line("M2 3.5H14M2 8H10M2 12.5H6"),
     "zoom-in": lambda: G().line(LENS).line("M10.3 10.3L14 14").line("M7 5V9M5 7H9"),
     "zoom-out": lambda: G().line(LENS).line("M10.3 10.3L14 14").line("M5 7H9"),
     "zoom-original": lambda: G().line(LENS).line("M10.3 10.3L14 14").fill(circle(7, 7, 1.4)),
     "zoom-fit-best": lambda: G().line("M2 5.5V2H5.5M10.5 2H14V5.5M14 10.5V14H10.5M5.5 14H2V10.5")
-                                .line(rrect(5, 5, 6, 6, 0.5)),
+                                .line(rrect(5, 5, 5, 6, 0.5)),
     # settings and menus
     "configure": gear,
     "settings-configure": lambda: gear().fill(circle(8, 8, 0.8), role="accent"),
@@ -122,7 +122,7 @@ ACTIONS = {
     # windows and dialogs
     "window-close": lambda: G().fill(bar(3.3, 3.3, 12.7, 12.7) + bar(12.7, 3.3, 3.3, 12.7)),
     "window-minimize": lambda: G().fill(rrect(2.5, 7.5, 11, 1, 0.5)),
-    "window-maximize": lambda: G().fill(ring(3, 3, 10, 10, 1)),
+    "window-maximize": lambda: G().fill(ring(3, 4, 4, 10, 1)),
     "window-restore": lambda: G().fill(ring(2.5, 5, 8.5, 8.5, 1))
                                  .fill(poly((5, 5), (5, 2), (14, 2), (14, 11), (11, 11),
                                             (11, 10), (13, 10), (13, 3), (6, 3), (6, 5))),
@@ -137,7 +137,7 @@ ACTIONS = {
     # media
     "media-playback-start": lambda: G().fill("M4 2.5L13.5 8L4 13.5Z"),
     "media-playback-pause": lambda: G().fill(rrect(3.5, 2.5, 3, 11, 0.5)).fill(rrect(9.5, 2.5, 3, 11, 0.5)),
-    "media-playback-stop": lambda: G().fill(rrect(3, 3, 10, 10, 1)),
+    "media-playback-stop": lambda: G().fill(rrect(3, 4, 4, 10, 1)),
     "media-skip-forward": lambda: G().fill("M2.5 3L10 8L2.5 13Z").fill(rrect(11, 3, 2.2, 10, 0.5)),
     "media-skip-backward": lambda: G().fill("M13.5 3L6 8L13.5 13Z").fill(rrect(2.8, 3, 2.2, 10, 0.5)),
     "media-record": lambda: G().fill(circle(8, 8, 5), role="negative"),

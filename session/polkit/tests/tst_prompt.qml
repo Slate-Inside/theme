@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import org.raye.signin
+import org.slate.signin
 import "../qml"
 
 TestCase {
@@ -12,8 +12,8 @@ TestCase {
     visible: true
 
     function initTestCase() {
-        RayePalette.assets = Qt.resolvedUrl("../../../assets/signin/")
-        RayePalette.eye = Qt.resolvedUrl("../../../assets/logo/raye-eye.png")
+        SlatePalette.assets = Qt.resolvedUrl("../../../assets/signin/")
+        SlatePalette.eye = Qt.resolvedUrl("../../../assets/logo/slate-eye.png")
         Motion.reducedMotion = true
     }
 
@@ -60,7 +60,7 @@ TestCase {
         var o = make()
         verify(hasText(o.prompt, "Do you want to allow this app to make changes to your device?"))
         verify(hasText(o.prompt, "Settings"))
-        verify(hasText(o.prompt, "Verified publisher: Raye Linux"))
+        verify(hasText(o.prompt, "Verified publisher: SlateOS"))
         verify(hasText(o.prompt, "Yes"))
         verify(hasText(o.prompt, "No"))
         verify(!hasText(o.prompt, "Publisher: Unknown"))
@@ -69,13 +69,13 @@ TestCase {
     function test_unknown() {
         var o = make({ publisher: "", appName: "install.sh", program: "/home/techoraye/install.sh" })
         verify(hasText(o.prompt, "Publisher: Unknown"))
-        verify(!hasText(o.prompt, "Verified publisher: Raye Linux"))
+        verify(!hasText(o.prompt, "Verified publisher: SlateOS"))
     }
 
     function test_french() {
         var o = make({}, "fr")
         verify(hasText(o.prompt, "Voulez-vous autoriser cette application à apporter des modifications à votre appareil ?"))
-        verify(hasText(o.prompt, "Éditeur vérifié : Raye Linux"))
+        verify(hasText(o.prompt, "Éditeur vérifié : SlateOS"))
         verify(hasText(o.prompt, "Oui"))
         verify(hasText(o.prompt, "Non"))
     }
@@ -87,7 +87,7 @@ TestCase {
         mouseClick(findChild(o.prompt, "detailsLink"))
         verify(details.visible)
         verify(hasText(o.prompt, "org.freedesktop.timedate1.set-timezone"))
-        verify(hasText(o.prompt, "/usr/bin/raye-settings"))
+        verify(hasText(o.prompt, "/usr/bin/slate-settings"))
         verify(hasText(o.prompt, "Program location"))
         verify(hasText(o.prompt, "Hide details"))
     }

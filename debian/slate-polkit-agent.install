@@ -1,0 +1,10 @@
+#!/bin/sh
+# The Slate admin prompt (session/polkit): the agent, its user unit, and the
+# two drop-ins that start it with Plasma in place of Plasma's own agent.
+# See debian/install-built.
+exec debian/install-built <<'LIST'
+usr/libexec/slate-polkit-agent
+usr/lib/systemd/user/slate-polkit-agent.service
+usr/lib/systemd/user/plasma-polkit-agent.service.d/slate-polkit-agent.conf
+usr/lib/systemd/user/plasma-workspace.target.d/slate-polkit-agent.conf
+LIST

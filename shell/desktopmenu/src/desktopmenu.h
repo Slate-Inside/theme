@@ -1,4 +1,4 @@
-// org.raye.desktopmenu: the right-click menu of the desktop and of the
+// org.slate.desktopmenu: the right-click menu of the desktop and of the
 // taskbar, in place of Plasma's. Desktop: View, Sort by, Refresh, New,
 // Display settings, Personalize, Open in Terminal. Taskbar: Task Manager,
 // Taskbar settings. View and Sort by write the desktop's Folder view

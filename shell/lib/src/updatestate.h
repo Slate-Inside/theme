@@ -1,7 +1,7 @@
-// What Raye Update is doing, for the Start menu's power button and the
-// rest of the shell: /var/lib/raye-update/state.json (the schema is in
+// What Slate Update is doing, for the Start menu's power button and the
+// rest of the shell: /var/lib/slate-update/state.json (the schema is in
 // the update repo, docs/state.md), and "Update and restart" / "Update and
-// shut down", which arm the downloaded updates through raye-update and
+// shut down", which arm the downloaded updates through slate-update and
 // then ask Plasma to restart so apps can save their work.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -72,13 +72,13 @@ class UpdateState : public QObject
     Q_PROPERTY(QDateTime pausedUntil READ pausedUntil NOTIFY changed)
     Q_PROPERTY(QDateTime lastCheck READ lastCheck NOTIFY changed)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
-    // in the group 50-raye-update.rules lets arm without a password: the
+    // in the group 50-slate-update.rules lets arm without a password: the
     // lock and Ctrl+Alt+Del screens cannot show a password prompt
     Q_PROPERTY(bool armsWithoutPassword READ armsWithoutPassword NOTIFY changed)
 
 public:
-    static constexpr const char *DefaultStatePath = "/var/lib/raye-update/state.json";
-    static constexpr const char *DefaultToolPath = "/usr/bin/raye-update";
+    static constexpr const char *DefaultStatePath = "/var/lib/slate-update/state.json";
+    static constexpr const char *DefaultToolPath = "/usr/bin/slate-update";
 
     explicit UpdateState(QObject *parent = nullptr);
     ~UpdateState() override;

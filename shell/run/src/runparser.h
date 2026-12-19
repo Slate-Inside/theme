@@ -46,7 +46,7 @@ public:
         // true when KIO can open this scheme (smb, sftp, settings...)
         std::function<bool(const QString &)> isKnownScheme;
         // true when this program only stands in for a Windows tool (the
-        // Windows layer's notepad, regedit): Raye's own app wins over it
+        // Windows layer's notepad, regedit): Slate's own app wins over it
         std::function<bool(const QString &)> isWindowsShim;
         // the first of these desktop ids that is installed, or empty
         std::function<QString(const QStringList &)> installedApp;
@@ -59,14 +59,14 @@ public:
     static Environment systemEnvironment();
 
     // Desktop ids to try for a Windows program name ("notepad", "cmd.exe"),
-    // most Raye-like first; empty when the name is not one of them.
+    // most Slate-like first; empty when the name is not one of them.
     static QStringList windowsAlias(const QString &name);
 
     // True when a program, followed through its links, belongs to the
-    // Windows layer: Wine itself or Raye's Windows commands.
+    // Windows layer: Wine itself or Slate's Windows commands.
     static bool isWindowsLayerPath(const QString &canonicalPath);
 
-    // The Raye Settings page for a Control Panel or Settings name
+    // The Slate Settings page for a Control Panel or Settings name
     // ("mmsys.cpl", "ms-settings:display", "winver"), or empty.
     static QString settingsPage(const QString &name);
 

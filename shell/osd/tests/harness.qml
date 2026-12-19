@@ -27,7 +27,7 @@ Window {
 
     Image {
         anchors.fill: parent
-        source: Qt.resolvedUrl("../../../wallpaper/Raye/contents/images/1920x1080.png")
+        source: Qt.resolvedUrl("../../../wallpaper/Slate/contents/images/1920x1080.png")
         fillMode: Image.PreserveAspectCrop
     }
     // the taskbar's place
@@ -35,7 +35,7 @@ Window {
         anchors.bottom: parent.bottom
         width: parent.width
         height: 48
-        color: "#d9140f20"
+        color: "#d9111213"
         Rectangle { width: parent.width; height: 1; color: "#17ffffff" }
     }
 

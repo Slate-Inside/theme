@@ -2,7 +2,7 @@
 import QtCore
 import QtQuick
 import QtTest
-import "../raye"
+import "../slate"
 
 TestCase {
     id: test
@@ -228,7 +228,7 @@ TestCase {
         ListModel {
             property int lastIndex: 0
             ListElement { file: "/usr/share/wayland-sessions/plasma.desktop"; name: "Plasma (Wayland)" }
-            ListElement { file: "/usr/share/wayland-sessions/raye-hyprland.desktop"; name: "Raye (Hyprland)" }
+            ListElement { file: "/usr/share/wayland-sessions/slate-hyprland.desktop"; name: "Slate (Hyprland)" }
             ListElement { file: "/usr/share/wayland-sessions/sway.desktop"; name: "Sway" }
         }
     }
@@ -266,7 +266,7 @@ TestCase {
         return a
     }
 
-    function test_rayeSessionsOnly() {
+    function test_slateSessionsOnly() {
         var a = withSessions({})
         compare(a.sessionChoices.length, 2)
         compare(a.sessionChoices[0].key, "plasma")
@@ -274,7 +274,7 @@ TestCase {
         compare(a.sessionKey, "plasma")
     }
 
-    function test_oneRayeSessionHidesThePicker() {
+    function test_oneSlateSessionHidesThePicker() {
         var a = make({ sessions: createTemporaryObject(plasmaOnlyComponent, test) })
         tryCompare(a, "currentIndex", 1)
         tryVerify(function () { return a.sessionChoices.length === 1 })
@@ -305,7 +305,7 @@ TestCase {
 
     function test_eachAccountKeepsItsDesktop() {
         var store = createTemporaryObject(storeComponent, test)
-        store.setValue("sessions/alex", "raye-hyprland.desktop")
+        store.setValue("sessions/alex", "slate-hyprland.desktop")
         var a = withSessions({ store: store })
         compare(a.sessionKey, "plasma")
         a.currentIndex = 0
@@ -319,16 +319,16 @@ TestCase {
     }
 
     // the file Settings > Personalization > Desktop environment writes
-    // (raye-settings' desktop-session helper, "set hyprland" for alex),
+    // (slate-settings' desktop-session helper, "set hyprland" for alex),
     // read through the real QtCore Settings the sign-in screen uses
     Component {
         id: helperFileComponent
-        Settings { location: Qt.resolvedUrl("data/raye-signin.conf") }
+        Settings { location: Qt.resolvedUrl("data/slate-signin.conf") }
     }
 
     function test_theDesktopChosenInSettingsIsUsed() {
         var store = createTemporaryObject(helperFileComponent, test)
-        compare(String(store.value("sessions/alex", "")), "raye-hyprland.desktop")
+        compare(String(store.value("sessions/alex", "")), "slate-hyprland.desktop")
         var a = withSessions({ store: store })
         a.currentIndex = 0
         compare(a.sessionKey, "hyprland")
@@ -342,7 +342,7 @@ TestCase {
         a.login("pw")
         compare(a.store.value("sessions/camille", ""), "")
         a.greeter.loginSucceeded()
-        compare(a.store.value("sessions/camille", ""), "raye-hyprland.desktop")
+        compare(a.store.value("sessions/camille", ""), "slate-hyprland.desktop")
     }
 
     function test_failureRemembersNothing() {
@@ -357,7 +357,7 @@ TestCase {
 
     function test_typedNameUsesItsDesktop() {
         var store = createTemporaryObject(storeComponent, test)
-        store.setValue("sessions/root", "raye-hyprland.desktop")
+        store.setValue("sessions/root", "slate-hyprland.desktop")
         var a = make({ users: null, sessions: createTemporaryObject(sessionsComponent, test), store: store })
         tryCompare(a, "showSessions", true)
         a.loginAs("root", "pw")

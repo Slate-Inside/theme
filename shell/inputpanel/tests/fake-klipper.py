@@ -2,7 +2,7 @@
 """A stand-in for Klipper on the session bus, to look at the clipboard
 page of the panel without a Plasma session:
 
-    dbus-run-session -- sh -c 'python3 fake-klipper.py & sleep 1; raye-inputpanel --clipboard'
+    dbus-run-session -- sh -c 'python3 fake-klipper.py & sleep 1; slate-inputpanel --clipboard'
 """
 
 import dbus
@@ -17,7 +17,7 @@ class Klipper(dbus.service.Object):
     def __init__(self, bus):
         super().__init__(bus, "/klipper")
         self.items = [
-            "https://raye.example.org/download",
+            "https://slate.example.org/download",
             "Meeting moved to Thursday at 10:30, room B.",
             "sudo apt install fonts-inter",
             "Dear Ana,\nthank you for the photos of the trip, they are lovely.\nSee you soon!",

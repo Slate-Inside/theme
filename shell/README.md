@@ -1,9 +1,9 @@
-# Raye shell
+# Slate shell
 
-The desktop shell of Raye Linux: taskbar, Start, quick settings, the
+The desktop shell of SlateOS: taskbar, Start, quick settings, the
 clock and its notifications, the window switcher, the on-screen displays
 and the small apps around them. It builds into one binary package,
-`raye-shell`, from this folder of the theme repo.
+`slate-shell`, from this folder of the theme repo.
 
 ## Layout
 
@@ -27,16 +27,16 @@ one. A `README.md`, `Messages.sh`, `tests/`, `dummydata/` or `*.qmlc` next
 to an applet's QML is never installed.
 
 QML modules built by a part go to `<build>/qml` (do not set your own
-`OUTPUT_DIRECTORY`), so applets and tests find `org.raye.shell` before
-it is installed. The `org.raye.ui` primitives of the theme come from
+`OUTPUT_DIRECTORY`), so applets and tests find `org.slate.shell` before
+it is installed. The `org.slate.ui` primitives of the theme come from
 `../qml`.
 
 ## Strings
 
 All text is in English and French. QML uses the domain forms only:
-`i18nd("raye_shell_<part>", "Text")`, `i18ndc`, `i18ndp`, `i18ndcp`. Each
+`i18nd("slate_shell_<part>", "Text")`, `i18ndc`, `i18ndp`, `i18ndcp`. Each
 part has its own domain and its French file is
-`po/fr/raye_shell_<part>.po`. `metadata.json` carries `Name[fr]` and
+`po/fr/slate_shell_<part>.po`. `metadata.json` carries `Name[fr]` and
 `Description[fr]`.
 
 ## Tests
@@ -44,13 +44,13 @@ part has its own domain and its French file is
 `ctest` runs them, and the package build runs `ctest`.
 
 - **plasmoidload** takes every applet of `plasmoids/` and checks:
-  - `metadata.json`: an `org.raye.*` folder name, the same `Id` (a
+  - `metadata.json`: an `org.slate.*` folder name, the same `Id` (a
     compiled applet has none: Plasma takes it from the plugin, so its
     target is named after the folder), `Plasma/Applet`, API version 6,
     name, description (both languages), icon, licence, version, authors,
     and a `contents/ui/main.qml` for applets made of QML;
   - `contents/config/main.xml` is a valid KConfigXT file;
-  - every `i18n` call has a `raye_shell_*` domain, plain string literals,
+  - every `i18n` call has a `slate_shell_*` domain, plain string literals,
     and a French string that is not empty, not fuzzy, and has the same
     `%1`, `%2`... as the English; no `qsTr()`;
   - the QML compiles (applets made of QML only);
@@ -65,7 +65,7 @@ part has its own domain and its French file is
 The runs need `plasmawindowed` and `dbus-run-session` but no display:
 they use the offscreen platform and a private D-Bus session that starts
 no service, so nothing outlives a run. A run lasts 4 seconds per applet
-and language; `RAYE_SHELL_LOAD_MS` changes that.
+and language; `SLATE_SHELL_LOAD_MS` changes that.
 
 Build and test this folder alone:
 

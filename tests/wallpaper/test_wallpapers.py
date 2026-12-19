@@ -1,5 +1,5 @@
-# The Raye wallpapers: drawn by art/wallpapers.py, committed, installed by
-# raye-theme. At least six, dark and light, none of them a violet haze.
+# The Slate wallpapers: drawn by art/wallpapers.py, committed, installed by
+# slate-theme. At least six, dark and light, none of them a violet haze.
 import json
 import pathlib
 import re
@@ -9,9 +9,9 @@ from PIL import Image
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 WALL = REPO / "wallpaper"
-INSTALL = (REPO / "debian" / "raye-theme.install").read_text(encoding="utf-8")
+INSTALL = (REPO / "debian" / "slate-theme.install").read_text(encoding="utf-8")
 FIXED = sorted(p for p in WALL.iterdir()
-               if p.name.startswith("Raye") and (p / "contents" / "images").is_dir())
+               if p.name.startswith("Slate") and (p / "contents" / "images").is_dir())
 
 
 def pictures(pkg):
@@ -60,5 +60,5 @@ def test_violet_is_a_detail(pkg):
 
 
 def test_default_keeps_the_names_the_sign_in_screen_reads():
-    names = {f.name for f in pictures(WALL / "Raye")}
+    names = {f.name for f in pictures(WALL / "Slate")}
     assert {"3840x2160.png", "1920x1080.png"} <= names

@@ -10,20 +10,20 @@
 # owner tried it in November 2026 and turned it back off).
 [General]
 count=3
-rules=raye-new-windows,raye-setup-fullscreen,raye-flstudio-windowed
+rules=slate-new-windows,slate-setup-fullscreen,slate-flstudio-windowed
 
-[raye-new-windows]
+[slate-new-windows]
 Description=New windows open centred
 ignoregeometry=true
 ignoregeometryrule=3
 types=1
 
-# Raye Setup (Calamares) fills the screen it is on, with no frame, and cannot be
+# Slate Setup (Calamares) fills the screen it is on, with no frame, and cannot be
 # moved or resized. Its own "fullscreen" only maximizes, and a maximized window
 # could be dragged off its place: the accessibility box, drawn from the bottom
 # of the screen, then landed away from Setup's own bar. Rule 2 is "force".
-[raye-setup-fullscreen]
-Description=Raye Setup fills the screen
+[slate-setup-fullscreen]
+Description=Slate Setup fills the screen
 wmclass=calamares
 wmclassmatch=2
 wmclasscomplete=false
@@ -34,16 +34,16 @@ noborder=true
 noborderrule=2
 
 # FL Studio draws no titlebar of its own: keep its main window decorated so
-# it can be moved. Its maximize stops at the taskbar because raye-windows-apps
+# it can be moved. Its maximize stops at the taskbar because slate-windows-apps
 # gives Xwayland KWin's work area; fullscreen is not forced off here, as Wine
 # waits for KWin to confirm a fullscreen change and a forced "no" never
 # answers (the window then would not move after a restore). FL
 # also reports its normal windows as fixed-size, which hides KWin's maximize
-# button; lift only the maximum-size limit so Raye's controls can maximize
+# button; lift only the maximum-size limit so Slate's controls can maximize
 # them. FL doesn't mark its main window closeable, either; it does accept
-# WM_DELETE_WINDOW, so force that action for Raye's close button. Dialogs
+# WM_DELETE_WINDOW, so force that action for Slate's close button. Dialogs
 # (including the startup welcome window) are not matched.
-[raye-flstudio-windowed]
+[slate-flstudio-windowed]
 Description=Keep the taskbar visible with FL Studio
 wmclass=fl64.exe
 wmclassmatch=1

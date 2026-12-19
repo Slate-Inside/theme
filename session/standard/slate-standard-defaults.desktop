@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Slate defaults for KDE Plasma (standard)
+Exec=/usr/libexec/slate-standard-defaults
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

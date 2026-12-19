@@ -1,12 +1,12 @@
-// The Raye shell on Hyprland: a taskbar and a wallpaper on every screen,
+// The Slate shell on Hyprland: a taskbar and a wallpaper on every screen,
 // one Start, one quick settings panel, the toasts and the volume display,
 // and what the keys
 // bound in hyprland.conf ask for (ShellBus).
 import QtQuick
 import QtQuick.Window
 import org.kde.notificationmanager as NotificationManager
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 
 import "hyprlogic.js" as Logic
 
@@ -38,7 +38,7 @@ Item {
 
     Loader {
         id: systemLoader
-        source: Views.url("org.raye.quicksettings", "Backend.qml")
+        source: Views.url("org.slate.quicksettings", "Backend.qml")
     }
 
     NotificationManager.Notifications {

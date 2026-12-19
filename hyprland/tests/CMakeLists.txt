@@ -1,4 +1,4 @@
-# Tests of raye-hyprland: the decisions (hyprlogic.js), the link to
+# Tests of slate-hyprland: the decisions (hyprlogic.js), the link to
 # Hyprland against a stand-in for its sockets, and the session (its
 # settings parsed by the Hyprland of the build, every Windows key bound).
 
@@ -21,8 +21,8 @@ add_test(NAME hyprland-session
 set_tests_properties(hyprland-session PROPERTIES TIMEOUT 300 ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
 
 add_executable(tst_titlebar tst_titlebar.cpp)
-target_link_libraries(tst_titlebar PRIVATE rayetitlebar-logic Qt6::Test KF6::ConfigCore)
-target_compile_definitions(tst_titlebar PRIVATE RAYE_RAYERC="${CMAKE_CURRENT_SOURCE_DIR}/../../style/kstyle/rayerc")
+target_link_libraries(tst_titlebar PRIVATE slatetitlebar-logic Qt6::Test KF6::ConfigCore)
+target_compile_definitions(tst_titlebar PRIVATE SLATE_SLATERC="${CMAKE_CURRENT_SOURCE_DIR}/../../style/kstyle/slaterc")
 add_test(NAME hyprland-titlebar COMMAND tst_titlebar)
 set_tests_properties(hyprland-titlebar PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
@@ -33,5 +33,5 @@ target_link_libraries(tst_views PRIVATE Qt6::Test Qt6::Gui Qt6::Qml KF6::ConfigC
 add_test(NAME hyprland-wallpaper COMMAND tst_views)
 
 add_test(NAME hyprland-single-instance
-    COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/single-instance.sh $<TARGET_FILE:raye-hypr-shell>)
+    COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/single-instance.sh $<TARGET_FILE:slate-hypr-shell>)
 set_tests_properties(hyprland-single-instance PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)

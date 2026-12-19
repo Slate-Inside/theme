@@ -9,7 +9,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BACKEND = os.path.join(ROOT, "shell", "plasmoids", "org.raye.start", "contents", "ui", "Backend.qml")
+BACKEND = os.path.join(ROOT, "shell", "plasmoids", "org.slate.start", "contents", "ui", "Backend.qml")
 
 
 def calls():

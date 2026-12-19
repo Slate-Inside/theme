@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Pictures for the GRUB menu of an installed Raye (grub/raye/):
+# Pictures for the GRUB menu of an installed Slate (grub/slate/):
 #
 #   background.png     the night background
 #   logo.png           the eye at rest, centred in its square
@@ -8,11 +8,11 @@
 #                      cut in three so GRUB can stretch the middle
 #   hint.png           the keys that drive the menu: ↑ ↓ and Enter
 #   timer_*.png        the countdown bar, empty and filled
-#   icons/raye.png     the eye, beside every Raye entry (--class raye)
+#   icons/slate.png     the eye, beside every Slate entry (--class slate)
 #   icons/os.png       a screen, beside any other system (--class os)
 #
 # Under Secure Boot the signed GRUB refuses every font read from disk,
-# so whatever must look like Raye is a picture. The entry titles can't
+# so whatever must look like Slate is a picture. The entry titles can't
 # be: they come from update-grub (kernel versions, the disk Windows is
 # on), so GRUB draws them, in Inter when it may load it and in its own
 # Unifont when it can't. The live image draws its menu with the same
@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eye  # noqa: E402
 import render  # noqa: E402
 
-OUT = os.path.join(render.ROOT, "grub", "raye")
+OUT = os.path.join(render.ROOT, "grub", "slate")
 INTER = "/usr/share/fonts/opentype/inter"
 
 ROW = 44           # height of one menu entry, must match theme.txt
@@ -38,10 +38,10 @@ ICON = 32          # icon_width and icon_height in theme.txt
 LOGO = 220
 TIMER_W, TIMER_H = 200, 28   # GRUB makes a progress bar a text line high
 
-TEXT = (243, 234, 255)
-SECONDARY = (185, 168, 214)
-QUIET = (141, 126, 176)
-ACCENT = (123, 60, 255)
+TEXT = (237, 238, 239)
+SECONDARY = (174, 176, 181)
+QUIET = (132, 134, 139)
+ACCENT = (102, 107, 119)
 
 S = 4              # draw big, scale down
 
@@ -55,8 +55,8 @@ def highlight() -> None:
     w, h, r = 3 * ROW * S, ROW * S, ROW * S // 2 - 2 * S
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ImageDraw.Draw(img).rounded_rectangle(
-        (0, 0, w - 1, h - 1), radius=r, fill=(123, 60, 255, 150),
-        outline=(184, 140, 255, 220), width=S)
+        (0, 0, w - 1, h - 1), radius=r, fill=(102, 107, 119, 150),
+        outline=(158, 162, 172, 220), width=S)
     img = shrink(img, (3 * ROW, ROW))
     edge = ROW // 2
     img.crop((0, 0, edge, ROW)).save(os.path.join(OUT, "select_w.png"))
@@ -75,7 +75,7 @@ def whole_eye(width: float, size: int) -> Image.Image:
 
 
 def screen_icon() -> Image.Image:
-    """Outline of a display on its foot: any system that isn't Raye."""
+    """Outline of a display on its foot: any system that isn't Slate."""
     u = S * ICON / 28     # drawn on a 28 grid
     img = Image.new("RGBA", (ICON * S, ICON * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -129,7 +129,7 @@ def main() -> None:
     hint().save(os.path.join(OUT, "hint.png"), optimize=True)
     stripe(TEXT, 36).save(os.path.join(OUT, "timer_c.png"))
     stripe(ACCENT, 255).save(os.path.join(OUT, "timer_fill_c.png"))
-    whole_eye(1.0, ICON).save(os.path.join(OUT, "icons", "raye.png"), optimize=True)
+    whole_eye(1.0, ICON).save(os.path.join(OUT, "icons", "slate.png"), optimize=True)
     screen_icon().save(os.path.join(OUT, "icons", "os.png"), optimize=True)
 
 

@@ -3,8 +3,8 @@
 // leaves. `controller` is the part that knows the screens.
 import QtQuick
 import org.kde.kirigami as Kirigami
-import org.raye.ui
-import org.raye.shell
+import org.slate.ui
+import org.slate.shell
 
 FocusScope {
     id: panel
@@ -29,10 +29,10 @@ FocusScope {
 
     function label(mode) {
         switch (mode) {
-        case "pc-only": return i18nd("raye_shell_project", "PC screen only")
-        case "duplicate": return i18nd("raye_shell_project", "Duplicate")
-        case "extend": return i18nd("raye_shell_project", "Extend")
-        case "second-only": return i18nd("raye_shell_project", "Second screen only")
+        case "pc-only": return i18nd("slate_shell_project", "PC screen only")
+        case "duplicate": return i18nd("slate_shell_project", "Duplicate")
+        case "extend": return i18nd("slate_shell_project", "Extend")
+        case "second-only": return i18nd("slate_shell_project", "Second screen only")
         }
         return ""
     }
@@ -125,7 +125,7 @@ FocusScope {
                     x: 16
                     height: 32
                     verticalAlignment: Text.AlignVCenter
-                    text: i18nd("raye_shell_project", "Project")
+                    text: i18nd("slate_shell_project", "Project")
                     font: ShellTokens.bodyStrong
                     color: ShellTokens.text
                 }
@@ -211,7 +211,7 @@ FocusScope {
                     visible: !!panel.controller && panel.controller.ready && !panel.canChoose
                     topPadding: 6
                     wrapMode: Text.WordWrap
-                    text: i18nd("raye_shell_project", "Connect another screen to use these.")
+                    text: i18nd("slate_shell_project", "Connect another screen to use these.")
                     font: ShellTokens.caption
                     color: ShellTokens.textSecondary
                 }
@@ -257,7 +257,7 @@ FocusScope {
                         Text {
                             id: linkText
                             anchors.verticalCenter: parent.verticalCenter
-                            text: i18nd("raye_shell_project", "Display settings")
+                            text: i18nd("slate_shell_project", "Display settings")
                             font: ShellTokens.body
                             color: ShellTokens.text
                         }

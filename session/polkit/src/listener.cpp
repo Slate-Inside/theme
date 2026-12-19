@@ -22,20 +22,20 @@
 
 #include <memory>
 
-Q_LOGGING_CATEGORY(lcAgent, "raye.polkitagent", QtWarningMsg)
+Q_LOGGING_CATEGORY(lcAgent, "slate.polkitagent", QtWarningMsg)
 
 // ---- the GObject that polkit-agent-1 talks to -------------------------
 
-struct RayeListener {
+struct SlateListener {
     PolkitAgentListener parent;
     Listener *owner;
 };
 
-struct RayeListenerClass {
+struct SlateListenerClass {
     PolkitAgentListenerClass parent_class;
 };
 
-G_DEFINE_TYPE(RayeListener, raye_listener, POLKIT_AGENT_TYPE_LISTENER)
+G_DEFINE_TYPE(SlateListener, slate_listener, POLKIT_AGENT_TYPE_LISTENER)
 
 namespace
 {
@@ -47,7 +47,7 @@ QString str(const gchar *s)
 
 void onCancelled(GCancellable *, gpointer task)
 {
-    auto *self = reinterpret_cast<RayeListener *>(g_task_get_source_object(G_TASK(task)));
+    auto *self = reinterpret_cast<SlateListener *>(g_task_get_source_object(G_TASK(task)));
     self->owner->cancel(task);
 }
 
@@ -55,7 +55,7 @@ void initiateAuthentication(PolkitAgentListener *listener, const gchar *actionId
                             const gchar *iconName, PolkitDetails *details, const gchar *cookie, GList *identities,
                             GCancellable *cancellable, GAsyncReadyCallback callback, gpointer userData)
 {
-    auto *self = reinterpret_cast<RayeListener *>(listener);
+    auto *self = reinterpret_cast<SlateListener *>(listener);
     GTask *task = g_task_new(listener, cancellable, callback, userData);
 
     Listener::Pending p;
@@ -106,12 +106,12 @@ gboolean initiateAuthenticationFinish(PolkitAgentListener *, GAsyncResult *resul
 
 } // namespace
 
-static void raye_listener_init(RayeListener *self)
+static void slate_listener_init(SlateListener *self)
 {
     self->owner = nullptr;
 }
 
-static void raye_listener_class_init(RayeListenerClass *klass)
+static void slate_listener_class_init(SlateListenerClass *klass)
 {
     auto *listener = POLKIT_AGENT_LISTENER_CLASS(klass);
     listener->initiate_authentication = initiateAuthentication;
@@ -207,7 +207,7 @@ QString selfName()
 Listener::Listener(QObject *parent)
     : QObject(parent)
 {
-    auto *gobject = static_cast<RayeListener *>(g_object_new(raye_listener_get_type(), nullptr));
+    auto *gobject = static_cast<SlateListener *>(g_object_new(slate_listener_get_type(), nullptr));
     gobject->owner = this;
     m_gobject = gobject;
 }
@@ -229,7 +229,7 @@ bool Listener::registerAgent(QString *errorText)
         return false;
     }
     m_registration = polkit_agent_listener_register(POLKIT_AGENT_LISTENER(m_gobject), POLKIT_AGENT_REGISTER_FLAGS_NONE,
-                                                    subject, "/org/raye/PolkitAgent", nullptr, &error);
+                                                    subject, "/org/slate/PolkitAgent", nullptr, &error);
     g_object_unref(subject);
     if (!m_registration) {
         *errorText = str(error ? error->message : nullptr);
@@ -324,7 +324,7 @@ void Listener::open(const AppInfo::Caller &caller)
                                    + QStringLiteral("/kdeglobals"),
                                QSettings::IniFormat);
     const bool still = kdeglobals.value(QStringLiteral("KDE/AnimationDurationFactor"), 1.0).toDouble() == 0.0;
-    if (QObject *motion = qml->singletonInstance<QObject *>(QStringLiteral("org.raye.signin"), QStringLiteral("Motion")))
+    if (QObject *motion = qml->singletonInstance<QObject *>(QStringLiteral("org.slate.signin"), QStringLiteral("Motion")))
         motion->setProperty("reducedMotion", still);
     m_prompt->show(qml);
 }

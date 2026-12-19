@@ -11,7 +11,7 @@
 
 class QQmlEngine;
 
-namespace RayeShellCheck
+namespace SlateShellCheck
 {
 
 struct Problem {
@@ -95,4 +95,4 @@ RunResult runApplet(const QString &id, const RunOptions &options);
 // classifyRunLog() plus a word when the applet did not stay up.
 QList<Problem> checkRun(const RunResult &result, const QString &id);
 
-} // namespace RayeShellCheck
+} // namespace SlateShellCheck

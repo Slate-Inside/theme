@@ -1,8 +1,8 @@
-// Where the Raye views the shell reuses are: the files of the installed
+// Where the Slate views the shell reuses are: the files of the installed
 // taskbar, Start, quick settings and clock applets, and the wallpaper.
 // A compiled applet has no QML on disk: its views are copied to
-// raye/hyprland/views/<id>/contents/ui (RAYE_HYPR_VIEWS in CMakeLists.txt).
-// RAYE_PLASMOIDS_DIR points at another folder of applets (the source tree
+// slate/hyprland/views/<id>/contents/ui (SLATE_HYPR_VIEWS in CMakeLists.txt).
+// SLATE_PLASMOIDS_DIR points at another folder of applets (the source tree
 // in tests).
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -32,12 +32,12 @@ public:
 
     // contents/ui/<file> of an applet, empty when it is not installed
     Q_INVOKABLE QUrl url(const QString &applet, const QString &file) const;
-    // a file of the Raye on-screen display (raye-shell's shell/osd, copied to
-    // raye/hyprland/views/osd), empty when it is not installed;
-    // RAYE_SHELL_OSD_DIR points at another folder
+    // a file of the Slate on-screen display (slate-shell's shell/osd, copied to
+    // slate/hyprland/views/osd), empty when it is not installed;
+    // SLATE_SHELL_OSD_DIR points at another folder
     Q_INVOKABLE QUrl osd(const QString &file) const;
-    // the Raye wallpaper's picture closest to (and not smaller than) size
-    Q_INVOKABLE QUrl wallpaper(const QSize &size, const QString &name = QStringLiteral("Raye")) const;
+    // the Slate wallpaper's picture closest to (and not smaller than) size
+    Q_INVOKABLE QUrl wallpaper(const QSize &size, const QString &name = QStringLiteral("Slate")) const;
     // what the user picked for the Plasma desktop of this screen:
     // { source: url } for a picture, { color } for a plain colour, empty
     // when there is nothing to follow (no Plasma settings, another kind

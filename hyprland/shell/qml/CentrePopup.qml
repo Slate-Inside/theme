@@ -3,8 +3,8 @@
 // above the clock, fed from the shell's notification history.
 import QtQuick
 import org.kde.notificationmanager as NotificationManager
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 
 import "hyprlogic.js" as Logic
 
@@ -15,7 +15,7 @@ Flyout {
     // the history the clock's badge counts
     property var badgeModel
     property int focusMinutes: 30
-    layerName: "raye-centre"
+    layerName: "slate-centre"
     content: loader.item
     readonly property bool open: visible
     readonly property bool doNotDisturb: Logic.dndActive(settings.notificationsInhibitedUntil, now,
@@ -95,7 +95,7 @@ Flyout {
         function requestAgenda(from, to) {}
         function openCalendar(day, isNew) {
             popup.close()
-            Launcher.openUrl("raye-calendar:?" + (isNew ? "new=" : "day=") + day)
+            Launcher.openUrl("slate-calendar:?" + (isNew ? "new=" : "day=") + day)
         }
     }
 
@@ -103,7 +103,7 @@ Flyout {
         id: loader
         focus: true
         active: false
-        source: Views.url("org.raye.clock", "Centre.qml")
+        source: Views.url("org.slate.clock", "Centre.qml")
         // the cards' shadow margin sits outside the 12 px from the edges
         // the far corner of the free screen; under a bar at the top
         anchors.right: parent.right

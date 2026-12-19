@@ -1,11 +1,11 @@
-// What the Raye shell decides on Hyprland, kept apart from the windows so
+// What the Slate shell decides on Hyprland, kept apart from the windows so
 // tests can run it: the taskbar rows made from Hyprland's client list, the
 // requests sent back to it, and where Win+arrows puts a window.
 .pragma library
 
 // Minimized windows wait on a special workspace: Hyprland has no
 // minimized state of its own.
-var MINIMIZED = "special:raye-minimized"
+var MINIMIZED = "special:slate-minimized"
 
 function isMinimized(client) {
     return !!(client && client.workspace && client.workspace.name === MINIMIZED)

@@ -1,4 +1,4 @@
-# Raye defaults: lock the screen just before it turns off, so the lock
+# Slate defaults: lock the screen just before it turns off, so the lock
 # follows "Turn my screen off after". Once locked, the screen goes dark
 # after one minute, as on Windows. The timeouts stay Plasma's defaults.
 

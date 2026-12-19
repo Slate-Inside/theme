@@ -2,13 +2,13 @@
 // pill as on Plasma (OsdItem.qml), against the taskbar of the screen with
 // the focus, centred along it, the pill 24 px from the bar (from the
 // bottom of the screen when the bar hides). The keys bound in
-// hyprland.conf ask for it (org.raye.HyprShell.Osd).
+// hyprland.conf ask for it (org.slate.HyprShell.Osd).
 import QtQuick
 import QtQuick.Window
 import org.kde.layershell as LayerShell
 import org.kde.plasma.private.volume
-import org.raye.hypr
-import org.raye.shell
+import org.slate.hypr
+import org.slate.shell
 
 import "hyprlogic.js" as Logic
 
@@ -43,7 +43,7 @@ Window {
     // item's window, which never shows, before showing this one
     transientParent: null
 
-    LayerShell.Window.scope: "raye-osd"
+    LayerShell.Window.scope: "slate-osd"
     // above everything, fullscreen games included
     LayerShell.Window.layer: LayerShell.Window.LayerOverlay
     // one edge only: the compositor centres it along the bar, and with no

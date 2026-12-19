@@ -1,6 +1,6 @@
 // One screen of the gallery, composed the way the greeters compose it.
 import QtQuick
-import org.raye.signin
+import org.slate.signin
 
 Item {
     id: scene
@@ -68,9 +68,9 @@ Item {
 
     UserList {
         id: list
-        x: RayePalette.listEdge
+        x: SlatePalette.listEdge
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: RayePalette.listEdge
+        anchors.bottomMargin: SlatePalette.listEdge
         visible: scene.isSignIn && !scene.lockScreen && count > 1
         model: scene.users
         currentIndex: 0
@@ -86,8 +86,8 @@ Item {
         visible: scene.isSignIn
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.rightMargin: RayePalette.edge
-        anchors.bottomMargin: RayePalette.edge + keyboard.occupied
+        anchors.rightMargin: SlatePalette.edge
+        anchors.bottomMargin: SlatePalette.edge + keyboard.occupied
         networkIcon: "network-wired"
         layoutCode: Strings.language === "fr" ? "FR" : "US"
         showLayout: true

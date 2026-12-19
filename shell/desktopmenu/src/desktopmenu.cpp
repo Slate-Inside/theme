@@ -108,11 +108,11 @@ QString DesktopMenu::localFolder() const
     return QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
 }
 
-static void fill(QMenu *menu, QList<QAction *> *flat, QObject *holder, const QList<RayeMenu::Entry> &entries,
-                 const std::function<QAction *(const RayeMenu::Entry &)> &make)
+static void fill(QMenu *menu, QList<QAction *> *flat, QObject *holder, const QList<SlateMenu::Entry> &entries,
+                 const std::function<QAction *(const SlateMenu::Entry &)> &make)
 {
     QActionGroup *group = nullptr;
-    for (const RayeMenu::Entry &e : entries) {
+    for (const SlateMenu::Entry &e : entries) {
         QAction *a = make(e);
         if (!a)
             continue;
@@ -138,11 +138,11 @@ void DesktopMenu::build()
     m_holder = new QObject(this);
 
     Plasma::Containment *c = containment();
-    const RayeMenu::Kind kind = c ? RayeMenu::kindFor(c->containmentType(), c->formFactor()) : RayeMenu::Kind::None;
-    const auto folder = RayeMenu::FolderSettings::fromMap(folderValues());
-    const QList<RayeMenu::Entry> entries = RayeMenu::entries(kind, folder);
+    const SlateMenu::Kind kind = c ? SlateMenu::kindFor(c->containmentType(), c->formFactor()) : SlateMenu::Kind::None;
+    const auto folder = SlateMenu::FolderSettings::fromMap(folderValues());
+    const QList<SlateMenu::Entry> entries = SlateMenu::entries(kind, folder);
 
-    std::function<QAction *(const RayeMenu::Entry &)> make = [&](const RayeMenu::Entry &e) -> QAction * {
+    std::function<QAction *(const SlateMenu::Entry &)> make = [&](const SlateMenu::Entry &e) -> QAction * {
         if (e.separator) {
             auto *sep = new QAction(m_holder);
             sep->setSeparator(true);
@@ -165,7 +165,7 @@ void DesktopMenu::build()
         a->setCheckable(e.checkable);
         a->setChecked(e.checked);
         a->setEnabled(e.enabled);
-        a->setData(RayeMenu::settingsPageFor(e.id));
+        a->setData(SlateMenu::settingsPageFor(e.id));
         if (!e.children.isEmpty()) {
             auto *sub = new QMenu();
             m_menus.append(sub);
@@ -196,18 +196,18 @@ static void startJob(KJob *job)
 
 void DesktopMenu::trigger(const QString &id)
 {
-    const auto folder = RayeMenu::FolderSettings::fromMap(folderValues());
-    const QVariantMap changes = RayeMenu::changesFor(id, folder);
+    const auto folder = SlateMenu::FolderSettings::fromMap(folderValues());
+    const QVariantMap changes = SlateMenu::changesFor(id, folder);
     if (!changes.isEmpty()) {
         applyFolderValues(changes);
         return;
     }
 
-    const QString page = RayeMenu::settingsPageFor(id);
+    const QString page = SlateMenu::settingsPageFor(id);
     if (!page.isEmpty()) {
-        // no shell: the page goes to raye-settings as one argument
-        auto *job = new KIO::CommandLauncherJob(u"raye-settings"_s, {u"--page"_s, page});
-        job->setDesktopName(u"org.raye.settings"_s);
+        // no shell: the page goes to slate-settings as one argument
+        auto *job = new KIO::CommandLauncherJob(u"slate-settings"_s, {u"--page"_s, page});
+        job->setDesktopName(u"org.slate.settings"_s);
         startJob(job);
         return;
     }
@@ -220,11 +220,11 @@ void DesktopMenu::trigger(const QString &id)
         job->setWorkingDirectory(localFolder());
         startJob(job);
     } else if (id == u"task-manager"_s) {
-        // Raye's own first, the KDE monitor only as a fallback:
-        // raye-taskmanager is a package of its own and may be absent,
+        // Slate's own first, the KDE monitor only as a fallback:
+        // slate-taskmanager is a package of its own and may be absent,
         // and a menu item that does nothing is worse than one that is
         // not shown.
-        for (const QString &name : {u"org.raye.taskmanager"_s, u"org.kde.plasma-systemmonitor"_s}) {
+        for (const QString &name : {u"org.slate.taskmanager"_s, u"org.kde.plasma-systemmonitor"_s}) {
             const KService::Ptr service = KService::serviceByDesktopName(name);
             if (service) {
                 startJob(new KIO::ApplicationLauncherJob(service));
@@ -239,8 +239,8 @@ void DesktopMenu::stepIconSize(int by)
     // one gate, not two: applyFolderValues refuses a containment that has
     // no such setting (a panel, the plain desktop), so a second check here
     // would be a branch no test could ever turn red
-    const auto folder = RayeMenu::FolderSettings::fromMap(folderValues());
-    const int next = std::clamp(folder.iconSize + by, RayeMenu::SmallestIcons, RayeMenu::BiggestIcons);
+    const auto folder = SlateMenu::FolderSettings::fromMap(folderValues());
+    const int next = std::clamp(folder.iconSize + by, SlateMenu::SmallestIcons, SlateMenu::BiggestIcons);
     if (next != folder.iconSize)
         // it stops at the ends rather than wrapping round: a wheel that
         // jumped from the biggest icons back to the smallest would look

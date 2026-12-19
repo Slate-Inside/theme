@@ -168,7 +168,7 @@ GalleryPage *makeWidgetButtons(const PageContext &)
                  {toolButton(QStringLiteral("edit-cut"), QStringLiteral("Cut"), Qt::ToolButtonIconOnly), tbChecked,
                   tbPressed, tbOff, tbMenu, tbInstant});
 
-    auto *link = new QCommandLinkButton(QStringLiteral("Restart now"), QStringLiteral("Your files are safe. Raye opens them again."));
+    auto *link = new QCommandLinkButton(QStringLiteral("Restart now"), QStringLiteral("Your files are safe. Slate opens them again."));
     page->addRow(QStringLiteral("Command link"), {link});
 
     auto *box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply);

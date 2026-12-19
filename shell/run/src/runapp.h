@@ -1,4 +1,4 @@
-// How raye-run sets up its application object, shared with the tests.
+// How slate-run sets up its application object, shared with the tests.
 #pragma once
 
 class QGuiApplication;

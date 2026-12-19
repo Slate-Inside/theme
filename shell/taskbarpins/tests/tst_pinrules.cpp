@@ -6,7 +6,7 @@
 
 #include <QTest>
 
-using namespace RayePins;
+using namespace SlatePins;
 using namespace Qt::StringLiterals;
 
 class PinRulesTest : public QObject

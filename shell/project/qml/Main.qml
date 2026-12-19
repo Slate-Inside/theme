@@ -2,7 +2,7 @@
 // leaves when something else gets the keyboard.
 import QtQuick
 import QtQuick.Window
-import org.raye.shell
+import org.slate.shell
 
 Window {
     id: root
@@ -13,7 +13,7 @@ Window {
     height: panelItem.height
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     color: "transparent"
-    title: i18nd("raye_shell_project", "Project")
+    title: i18nd("slate_shell_project", "Project")
 
     property bool hadFocus: false
     onActiveChanged: {

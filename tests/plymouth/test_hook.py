@@ -1,4 +1,4 @@
-"""The Raye boot screen: the initramfs hook, the script template and its
+"""The Slate boot screen: the initramfs hook, the script template and its
 words. The pictures and the script are drawn for real by run.sh (needs
 plymouthd and X); these tests need only sh and awk."""
 
@@ -11,10 +11,10 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-THEME = REPO / "plymouth" / "raye"
-HOOK = REPO / "initramfs" / "raye-plymouth"
-BOOT_SCRIPTS = ["init-premount/raye-plymouth-tpm", "init-bottom/raye-plymouth"]
-THEME_PATH = "usr/share/plymouth/themes/raye"
+THEME = REPO / "plymouth" / "slate"
+HOOK = REPO / "initramfs" / "slate-plymouth"
+BOOT_SCRIPTS = ["init-premount/slate-plymouth-tpm", "init-bottom/slate-plymouth"]
+THEME_PATH = "usr/share/plymouth/themes/slate"
 
 
 def strings(lang: str) -> dict[str, str]:
@@ -28,7 +28,7 @@ def strings(lang: str) -> dict[str, str]:
 
 
 def template_keys() -> set[str]:
-    return set(re.findall(r"@([a-z0-9_]+)@", (THEME / "raye.script.in").read_text()))
+    return set(re.findall(r"@([a-z0-9_]+)@", (THEME / "slate.script.in").read_text()))
 
 
 @pytest.fixture
@@ -82,7 +82,7 @@ def run_hook(root: Path, destdir: Path, fakebin: Path, *args: str) -> subprocess
     env = {
         "PATH": f"{fakebin}:/usr/bin:/bin",
         "DESTDIR": str(destdir),
-        "RAYE_PLYMOUTH_ROOT": str(root),
+        "SLATE_PLYMOUTH_ROOT": str(root),
     }
     return subprocess.run(["sh", str(HOOK), *args], env=env, capture_output=True,
                           text=True, check=False)
@@ -130,7 +130,7 @@ def test_system_language_picks_its_words(system, fakebin, tmp_path, locale, word
     dest = initramfs(tmp_path)
     r = run_hook(system, dest, fakebin)
     assert r.returncode == 0, r.stderr
-    script = (dest / THEME_PATH / "raye.script").read_text(encoding="utf-8")
+    script = (dest / THEME_PATH / "slate.script").read_text(encoding="utf-8")
     assert f'"{word}"' in script
 
 
@@ -156,14 +156,14 @@ def test_french_spacing_uses_no_break_spaces():
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_words_name_no_other_system(lang):
-    words = " ".join(strings(lang).values()).lower().replace("raye linux", "raye")
+    words = " ".join(strings(lang).values()).lower().replace("slate linux", "slate")
     for word in ("ubuntu", "debian", "linux", "windows", "luks", "cryptsetup",
                  "plymouth", "tpm", "grub", "fsck", "initramfs"):
         assert word not in words, word
 
 
 def test_template_names_no_other_system():
-    text = (THEME / "raye.script.in").read_text().lower()
+    text = (THEME / "slate.script.in").read_text().lower()
     for word in ("ubuntu", "debian"):
         assert word not in text
 
@@ -213,7 +213,7 @@ def test_render_fails_on_a_key_without_words(system, fakebin, tmp_path):
     fake.mkdir()
     for f in ("strings-en", "strings-fr"):
         (fake / f).write_bytes((THEME / f).read_bytes())
-    (fake / "raye.script.in").write_text('A = "@nothing_here@";\n')
+    (fake / "slate.script.in").write_text('A = "@nothing_here@";\n')
     (system / THEME_PATH).unlink()
     (system / THEME_PATH).symlink_to(fake)
     r = run_hook(system, tmp_path, fakebin, "render", "en", "")
@@ -222,12 +222,12 @@ def test_render_fails_on_a_key_without_words(system, fakebin, tmp_path):
 
 
 def test_shipped_script_is_the_english_render(system, fakebin, tmp_path):
-    """raye.script is the fallback on the installed system: it must be
+    """slate.script is the fallback on the installed system: it must be
     the template rendered in English, never edited by hand."""
     r = run_hook(system, tmp_path, fakebin, "render", "en", "")
     assert r.returncode == 0
-    assert (THEME / "raye.script").read_text(encoding="utf-8") == r.stdout, \
-        "run: initramfs/raye-plymouth render en > plymouth/raye/raye.script"
+    assert (THEME / "slate.script").read_text(encoding="utf-8") == r.stdout, \
+        "run: initramfs/slate-plymouth render en > plymouth/slate/slate.script"
 
 
 # ---- the hook in mkinitramfs ----
@@ -257,14 +257,14 @@ def test_french_system(system, fakebin, tmp_path):
     dest = initramfs(tmp_path)
     r = run_hook(system, dest, fakebin)
     assert r.returncode == 0, r.stderr
-    script = (dest / THEME_PATH / "raye.script").read_text(encoding="utf-8")
+    script = (dest / THEME_PATH / "slate.script").read_text(encoding="utf-8")
     assert '"Entrez le mot de passe de ce disque"' in script
     assert '"Clavier : Français (Canada)"' in script
     # the gettext call got the system locale and the language
     calls = (tmp_path / "calls").read_text()
     assert "gettext -d xkeyboard-config -- French (Canada)" in calls
     # the template and its words stay out of the initramfs
-    assert not (dest / THEME_PATH / "raye.script.in").exists()
+    assert not (dest / THEME_PATH / "slate.script.in").exists()
     assert not list((dest / THEME_PATH).glob("strings-*"))
 
 
@@ -272,7 +272,7 @@ def test_english_system_with_variant(system, fakebin, tmp_path):
     configure(system, "en_US.UTF-8", "ca,us", "fr-legacy,")
     dest = initramfs(tmp_path)
     assert run_hook(system, dest, fakebin).returncode == 0
-    script = (dest / THEME_PATH / "raye.script").read_text(encoding="utf-8")
+    script = (dest / THEME_PATH / "slate.script").read_text(encoding="utf-8")
     assert '"Keyboard: French (Canada, legacy)"' in script
     assert "gettext" not in (tmp_path / "calls").read_text()
 
@@ -282,20 +282,20 @@ def test_odd_layout_values_draw_no_keyboard_line(system, fakebin, tmp_path, layo
     configure(system, "en_US.UTF-8", layout)
     dest = initramfs(tmp_path)
     assert run_hook(system, dest, fakebin).returncode == 0
-    assert 'T_KEYBOARD = "";' in (dest / THEME_PATH / "raye.script").read_text()
+    assert 'T_KEYBOARD = "";' in (dest / THEME_PATH / "slate.script").read_text()
 
 
 def test_unknown_layout_draws_no_keyboard_line(system, fakebin, tmp_path):
     configure(system, "en_US.UTF-8", "zz")
     dest = initramfs(tmp_path)
     assert run_hook(system, dest, fakebin).returncode == 0
-    assert 'T_KEYBOARD = "";' in (dest / THEME_PATH / "raye.script").read_text()
+    assert 'T_KEYBOARD = "";' in (dest / THEME_PATH / "slate.script").read_text()
 
 
 def test_no_locale_means_english(system, fakebin, tmp_path):
     dest = initramfs(tmp_path)
     assert run_hook(system, dest, fakebin).returncode == 0
-    assert '"Enter the password for this disk"' in (dest / THEME_PATH / "raye.script").read_text()
+    assert '"Enter the password for this disk"' in (dest / THEME_PATH / "slate.script").read_text()
 
 
 def test_inter_and_grey_text(system, fakebin, tmp_path):
@@ -303,7 +303,7 @@ def test_inter_and_grey_text(system, fakebin, tmp_path):
     assert run_hook(system, dest, fakebin).returncode == 0
     fonts = sorted(p.name for p in (dest / "usr/share/fonts/opentype/inter").iterdir())
     assert fonts == ["Inter-Regular.otf", "Inter-SemiBold.otf"]
-    conf = (dest / "etc/fonts/conf.d/10-raye-plymouth.conf").read_text()
+    conf = (dest / "etc/fonts/conf.d/10-slate-plymouth.conf").read_text()
     assert "<const>none</const>" in conf
     assert f"fc-cache -s -y {dest}" in (tmp_path / "calls").read_text()
 
@@ -333,17 +333,17 @@ def test_no_tpm(system, fakebin, tmp_path):
 
 def test_failed_render_keeps_the_copied_script(system, fakebin, tmp_path):
     dest = initramfs(tmp_path)
-    (dest / THEME_PATH / "raye.script").write_text("kept")
+    (dest / THEME_PATH / "slate.script").write_text("kept")
     fake = tmp_path / "theme"
     fake.mkdir()
     for f in THEME.iterdir():
         (fake / f.name).write_bytes(f.read_bytes())
-    (fake / "raye.script.in").write_text('A = "@nothing_here@";\n')
+    (fake / "slate.script.in").write_text('A = "@nothing_here@";\n')
     (system / THEME_PATH).unlink()
     (system / THEME_PATH).symlink_to(fake)
     assert run_hook(system, dest, fakebin).returncode == 0
-    assert (dest / THEME_PATH / "raye.script").read_text() == "kept"
-    assert not (dest / THEME_PATH / "raye.script.new").exists()
+    assert (dest / THEME_PATH / "slate.script").read_text() == "kept"
+    assert not (dest / THEME_PATH / "slate.script.new").exists()
 
 
 # ---- the copy to /run for the shutdown screen ----
@@ -353,13 +353,13 @@ def test_run_copy_is_prepared(system, fakebin, tmp_path):
     assert run_hook(system, dest, fakebin).returncode == 0
     d = dest / THEME_PATH
     run_theme = (d / "run.plymouth").read_text()
-    assert "ScriptFile=/run/plymouth/themes/raye/raye.script" in run_theme
-    assert "ImageDir=/run/plymouth/themes/raye" in run_theme
+    assert "ScriptFile=/run/plymouth/themes/slate/slate.script" in run_theme
+    assert "ImageDir=/run/plymouth/themes/slate" in run_theme
     assert "/usr/share" not in run_theme
     defaults = (d / "run.defaults").read_text()
-    assert defaults.count("Theme=") == 1 and "Theme=raye" in defaults
+    assert defaults.count("Theme=") == 1 and "Theme=slate" in defaults
     assert "DeviceTimeout=8" in defaults
-    script = dest / "scripts/init-bottom/raye-plymouth"
+    script = dest / "scripts/init-bottom/slate-plymouth"
     assert script.stat().st_mode & stat.S_IXUSR
     r = subprocess.run(["sh", str(script), "prereqs"], capture_output=True, text=True, check=True)
     assert r.stdout.strip() == ""
@@ -370,16 +370,16 @@ def test_boot_script_copies_the_theme_to_run(system, fakebin, tmp_path):
     assert run_hook(system, dest, fakebin).returncode == 0
     fake_run = tmp_path / "run"
     (fake_run / "plymouth").mkdir(parents=True)
-    body = (dest / "scripts/init-bottom/raye-plymouth").read_text()
-    body = body.replace("/usr/share/plymouth/themes/raye", str(dest / THEME_PATH))
+    body = (dest / "scripts/init-bottom/slate-plymouth").read_text()
+    body = body.replace("/usr/share/plymouth/themes/slate", str(dest / THEME_PATH))
     body = body.replace("/run/", f"{fake_run}/")
     r = subprocess.run(["sh", "-c", body], capture_output=True, text=True, check=False)
     assert r.returncode == 0, r.stderr
-    copy = fake_run / "plymouth/themes/raye"
-    assert "ScriptFile=/run/plymouth/themes/raye/raye.script" in (copy / "raye.plymouth").read_text()
-    assert (copy / "raye.script").exists() and (copy / "eye.png").exists()
+    copy = fake_run / "plymouth/themes/slate"
+    assert "ScriptFile=/run/plymouth/themes/slate/slate.script" in (copy / "slate.plymouth").read_text()
+    assert (copy / "slate.script").exists() and (copy / "eye.png").exists()
     assert not (copy / "run.defaults").exists() and not (copy / "run.plymouth").exists()
-    assert "Theme=raye" in (fake_run / "plymouth/plymouthd.defaults").read_text()
+    assert "Theme=slate" in (fake_run / "plymouth/plymouthd.defaults").read_text()
 
 
 @pytest.mark.parametrize("tpm", [True, False])
@@ -395,13 +395,13 @@ def test_boot_script_tells_the_screen_the_disk_is_open(system, fakebin, tmp_path
     (b / "plymouth").chmod(0o755)
     fake_run = tmp_path / "run"
     (fake_run / "plymouth").mkdir(parents=True)
-    body = (dest / "scripts/init-bottom/raye-plymouth").read_text()
-    body = body.replace("/usr/share/plymouth/themes/raye", str(dest / THEME_PATH))
+    body = (dest / "scripts/init-bottom/slate-plymouth").read_text()
+    body = body.replace("/usr/share/plymouth/themes/slate", str(dest / THEME_PATH))
     body = body.replace("/run/", f"{fake_run}/")
     r = subprocess.run(["sh", "-c", body], env={"PATH": f"{b}:/usr/bin:/bin"},
                        capture_output=True, text=True, check=False)
     assert r.returncode == 0, r.stderr
-    assert "display-message --text=raye:disk-open" in log.read_text().splitlines()
+    assert "display-message --text=slate:disk-open" in log.read_text().splitlines()
 
 
 def test_boot_script_without_a_boot_screen(system, fakebin, tmp_path):
@@ -413,54 +413,54 @@ def test_boot_script_without_a_boot_screen(system, fakebin, tmp_path):
     (b / "plymouth").chmod(0o755)
     fake_run = tmp_path / "run"
     (fake_run / "plymouth").mkdir(parents=True)
-    body = (dest / "scripts/init-bottom/raye-plymouth").read_text()
-    body = body.replace("/usr/share/plymouth/themes/raye", str(dest / THEME_PATH))
+    body = (dest / "scripts/init-bottom/slate-plymouth").read_text()
+    body = body.replace("/usr/share/plymouth/themes/slate", str(dest / THEME_PATH))
     body = body.replace("/run/", f"{fake_run}/")
     r = subprocess.run(["sh", "-c", body], env={"PATH": f"{b}:/usr/bin:/bin"},
                        capture_output=True, text=True, check=False)
     assert r.returncode == 0, r.stderr
-    assert (fake_run / "plymouth/themes/raye/raye.script").exists()
+    assert (fake_run / "plymouth/themes/slate/slate.script").exists()
 
 
 # ---- the script and its pictures ----
 
 def test_script_hooks_every_screen():
-    s = (THEME / "raye.script.in").read_text()
+    s = (THEME / "slate.script.in").read_text()
     for fn in ("SetRefreshFunction", "SetDisplayPasswordFunction",
                "SetDisplayQuestionFunction", "SetDisplayNormalFunction",
                "SetDisplayMessageFunction", "SetHideMessageFunction",
                "SetSystemUpdateFunction", "SetUpdateStatusFunction"):
         assert f"Plymouth.{fn}(" in s, fn
-    for key in ("raye:remove-usb", "raye:fsck:", "raye:finishing-updates"):
+    for key in ("slate:remove-usb", "slate:fsck:", "slate:finishing-updates"):
         assert f'"{key}"' in s, key
     for mode in ("shutdown", "reboot", "updates", "system-upgrade", "firmware-upgrade"):
         assert f'"{mode}"' in s, mode
 
 
-def test_messages_are_quiet_except_raye_keys():
-    s = (THEME / "raye.script.in").read_text()
+def test_messages_are_quiet_except_slate_keys():
+    s = (THEME / "slate.script.in").read_text()
     body = s[s.index("fun message(str)"):s.index("fun hide_message")]
-    # every branch that draws is behind a raye: key, and nothing else
+    # every branch that draws is behind a slate: key, and nothing else
     # gets through
     assert "} else {" not in body
-    assert 0 < body.count("set_status(") <= body.count('"raye:')
+    assert 0 < body.count("set_status(") <= body.count('"slate:')
     assert "global.showing_message = 1" in body
 
 
 def script_function(name: str) -> str:
-    s = re.sub(r"#.*", "", (THEME / "raye.script.in").read_text())
+    s = re.sub(r"#.*", "", (THEME / "slate.script.in").read_text())
     m = re.search(r"\nfun " + name + r"\([^)]*\) \{\n(.*?)\n\}\n", s, re.S)
     assert m, name
     return m.group(1)
 
 
 def test_finishing_updates_gives_way_to_the_percentage():
-    """raye-update says "Finishing updates" while dpkg ends what a power cut
+    """slate-update says "Finishing updates" while dpkg ends what a power cut
     left half done, then apt counts. The first number has to show: a
     message used to hold the line until the end, so the percentage never
     came."""
     msg = script_function("message")
-    branch = msg[msg.index('"raye:finishing-updates"'):]
+    branch = msg[msg.index('"slate:finishing-updates"'):]
     branch = branch[:branch.index("} else")]
     assert "global.finishing = 1" in branch
     update = script_function("system_update")
@@ -489,19 +489,19 @@ def test_firmware_screen_shows_no_frozen_number():
 
 def test_firmware_steps_are_counted_when_there_are_several():
     msg = script_function("message")
-    assert '"raye:firmware-step:"' in msg
-    branch = msg[msg.index('"raye:firmware-step:"'):]
+    assert '"slate:firmware-step:"' in msg
+    branch = msg[msg.index('"slate:firmware-step:"'):]
     branch = branch[:branch.index("} else")]
     assert "T_FIRMWARE_OF" in s_script() and "global.fw_step" in branch
     # the mode forgets the step, so a later set starts without one
-    m = msg[msg.index('"raye:mode:"'):]
+    m = msg[msg.index('"slate:mode:"'):]
     assert 'global.fw_step = ""' in m[:m.index("} else")]
     assert strings("en")["firmware_of"] == "of"
     assert strings("fr")["firmware_of"] == "sur"
 
 
 def s_script() -> str:
-    return (THEME / "raye.script.in").read_text()
+    return (THEME / "slate.script.in").read_text()
 
 
 def test_update_words_show_the_number_in_both_languages():
@@ -532,7 +532,7 @@ def test_animation_loop_closes_and_pictures_exist():
     """The logo turns as the loading indicator: its curves are one loop
     (the last sample meets the first, no jump) and every picture the
     script draws is in the theme."""
-    s = (THEME / "raye.script.in").read_text()
+    s = (THEME / "slate.script.in").read_text()
     n = int(re.search(r"ANIM_N = (\d+);", s).group(1))
     w = int(re.search(r"ANIM_W = (\d+);", s).group(1))
     ac = {int(i): float(v) for i, v in re.findall(r"^AC\[(\d+)\] = (-?[0-9.]+);", s, re.M)}
@@ -544,17 +544,21 @@ def test_animation_loop_closes_and_pictures_exist():
         # the jump from the last sample to the first is no bigger than the
         # biggest step inside the loop
         assert abs(series[-1] - series[0]) <= step + 0.05 * span + 0.5, c
-    for name in [f"logo-p{i}.png" for i in range(4)] + [f"logo-pw{i}.png" for i in range(4)] + \
-            [f"logo-l{i}.png" for i in range(9)] + [f"logo-lw{i}.png" for i in range(9)] + ["glow.png"]:
+    # the SlateOS logo: three plates and the seven letters of "SlateOS"
+    pn = int(re.search(r"\bP_N = (\d+);", s).group(1))
+    ln = int(re.search(r"\bL_N = (\d+);", s).group(1))
+    assert (pn, ln) == (3, 7)
+    for name in [f"logo-p{i}.png" for i in range(pn)] + [f"logo-pw{i}.png" for i in range(pn)] + \
+            [f"logo-l{i}.png" for i in range(ln)] + [f"logo-lw{i}.png" for i in range(ln)] + ["glow.png"]:
         assert (THEME / name).is_file(), name
     # the ring is no longer the loading indicator
     assert "RING_ON = 0;" in s
 
 
 def test_theme_file_points_at_the_installed_theme():
-    t = (THEME / "raye.plymouth").read_text()
+    t = (THEME / "slate.plymouth").read_text()
     assert "ModuleName=script" in t
-    assert f"ScriptFile=/{THEME_PATH}/raye.script" in t
+    assert f"ScriptFile=/{THEME_PATH}/slate.script" in t
     assert f"ImageDir=/{THEME_PATH}" in t
 
 
@@ -565,7 +569,7 @@ def test_hook_is_executable():
 def test_no_variable_takes_the_name_of_a_function():
     """Functions live in the same global namespace as variables: a flag
     named like a function reads as the function (always true)."""
-    s = (THEME / "raye.script.in").read_text()
+    s = (THEME / "slate.script.in").read_text()
     funs = set(re.findall(r"^fun (\w+)\(", s, re.M))
     globals_ = set(re.findall(r"global\.(\w+)\s*(?:=[^=]|\.|\[)", s))
     top = set(re.findall(r"^(\w+)\s*(?:=[^=]|\.\w+\s*=|\[)", s, re.M))
@@ -578,7 +582,7 @@ def test_layout_reads_every_screen():
     the smallest screen on the plymouth in the image (not 0): a laptop
     with a bigger monitor got the eye at the bottom right. The layout
     reads the screens one by one and centres on the canvas."""
-    s = re.sub(r"#.*", "", (THEME / "raye.script.in").read_text())
+    s = re.sub(r"#.*", "", (THEME / "slate.script.in").read_text())
     assert "Window.GetX()" not in s and "Window.GetY()" not in s
     for call in ("Window.GetX(i)", "Window.GetY(i)", "Window.GetWidth(i)", "Window.GetHeight(i)"):
         assert call in s, call
@@ -618,7 +622,7 @@ def test_check_block_finds_a_block_off_the_middle(tmp_path):
 
 
 def ring_constants() -> dict:
-    s = (THEME / "raye.script.in").read_text()
+    s = (THEME / "slate.script.in").read_text()
     sizes = [int(v) for _, v in sorted(re.findall(r"RING_SIZES\[(\d)\] = (\d+);", s))]
     return {
         "sizes": sizes,
@@ -698,7 +702,7 @@ def test_ring_picks_the_closest_size():
 def test_times_follow_the_refresh_rate():
     """The script asks for 60 refreshes a second and falls back to 50:
     no time may be a bare frame count."""
-    s = (THEME / "raye.script.in").read_text()
+    s = (THEME / "slate.script.in").read_text()
     assert "Plymouth.SetRefreshRate(60);" in s
     assert "WAIT = 20 * FPS;" in s and "global.t + 4 * FPS" in s
     # the measured curves are data, not times
@@ -714,7 +718,7 @@ def tpm_watcher(system: Path, fakebin: Path, tmp_path: Path) -> Path:
     (system / "etc/crypttab").write_text("root UUID=3333 none luks,tpm2-device=auto\n")
     dest = initramfs(tmp_path)
     assert run_hook(system, dest, fakebin).returncode == 0
-    return dest / "scripts/init-premount/raye-plymouth-tpm"
+    return dest / "scripts/init-premount/slate-plymouth-tpm"
 
 
 def test_no_tpm_no_watcher(system, fakebin, tmp_path):
@@ -759,8 +763,8 @@ def run_watcher(script: Path, tmp_path: Path, steps: list) -> str:
 
     player = threading.Thread(target=play)
     player.start()
-    env = {"PATH": f"{b}:/usr/bin:/bin", "RAYE_PROC": str(proc), "RAYE_TICK": "0.02",
-           "RAYE_PATIENCE": "10", "RAYE_TICKS": "150"}
+    env = {"PATH": f"{b}:/usr/bin:/bin", "SLATE_PROC": str(proc), "SLATE_TICK": "0.02",
+           "SLATE_PATIENCE": "10", "SLATE_TICKS": "150"}
     r = subprocess.run(["sh", str(script)], env=env, capture_output=True, text=True,
                        check=False, timeout=10)
     assert r.returncode == 0, r.stderr
@@ -782,7 +786,7 @@ def test_watcher_says_when_the_tpm_said_no(system, fakebin, tmp_path):
     # clevis unseals, fails, and the password is still asked for
     calls = run_watcher(script, tmp_path, [(0.0, 300, "plymouthd"), (0.0, 301, "clevis"),
                                            (0.0, 400, ASK), (0.3, 410, UNSEAL), (0.8, 410, None)])
-    assert calls.strip() == "display-message --text=raye:tpm-failed"
+    assert calls.strip() == "display-message --text=slate:tpm-failed"
 
 
 def test_watcher_is_quiet_when_the_tpm_opens_the_disk(system, fakebin, tmp_path):
@@ -805,7 +809,7 @@ def test_watcher_waits_for_a_slow_chip(system, fakebin, tmp_path):
 def test_boot_scripts_are_package_files():
     # mkinitramfs orders a boot script by its copy under
     # /usr/share/initramfs-tools/scripts; one only a hook wrote never runs
-    install = (REPO / "debian/plymouth-theme-raye.install").read_text().splitlines()
+    install = (REPO / "debian/plymouth-theme-slate.install").read_text().splitlines()
     for s in BOOT_SCRIPTS:
         f = REPO / "initramfs/scripts" / s
         assert f.stat().st_mode & stat.S_IXUSR, s

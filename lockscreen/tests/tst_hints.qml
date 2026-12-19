@@ -182,12 +182,12 @@ TestCase {
     }
 
     function test_pictureFromWallpaper() {
-        // nothing set, or Raye's own picture: the module's default picture
+        // nothing set, or Slate's own picture: the module's default picture
         compare(Hints.lockPicture(undefined), "")
         compare(Hints.lockPicture(""), "")
-        compare(Hints.lockPicture("file:///usr/share/wallpapers/Raye/"), "")
-        compare(Hints.lockPicture("/usr/share/wallpapers/Raye"), "")
-        compare(Hints.lockPicture("file:///usr/share/wallpapers/Raye/contents/images/1920x1080.png"), "")
+        compare(Hints.lockPicture("file:///usr/share/wallpapers/Slate/"), "")
+        compare(Hints.lockPicture("/usr/share/wallpapers/Slate"), "")
+        compare(Hints.lockPicture("file:///usr/share/wallpapers/Slate/contents/images/1920x1080.png"), "")
         // a picture file
         compare(Hints.lockPicture("file:///home/a/Pictures/sea.jpg"), "file:///home/a/Pictures/sea.jpg")
         compare(Hints.lockPicture("/home/a/Pictures/sea.PNG"), "file:///home/a/Pictures/sea.PNG")

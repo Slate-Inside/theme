@@ -2,13 +2,13 @@
 // shows on hover, lighter while pressed, firmer when the button is on; the
 // content shrinks to 90 % while pressed. Put an icon in it, or anything:
 //
-//   PanelButton { icon.name: "raye-eye"; checked: start.expanded; onClicked: ... }
+//   PanelButton { icon.name: "slate-eye"; checked: start.expanded; onClicked: ... }
 //   PanelButton { width: 160; Row { ... } }
 import QtQuick
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
-import org.raye.ui
-import org.raye.shell
+import org.slate.ui
+import org.slate.shell
 
 T.AbstractButton {
     id: control
@@ -71,7 +71,7 @@ T.AbstractButton {
         }
     }
 
-    RayeTooltip {
+    SlateTooltip {
         visible: control.hovered && !control.down && control.toolTipText !== ""
         text: control.toolTipText
     }

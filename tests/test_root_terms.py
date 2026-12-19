@@ -2,7 +2,7 @@
 
     python3 -m pytest -q tests/test_root_terms.py
 
-Code comments, file names (org.raye.terminal-admin.desktop is pinned in
+Code comments, file names (org.slate.terminal-admin.desktop is pinned in
 people's menus by that name) and ids keep the old word; what a person can
 read does not.
 """
@@ -46,7 +46,7 @@ def test_qml_and_cpp_strings():
 
 
 def test_sign_in_strings():
-    text = (REPO / "signin/org/raye/signin/Strings.qml").read_text(encoding="utf-8")
+    text = (REPO / "signin/org/slate/signin/Strings.qml").read_text(encoding="utf-8")
     values = re.findall(r'^\s+\w+: "(.*)",?$', text, re.M)
     assert "Root access needed" in values and "Accès root requis" in values
     assert not hits(values)
@@ -59,7 +59,7 @@ def test_desktop_entries():
             if re.match(r"(Name|GenericName|Comment)(\[[^]]+\])?=", line) and OLD.search(line):
                 bad.append(f"{path.relative_to(REPO)}: {line}")
     assert not bad, bad
-    entry = (REPO / "shell/menus/org.raye.terminal-admin.desktop").read_text(encoding="utf-8")
+    entry = (REPO / "shell/menus/org.slate.terminal-admin.desktop").read_text(encoding="utf-8")
     assert "Name=Terminal (root)" in entry
 
 

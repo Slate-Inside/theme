@@ -29,7 +29,7 @@ def names(text):
 def element_names(text):
     """Every id but the style block and gradients (internal)."""
     return [n for n in names(text)
-            if n != "current-color-scheme" and not n.startswith("raye-gradient-")]
+            if n != "current-color-scheme" and not n.startswith("slate-gradient-")]
 
 
 def frame_names(prefix=""):
@@ -187,18 +187,18 @@ def test_check_mode():
 
 # --- against Plasma itself -------------------------------------------------
 
-# Read out of RAYE_ROOT when the launcher has an image open, and only
+# Read out of SLATE_ROOT when the launcher has an image open, and only
 # then out of "/". These 18 checks skipped on every run of the build machine because
 # Debian's plasma-workspace is not installed there -- and installing it
 # would mean 203 packages and system services (udisks2 among them) on the
 # machine that drives the lab, for a reference that is the WRONG Plasma
-# anyway: Debian ships 6.3, Raye is built on Ubuntu's 6.6.
+# anyway: Debian ships 6.3, Slate is built on Ubuntu's 6.6.
 #
-# The right reference was already to hand. tools/raye-tests mounts the
-# image for every run and exports RAYE_ROOT, and the image carries the
+# The right reference was already to hand. tools/slate-tests mounts the
+# image for every run and exports SLATE_ROOT, and the image carries the
 # Plasma these files actually sit beside. The chroot the desktop is built
 # in has it too (120 .svgz).
-STOCK = os.path.join(os.environ.get("RAYE_ROOT", "/"),
+STOCK = os.path.join(os.environ.get("SLATE_ROOT", "/"),
                      "usr/share/plasma/desktoptheme/default")
 
 

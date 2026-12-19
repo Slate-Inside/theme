@@ -1,10 +1,10 @@
 #!/bin/sh
-# One raye-hypr-shell per session: a second one started while the first is
-# still loading must stop at once. Owner's Dell, 2026-11-21: two Raye
+# One slate-hypr-shell per session: a second one started while the first is
+# still loading must stop at once. Owner's Dell, 2026-11-21: two Slate
 # taskbars stacked at the bottom of Hyprland. The shell used to ask "is the
 # name taken?" and take it only once its QML had loaded, so two shells
 # started close together both went on.
-#   single-instance.sh /path/to/raye-hypr-shell
+#   single-instance.sh /path/to/slate-hypr-shell
 set -u
 shell=$1
 command -v dbus-run-session >/dev/null 2>&1 || { echo "SKIP: no dbus-run-session"; exit 77; }

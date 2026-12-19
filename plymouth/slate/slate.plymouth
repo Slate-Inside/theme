@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Slate
+Description=The Slate eye on the night background
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/slate
+ScriptFile=/usr/share/plymouth/themes/slate/slate.script

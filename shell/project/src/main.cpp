@@ -1,4 +1,4 @@
-// raye-project: the Project panel (Win+P). One panel at a time: a second
+// slate-project: the Project panel (Win+P). One panel at a time: a second
 // start tells the open one to move on to the next choice.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -18,7 +18,7 @@
 
 namespace
 {
-const QString s_service = QStringLiteral("org.raye.Project");
+const QString s_service = QStringLiteral("org.slate.Project");
 const QString s_path = QStringLiteral("/Project");
 
 bool onWayland()
@@ -33,7 +33,7 @@ void placeOnScreen(QWindow *window)
     if (!onWayland())
         return;
     auto *layer = LayerShellQt::Window::get(window);
-    layer->setScope(QStringLiteral("raye-project"));
+    layer->setScope(QStringLiteral("slate-project"));
     layer->setLayer(LayerShellQt::Window::LayerTop);
     layer->setAnchors(LayerShellQt::Window::Anchors(LayerShellQt::Window::AnchorBottom | LayerShellQt::Window::AnchorRight));
     layer->setMargins(QMargins(0, 0, 0, 0));
@@ -55,10 +55,10 @@ int main(int argc, char **argv)
 
     QGuiApplication app(argc, argv);
 
-    KLocalizedString::setApplicationDomain("raye_shell_project");
-    app.setApplicationName(QStringLiteral("raye-project"));
-    app.setDesktopFileName(QStringLiteral("org.raye.project"));
-    app.setApplicationDisplayName(i18nd("raye_shell_project", "Project"));
+    KLocalizedString::setApplicationDomain("slate_shell_project");
+    app.setApplicationName(QStringLiteral("slate-project"));
+    app.setDesktopFileName(QStringLiteral("org.slate.project"));
+    app.setApplicationDisplayName(i18nd("slate_shell_project", "Project"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("video-display")));
 
     QDBusConnection bus = QDBusConnection::sessionBus();
@@ -75,7 +75,7 @@ int main(int argc, char **argv)
     engine.setInitialProperties({
         {QStringLiteral("controller"), QVariant::fromValue(&controller)},
     });
-    engine.loadFromModule("org.raye.shell.project", "Main");
+    engine.loadFromModule("org.slate.shell.project", "Main");
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().value(0));
     if (!window)
         return 1;

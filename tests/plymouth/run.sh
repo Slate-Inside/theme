@@ -1,5 +1,5 @@
 #!/bin/sh
-# Draws the Raye boot screen with plymouthd and its X11 renderer under
+# Draws the Slate boot screen with plymouthd and its X11 renderer under
 # Xvfb, in every state, and saves a screenshot of each.
 #
 #   sudo tests/plymouth/run.sh [out dir] [WIDTHxHEIGHT|dual ...]
@@ -16,27 +16,27 @@
 # In a chroot (where / is no mount point) start it from outside instead:
 #   unshare -m --propagation private chroot <dir> .../run.sh
 # It refuses to mount anything while a mount could leak out.
-# Display :${RAYE_DISPLAY:-120}.
+# Display :${SLATE_DISPLAY:-120}.
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-out=${1:-/tmp/raye-plymouth-shots}
+out=${1:-/tmp/slate-plymouth-shots}
 [ $# -gt 0 ] && shift
 sizes=${*:-1280x800 1920x1080 dual}
 
 [ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
 mkdir -p "$out"
 if grep -q ' shared:' /proc/self/mountinfo; then
-    if [ "${RAYE_PLYMOUTH_NS:-}" != 1 ] && unshare -m --propagation private true 2>/dev/null; then
+    if [ "${SLATE_PLYMOUTH_NS:-}" != 1 ] && unshare -m --propagation private true 2>/dev/null; then
         # shellcheck disable=SC2086
-        exec env RAYE_PLYMOUTH_NS=1 unshare -m --propagation private sh "$0" "$out" $sizes
+        exec env SLATE_PLYMOUTH_NS=1 unshare -m --propagation private sh "$0" "$out" $sizes
     fi
     echo "mounts here are shared: start me in a private mount namespace" >&2
     exit 1
 fi
 
-work=$(mktemp -d /tmp/raye-plymouth.XXXXXX)
+work=$(mktemp -d /tmp/slate-plymouth.XXXXXX)
 xvfb=""
 ptyholder=""
 plypid=""
@@ -47,16 +47,16 @@ cleanup() {
     rm -r -f -- "$work"
 }
 trap cleanup EXIT
-export DISPLAY=":${RAYE_DISPLAY:-120}"
+export DISPLAY=":${SLATE_DISPLAY:-120}"
 
 # themes: the stock ones and ours, rendered for one language
 themes="$work/themes"
 mkdir -p "$themes" "$work/root/usr/share/plymouth/themes"
 cp -a /usr/share/plymouth/themes/. "$themes/"
-ln -s "$repo/plymouth/raye" "$work/root/usr/share/plymouth/themes/raye"
+ln -s "$repo/plymouth/slate" "$work/root/usr/share/plymouth/themes/slate"
 mount --bind "$themes" /usr/share/plymouth/themes
 mount -t tmpfs tmpfs /run
-printf '[Daemon]\nTheme=raye\nShowDelay=0\nDeviceTimeout=1\n' > "$work/plymouthd.conf"
+printf '[Daemon]\nTheme=slate\nShowDelay=0\nDeviceTimeout=1\n' > "$work/plymouthd.conf"
 mount --bind "$work/plymouthd.conf" /etc/plymouth/plymouthd.conf
 # the initramfs draws text in grey antialiasing (see the hook)
 cat > "$work/fonts.conf" <<'EOF'
@@ -72,12 +72,12 @@ EOF
 export FONTCONFIG_FILE="$work/fonts.conf"
 
 theme() { # lang keyboard tpm
-    rm -rf "$themes/raye"
-    cp -a "$repo/plymouth/raye" "$themes/raye"
-    RAYE_PLYMOUTH_ROOT="$work/root" sh "$repo/initramfs/raye-plymouth" render "$1" "$2" \
-        > "$themes/raye/raye.script"
-    rm -f "$themes/raye/raye.script.in" "$themes/raye"/strings-*
-    if [ "$3" = tpm ]; then cp "$themes/raye/tpm-marker.png" "$themes/raye/tpm.png"; fi
+    rm -rf "$themes/slate"
+    cp -a "$repo/plymouth/slate" "$themes/slate"
+    SLATE_PLYMOUTH_ROOT="$work/root" sh "$repo/initramfs/slate-plymouth" render "$1" "$2" \
+        > "$themes/slate/slate.script"
+    rm -f "$themes/slate/slate.script.in" "$themes/slate"/strings-*
+    if [ "$3" = tpm ]; then cp "$themes/slate/tpm-marker.png" "$themes/slate/tpm.png"; fi
 }
 
 # plymouthd wants a real terminal: give it a pty nobody reads
@@ -92,7 +92,7 @@ tty=$(cat "$work/pty")
 start() { # mode
     mkdir -p /run/plymouth
     dbg=""
-    [ -z "${RAYE_PLYMOUTH_DEBUG:-}" ] || dbg="--debug --debug-file=$out/plymouthd-$1.log"
+    [ -z "${SLATE_PLYMOUTH_DEBUG:-}" ] || dbg="--debug --debug-file=$out/plymouthd-$1.log"
     # shellcheck disable=SC2086
     plymouthd --no-daemon --tty="$tty" --ignore-serial-consoles --no-boot-log --mode="$1" $dbg \
         --kernel-command-line="splash quiet" --pid-file=/run/plymouth/pid &
@@ -167,10 +167,10 @@ for size in $sizes; do
         shot "$p-01-boot"
 
         # drive check message, then cleared
-        plymouth display-message --text="raye:fsck:EFI"
+        plymouth display-message --text="slate:fsck:EFI"
         sleep 0.5
         shot "$p-02-fsck"
-        plymouth display-message --text="raye:clear"
+        plymouth display-message --text="slate:clear"
 
         # disk password: field, typed bullets, then a wrong one
         timeout 30 plymouth ask-for-password --prompt="Please unlock disk sda3_crypt:" > "$work/answer" &
@@ -207,7 +207,7 @@ for size in $sizes; do
         shot "$p-08-tpm-wait"
         sleep 5
         shot "$p-08b-tpm-slow"
-        plymouth display-message --text=raye:tpm-failed
+        plymouth display-message --text=slate:tpm-failed
         sleep 0.5
         shot "$p-09-tpm-changed"
         xdotool key Return
@@ -235,15 +235,15 @@ for size in $sizes; do
         sleep 1
         kill $ask 2>/dev/null || true
         wait $ask 2>/dev/null || true
-        plymouth display-message --text=raye:disk-open
-        sleep "${RAYE_PLYMOUTH_PAST_WAIT:-22}"
+        plymouth display-message --text=slate:disk-open
+        sleep "${SLATE_PLYMOUTH_PAST_WAIT:-22}"
         shot "$p-09c-tpm-opened"
         stop
 
         theme "$lang" "$kb" none
         start shutdown
         shot "$p-10-shutdown"
-        plymouth display-message --text="raye:remove-usb"
+        plymouth display-message --text="slate:remove-usb"
         sleep 0.4
         shot "$p-11-remove-usb"
         stop
@@ -252,49 +252,49 @@ for size in $sizes; do
         shot "$p-12-reboot"
         stop
 
-        # what raye-update sends at start-up. By then the disk is up and
+        # what slate-update sends at start-up. By then the disk is up and
         # /usr holds the English script: the mode goes as a message, since
         # plymouth change-mode would read that one again
         start boot
-        cp "$repo/plymouth/raye/raye.script" "$themes/raye/raye.script"
-        plymouth display-message --text="raye:mode:updates"
+        cp "$repo/plymouth/slate/slate.script" "$themes/slate/slate.script"
+        plymouth display-message --text="slate:mode:updates"
         plymouth system-update --progress=0
         sleep 0.5
         plymouth system-update --progress=37
         sleep 0.5
         shot "$p-13-updates"
-        plymouth display-message --text="raye:finishing-updates"
+        plymouth display-message --text="slate:finishing-updates"
         sleep 0.4
         shot "$p-13b-finishing"
         plymouth system-update --progress=42
         sleep 0.4
         shot "$p-13c-finishing-then-42"
         # installed, and the start-up goes on to the sign-in screen
-        plymouth display-message --text="raye:mode:boot"
+        plymouth display-message --text="slate:mode:boot"
         sleep 0.4
         shot "$p-13d-go-on"
         # the sign-in screen takes over: the eye stays, the ring goes
-        plymouth display-message --text="raye:handoff"
+        plymouth display-message --text="slate:handoff"
         sleep 0.4
         shot "$p-13e-handoff"
         stop
 
-        # firmware after the packages, as raye-update sends it; a number
+        # firmware after the packages, as slate-update sends it; a number
         # sent here must not show, fwupd gives none while it writes
         theme "$lang" "$kb" none
         start boot
-        plymouth display-message --text="raye:mode:firmware-upgrade"
+        plymouth display-message --text="slate:mode:firmware-upgrade"
         plymouth system-update --progress=37
         sleep 0.5
         shot "$p-14-firmware"
-        plymouth display-message --text="raye:firmware-step:2:3"
+        plymouth display-message --text="slate:firmware-step:2:3"
         sleep 0.4
         shot "$p-14b-firmware-step"
         stop
 
         # what an offline upgrade sends once the disk is up
         start boot
-        plymouth display-message --text="raye:mode:system-upgrade"
+        plymouth display-message --text="slate:mode:system-upgrade"
         plymouth system-update --progress=37
         sleep 0.5
         shot "$p-15-upgrade"
@@ -308,20 +308,20 @@ for size in $sizes; do
     dest="$work/initramfs"
     rm -r -f -- "$dest"
     mkdir -p "$dest/usr/share/plymouth/themes" "$work/root/etc/default"
-    cp -a "$repo/plymouth/raye" "$dest/usr/share/plymouth/themes/raye"
+    cp -a "$repo/plymouth/slate" "$dest/usr/share/plymouth/themes/slate"
     printf 'LANG=fr_CA.UTF-8\n' > "$work/root/etc/default/locale"
-    DESTDIR="$dest" RAYE_PLYMOUTH_ROOT="$work/root" sh "$repo/initramfs/raye-plymouth"
+    DESTDIR="$dest" SLATE_PLYMOUTH_ROOT="$work/root" sh "$repo/initramfs/slate-plymouth"
     rm -f "$work/root/etc/default/locale"
-    sed "s|/usr/share/plymouth/themes/raye|$dest/usr/share/plymouth/themes/raye|" \
-        "$dest/scripts/init-bottom/raye-plymouth" | sh
-    rm -r -f -- "$themes/raye"
-    cp -a "$repo/plymouth/raye" "$themes/raye"
+    sed "s|/usr/share/plymouth/themes/slate|$dest/usr/share/plymouth/themes/slate|" \
+        "$dest/scripts/init-bottom/slate-plymouth" | sh
+    rm -r -f -- "$themes/slate"
+    cp -a "$repo/plymouth/slate" "$themes/slate"
     printf '[Daemon]\nShowDelay=0\n' > "$work/plymouthd.conf"
     start shutdown
     shot "$size-16-shutdown-from-run"
     stop
     rm -r -f -- /run/plymouth/themes /run/plymouth/plymouthd.defaults
-    printf '[Daemon]\nTheme=raye\nShowDelay=0\nDeviceTimeout=1\n' > "$work/plymouthd.conf"
+    printf '[Daemon]\nTheme=slate\nShowDelay=0\nDeviceTimeout=1\n' > "$work/plymouthd.conf"
     kill $xvfb 2>/dev/null || true
     wait $xvfb 2>/dev/null || true
     xvfb=""

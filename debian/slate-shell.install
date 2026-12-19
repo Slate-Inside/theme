@@ -1,0 +1,39 @@
+#!/bin/sh
+# The Slate desktop shell (shell/). The list is the one of the shell's
+# build tree; each part adds its files when it lands, so every line is
+# optional. See debian/install-built.
+exec debian/install-built <<'LIST'
+? usr/share/plasma/plasmoids/org.slate.*
+? usr/lib/*/qt6/qml/org/slate/shell*
+? usr/lib/*/qt6/qml/org/slate/signin
+? usr/lib/*/qt6/plugins/plasma/applets/org.slate.*
+? usr/lib/*/qt6/plugins/plasma/containmentactions/org.slate.*
+? usr/share/kwin-wayland/tabbox/slate
+usr/lib/*/qt6/plugins/kwin/effects/plugins/slate_launchfeedback.so
+? usr/share/kwin-wayland/scripts/org.slate.*
+? usr/lib/*/libexec/slate-snap-relay
+? usr/share/dbus-1/services/org.slate.Snap.service
+? usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/*
+? usr/bin/slate-inputpanel
+? usr/bin/slate-run
+? usr/bin/slate-project
+? usr/lib/systemd/user/plasma-kscreen-osd.service.d/*
+? usr/share/kconf_update/slate-run-shortcut.*
+? usr/share/kconf_update/slate-taskbar-community-pin.*
+? usr/share/applications/org.slate.*
+? etc/xdg/slateshellrc
+? etc/xdg/menus/slate-applications.menu
+? usr/share/desktop-directories/slate-*
+? etc/xdg/plasma-workspace/env/slate-menu.sh
+? usr/libexec/slate-taskbar-sync
+? usr/libexec/slate-taskbar-pins
+? usr/libexec/slate-taskbar-switch
+? usr/share/slate/taskbar/sync.js
+? usr/share/slate/taskbar/switch.js
+? usr/lib/systemd/user/slate-taskbar-sync.service
+? usr/libexec/slate-app-icons
+? usr/lib/systemd/user/slate-app-icons.service
+? usr/lib/systemd/user/slate-app-icons.path
+? usr/share/slate/shell/osd/*
+? usr/share/locale/*/LC_MESSAGES/slate_shell_*.mo
+LIST

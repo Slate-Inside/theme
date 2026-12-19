@@ -75,8 +75,8 @@ const QList<PageInfo> &galleryPages()
          qml(QStringLiteral("QMenus.qml"))},
         {QStringLiteral("q-dialogs"), QStringLiteral("Dialogs and tooltips"), quick, QStringLiteral("QDialogs.qml"),
          qml(QStringLiteral("QDialogs.qml"))},
-        {QStringLiteral("q-raye"), QStringLiteral("Raye QML pieces"), quick, QStringLiteral("QRaye.qml"),
-         qml(QStringLiteral("QRaye.qml"))},
+        {QStringLiteral("q-slate"), QStringLiteral("Slate QML pieces"), quick, QStringLiteral("QSlate.qml"),
+         qml(QStringLiteral("QSlate.qml"))},
         {QStringLiteral("r-colours"), QStringLiteral("Colour scheme"), reference, {}, makeColoursPage},
         {QStringLiteral("r-type"), QStringLiteral("Type ramp"), reference, {}, makeTypePage},
     };

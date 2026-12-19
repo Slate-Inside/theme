@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Exec=/usr/bin/slate-hyprland-session
+TryExec=/usr/bin/slate-hyprland-session
+DesktopNames=Hyprland
+Name=Slate (Hyprland)
+Name[fr]=Slate (Hyprland)
+Comment=The Slate desktop on the Hyprland compositor
+Comment[fr]=Le bureau Slate sur le compositeur Hyprland
+Keywords=slate;hyprland;wayland;

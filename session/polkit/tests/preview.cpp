@@ -1,5 +1,5 @@
 // The real prompt windows with a pretend PAM, to look at the prompt
-// without polkit: "raye" is the right password, anything else is wrong.
+// without polkit: "slate" is the right password, anything else is wrong.
 //
 //   preview [--unknown] [--standard] [--pkexec]
 //
@@ -32,7 +32,7 @@ public:
     }
     void respond(const QString &answer) override
     {
-        const bool ok = answer == QLatin1String("raye");
+        const bool ok = answer == QLatin1String("slate");
         // PAM waits a moment after a wrong password
         QTimer::singleShot(ok ? 200 : 1200, this, [this, ok] {
             Q_EMIT finished(ok);
@@ -57,8 +57,8 @@ int main(int argc, char **argv)
     QString message = QStringLiteral("Authentication is required to set the system timezone.");
     caller.name = QStringLiteral("Settings");
     caller.icon = QStringLiteral("preferences-system");
-    caller.program = QStringLiteral("/usr/bin/raye-settings");
-    caller.publisher = QStringLiteral("Raye Linux");
+    caller.program = QStringLiteral("/usr/bin/slate-settings");
+    caller.publisher = QStringLiteral("SlateOS");
     if (parser.isSet(QStringLiteral("pkexec"))) {
         action = QStringLiteral("org.freedesktop.policykit.exec");
         message = QStringLiteral("Authentication is needed to run `/usr/bin/true' as the super user");
@@ -95,13 +95,13 @@ int main(int argc, char **argv)
     QQmlEngine engine;
     engine.addImageProvider(QStringLiteral("icon"), new IconProvider);
     // the pictures of the sign-in module, from a theme checkout
-    const QByteArray repo = qgetenv("RAYE_THEME_DIR");
+    const QByteArray repo = qgetenv("SLATE_THEME_DIR");
     if (!repo.isEmpty()) {
-        QObject *palette = engine.singletonInstance<QObject *>(QStringLiteral("org.raye.signin"), QStringLiteral("RayePalette"));
+        QObject *palette = engine.singletonInstance<QObject *>(QStringLiteral("org.slate.signin"), QStringLiteral("SlatePalette"));
         if (palette) {
             const QString dir = QString::fromLocal8Bit(repo);
             palette->setProperty("assets", QUrl::fromLocalFile(dir + QStringLiteral("/assets/signin/")));
-            palette->setProperty("eye", QUrl::fromLocalFile(dir + QStringLiteral("/assets/logo/raye-eye.png")));
+            palette->setProperty("eye", QUrl::fromLocalFile(dir + QStringLiteral("/assets/logo/slate-eye.png")));
         }
     }
     Prompt prompt(caller, action, message, accounts, request);
