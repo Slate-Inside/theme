@@ -419,7 +419,7 @@ QString publisherFor(const QString &package, const QStringList &sources, const Q
 
     static const QStringList ourHosts = {
         QStringLiteral("archive.ubuntu.com"), QStringLiteral("security.ubuntu.com"),
-        QStringLiteral("ports.ubuntu.com"),   QStringLiteral("dl.slateos.invalid"),
+        QStringLiteral("ports.ubuntu.com"),   QStringLiteral("dl.slateinside.com"),
         QStringLiteral("slate-inside.github.io"),
     };
     for (qsizetype i = 0; i < sources.size(); ++i) {

@@ -1,7 +1,7 @@
 Source: slate-theme
 Section: x11
 Priority: optional
-Maintainer: SlateOS Team <bonjour@slateos.invalid>
+Maintainer: SlateOS Team <bonjour@slateinside.com>
 Build-Depends: debhelper-compat (= 13),
                bluedevil <!nocheck>,
                cmake,

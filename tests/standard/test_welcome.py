@@ -87,7 +87,7 @@ def test_slates_menu_hides_the_welcome_center():
 def test_intro_is_slates():
     d = ini(INTRO)["Desktop Entry"]
     assert "Slate" in d["Name"]
-    assert d["Url"] == "https://slateos.invalid"
+    assert d["Url"] == "https://slateinside.com"
     assert d["Icon"].startswith("file:/usr/share/slate/")
     assert (TOP / "assets/logo" / pathlib.Path(d["Icon"]).name).is_file()
     assert d["Comment"]
@@ -95,7 +95,7 @@ def test_intro_is_slates():
 
 def test_page_links_to_the_site_discord_and_community():
     q = PAGE.read_text()
-    for url in ("https://slateos.invalid", "https://www.slateos.invalid/discord", "https://community.slateos.invalid"):
+    for url in ("https://slateinside.com", "https://www.slateinside.com/discord", "https://community.slateinside.com"):
         assert url in q
     assert "#666B77" in q
 

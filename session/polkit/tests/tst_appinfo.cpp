@@ -155,7 +155,7 @@ private Q_SLOTS:
                                         << QStringList{"Ubuntu"} << ubuntu << "SlateOS";
         QTest::newRow("ubuntu mirror") << "coreutils" << QStringList{"http://ca.archive.ubuntu.com/ubuntu resolute"}
                                        << QStringList{"Ubuntu"} << ubuntu << "SlateOS";
-        QTest::newRow("slate archive") << "slate-store" << QStringList{"https://dl.slateos.invalid/apt resolute"}
+        QTest::newRow("slate archive") << "slate-store" << QStringList{"https://dl.slateinside.com/apt resolute"}
                                       << QStringList{"Slate"} << slate << "SlateOS";
         QTest::newRow("slate second mirror") << "slate-store" << QStringList{"https://slate-inside.github.io/packages resolute"}
                                             << QStringList{""} << slate << "SlateOS";

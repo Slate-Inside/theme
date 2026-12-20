@@ -38,9 +38,9 @@ Kirigami.Page {
 
         Repeater {
             model: [
-                { label: i18n("Website"), url: "https://slateos.invalid" },
-                { label: i18n("Discord"), url: "https://www.slateos.invalid/discord" },
-                { label: i18n("Slate Community"), url: "https://community.slateos.invalid" }
+                { label: i18n("Website"), url: "https://slateinside.com" },
+                { label: i18n("Discord"), url: "https://www.slateinside.com/discord" },
+                { label: i18n("Slate Community"), url: "https://community.slateinside.com" }
             ]
 
             QQC2.Button {
