@@ -40,7 +40,7 @@ Combine=always
 SmallButtons=never
 RecentSearches=true
 EndTask=false
-Pinned=org.kde.dolphin.desktop,firefox.desktop,org.slate.store.desktop,org.slate.settings.desktop,slate-community.desktop
+Pinned=org.kde.dolphin.desktop,firefox.desktop,org.slate.store.desktop,org.slate.settings.desktop
 
 [Tray]
 HiddenMenu=true

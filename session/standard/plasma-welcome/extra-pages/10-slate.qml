@@ -39,8 +39,8 @@ Kirigami.Page {
         Repeater {
             model: [
                 { label: i18n("Website"), url: "https://slateinside.com" },
-                { label: i18n("Discord"), url: "https://www.slateinside.com/discord" },
-                { label: i18n("Slate Community"), url: "https://community.slateinside.com" }
+                { label: i18n("Discord"), url: "https://www.slateinside.com/discord" }
+                // Slate Community comes back here when it opens (still being built)
             ]
 
             QQC2.Button {

@@ -7,6 +7,10 @@
 set -eu
 set -f
 
+# SlateOS: Slate Community is still being built. Pin it only once its app is
+# installed (the default pin list leaves it out until then).
+[ -e /usr/share/applications/slate-community.desktop ] || exit 0
+
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
 file="$config_dir/slateshellrc"
 [ -f "$file" ] || exit 0
