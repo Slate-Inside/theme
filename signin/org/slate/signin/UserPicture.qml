@@ -2,7 +2,7 @@
 // the Slate default face shows.
 //
 // The big sign-in picture (192 px) has a thin light ring and a soft
-// violet glow behind it; the small ones of the user list (40 px) have
+// grey glow behind it; the small ones of the user list (40 px) have
 // neither. Drawn with a Canvas so the circle is smooth with or without a
 // GPU (MultiEffect masks do not draw under the software scene graph).
 import QtQuick
@@ -34,7 +34,7 @@ Item {
         asynchronous: true
     }
 
-    // the violet glow, a radial gradient behind the circle
+    // the grey glow, a radial gradient behind the circle
     Canvas {
         id: halo
         visible: root.glow && !SlatePalette.highContrast
@@ -47,9 +47,9 @@ Item {
             ctx.reset()
             var c = width / 2
             var g = ctx.createRadialGradient(c, c, root.size / 2 - 8, c, c, c)
-            g.addColorStop(0.0, Qt.rgba(0xc0 / 255, 0x40 / 255, 1, 0.30))
-            g.addColorStop(0.45, Qt.rgba(0x7b / 255, 0x3c / 255, 1, 0.12))
-            g.addColorStop(1.0, Qt.rgba(0x7b / 255, 0x3c / 255, 1, 0))
+            g.addColorStop(0.0, Qt.rgba(0xd4 / 255, 0xd7 / 255, 0xdd / 255, 0.22))
+            g.addColorStop(0.45, Qt.rgba(0x8f / 255, 0x94 / 255, 0x9e / 255, 0.10))
+            g.addColorStop(1.0, Qt.rgba(0x8f / 255, 0x94 / 255, 0x9e / 255, 0))
             ctx.fillStyle = g
             ctx.beginPath()
             ctx.arc(c, c, c, 0, Math.PI * 2)
