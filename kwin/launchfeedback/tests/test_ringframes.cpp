@@ -41,22 +41,25 @@ private Q_SLOTS:
         QCOMPARE(ring.size, size * 32.0 / 24.0);
         QCOMPARE(ring.hotspot, QPointF(3.6, 3.0) * (size / 24.0));
         QSet<QByteArray> seen;
-        bool violet = false;
+        bool accent = false;
         for (const QImage &img : ring.images) {
             QCOMPARE(img.width(), qRound(ring.size * scale));
             seen.insert(QByteArray(reinterpret_cast<const char *>(img.constBits()), img.sizeInBytes()));
-            for (int y = 0; y < img.height() && !violet; ++y) {
+            for (int y = 0; y < img.height() && !accent; ++y) {
                 for (int x = 0; x < img.width(); ++x) {
                     const QColor c = QColor::fromRgba(img.pixel(x, y));
-                    if (c.alpha() > 200 && c.blue() > 200 && c.red() > 90 && c.red() < 210 && c.green() < 110) {
-                        violet = true;
+                    // the Slate accent: a cool mid grey (#666B77 and its lighter steps),
+                    // never the black outline nor the pointer's white or dark body
+                    if (c.alpha() > 200 && c.red() >= 0x55 && c.red() <= 0x95
+                        && c.blue() - c.red() >= 8 && c.green() >= c.red() && c.green() <= c.blue()) {
+                        accent = true;
                         break;
                     }
                 }
             }
         }
         QCOMPARE(seen.size(), ring.images.size());
-        QVERIFY2(violet, "no Slate grey in the ring");
+        QVERIFY2(accent, "no Slate grey in the ring");
         // the ring sits right of and below the tip, where the progress
         // pointer has it; the top left quarter, over the arrow, is empty
         const QImage &f = ring.images.first();

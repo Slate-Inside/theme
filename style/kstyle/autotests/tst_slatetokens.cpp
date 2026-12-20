@@ -168,16 +168,17 @@ private Q_SLOTS:
     //* the ratio a fraction cannot promise: text on a hovered accent fill
     void accentStatesKeepTheirText()
     {
-        // #757A88 is the hard case: NEITHER white nor the dark text
+        // #CC33CC is the hard case: NEITHER white nor the dark text
         // reaches 4.5:1 on it -- the ceiling is 4.28:1 -- so the floor is
         // what the accent itself gives, and the states may not lose it.
-        // A plain 24 % toward black gave #585C66, which left the dark
+        // A plain 24 % toward black gave #9B279B, which left the dark
         // text at 2.75:1; the rule turns the other way and gives 5.86:1.
+        // (A test colour, not the Slate accent: it is picked for its maths.)
         QPalette p = dayPalette();
-        p.setColor(QPalette::Highlight, QColor(0x75, 0x7A, 0x88));
-        p.setColor(QPalette::HighlightedText, QColor(0x14, 0x15, 0x16));
-        NEAR(Tokens::accentPressed(p), "#8D929D", 2);
-        NEAR(Tokens::accentHover(p), "#808591", 2);
+        p.setColor(QPalette::Highlight, QColor(0xCC, 0x33, 0xCC));
+        p.setColor(QPalette::HighlightedText, QColor(0x1A, 0x10, 0x28));
+        NEAR(Tokens::accentPressed(p), "#D864D8", 2);
+        NEAR(Tokens::accentHover(p), "#D24BD2", 2);
 
         // and over a sweep of accents, in both modes, the text the scheme
         // writes never reads worse on a state than on the accent itself

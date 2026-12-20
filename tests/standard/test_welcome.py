@@ -93,10 +93,12 @@ def test_intro_is_slates():
     assert d["Comment"]
 
 
-def test_page_links_to_the_site_discord_and_community():
+def test_page_links_to_the_site_and_discord():
     q = PAGE.read_text()
-    for url in ("https://slateinside.com", "https://www.slateinside.com/discord", "https://community.slateinside.com"):
+    for url in ("https://slateinside.com", "https://www.slateinside.com/discord"):
         assert url in q
+    # Slate Community is not open yet (2026-12-20): no link until it is
+    assert "community.slateinside.com" not in q
     assert "#666B77" in q
 
 

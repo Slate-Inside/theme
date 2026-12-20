@@ -14,6 +14,14 @@ file="$dir/slateshellrc"
 fail() { echo "FAIL: $1"; [ -f "$file" ] && cat "$file"; exit 1; }
 read_pinned() { kreadconfig6 --file "$file" --group Taskbar --key Pinned --default __unset__; }
 
+# 0. Slate Community not installed: pins nothing
+export SLATE_COMMUNITY_DESKTOP="$dir/slate-community.desktop"
+printf '[Taskbar]\nPinned=org.kde.dolphin.desktop,org.slate.settings.desktop\n' > "$file"
+sh "$script"
+[ "$(read_pinned)" = "org.kde.dolphin.desktop,org.slate.settings.desktop" ] || fail "pinned Slate Community while it is not installed"
+rm -f "$file"
+: > "$SLATE_COMMUNITY_DESKTOP"
+
 # 1. No user slateshellrc: do not create one (inherits /etc/xdg/slateshellrc)
 sh "$script"
 [ ! -e "$file" ] || fail "created slateshellrc when none existed"
