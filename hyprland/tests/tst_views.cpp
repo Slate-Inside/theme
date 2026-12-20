@@ -114,7 +114,7 @@ private Q_SLOTS:
             "[Containments][1]\nformfactor=0\nlastScreen=0\nwallpaperplugin=org.kde.color\n\n"
             "[Containments][1][Wallpaper][org.kde.color][General]\nColor=20,21,22\n");
         const QVariantMap b = Views::readBackground(rc, 0, QSize(1920, 1080));
-        QCOMPARE(b.value(QStringLiteral("color")).value<QColor>(), QColor(26, 16, 40));
+        QCOMPARE(b.value(QStringLiteral("color")).value<QColor>(), QColor(20, 21, 22));
         QVERIFY(b.value(QStringLiteral("source")).toUrl().isEmpty());
     }
 

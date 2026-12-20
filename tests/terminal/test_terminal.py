@@ -182,8 +182,8 @@ def sandbox(tmp_path):
     return s
 
 
-NIGHT_WINDOW = (19, 14, 31)    # bg.base of Slate Night
-DAY_WINDOW = (246, 243, 251)   # bg.base of Slate Day
+NIGHT_WINDOW = (19, 20, 20)    # bg.base of Slate Night
+DAY_WINDOW = (244, 244, 244)   # bg.base of Slate Day
 
 
 @needs_kread

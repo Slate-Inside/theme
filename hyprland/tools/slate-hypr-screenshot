@@ -13,7 +13,7 @@ file=$dir/$(date +%Y-%m-%d\ %H-%M-%S).png
 case "$mode" in
 region)
     # Escape in slurp: nothing is taken
-    area=$(slurp -d -b 0e0a1780 -c 7b3cffff -s 7b3cff22 -w 2) || exit 0
+    area=$(slurp -d -b 0c0c0d80 -c 666b77ff -s 666b7722 -w 2) || exit 0
     grim -g "$area" "$file"
     ;;
 screen)
