@@ -15,8 +15,16 @@ T.MenuItem {
     property string shortcutText: ""
     readonly property bool hasIcon: icon.name !== "" || icon.source.toString() !== ""
 
+    // Measured from the parts, never from the content row: the row holds a
+    // spacer as wide as the room left, so its width follows the item's own
+    // width, and a menu sized from its rows would chase itself.
+    // A row that brings its own contentItem is measured by that item.
+    readonly property real naturalContentWidth: contentItem !== standardContent ? implicitContentWidth
+        : (lead.visible ? lead.width + spacing : 0) + label.width
+          + (keys.visible ? spacing + keys.implicitWidth : 0)
+          + (arrow.visible ? spacing + arrow.width : 0)
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
-                            implicitContentWidth + leftPadding + rightPadding)
+                            Math.ceil(naturalContentWidth) + leftPadding + rightPadding)
     implicitHeight: Tokens.sizeMenuItem
     leftPadding: 12
     rightPadding: 12
@@ -25,8 +33,10 @@ T.MenuItem {
     icon.height: Tokens.sizeIconMenu
 
     contentItem: Row {
+        id: standardContent
         spacing: item.spacing
         Kirigami.Icon {
+            id: lead
             anchors.verticalCenter: parent.verticalCenter
             width: Tokens.sizeIconMenu
             height: Tokens.sizeIconMenu
@@ -37,6 +47,7 @@ T.MenuItem {
             opacity: item.enabled ? 1 : 0.4
         }
         Text {
+            id: label
             anchors.verticalCenter: parent.verticalCenter
             text: item.text
             font: ShellTokens.body
