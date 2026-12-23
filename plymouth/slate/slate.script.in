@@ -83,8 +83,8 @@ if (Plymouth.SetRefreshRate) {
 MOVE = Math.Int(FPS / 4 + 0.5);
 
 # the night of the logo video (#040505), under the picture in case it does not load
-Window.SetBackgroundTopColor(0.016, 0.016, 0.047);
-Window.SetBackgroundBottomColor(0.016, 0.016, 0.047);
+Window.SetBackgroundTopColor(0.016, 0.020, 0.020);
+Window.SetBackgroundBottomColor(0.016, 0.020, 0.020);
 
 # The screens are read again every frame: the firmware screen hands
 # over to the graphics driver after the theme has started, often at
