@@ -143,8 +143,8 @@ FocusScope {
         height: Math.round(parent.height * 0.45)
         visible: !SlatePalette.highContrast
         gradient: Gradient {
-            GradientStop { position: 0.0; color: Qt.rgba(0x0e / 255, 0x0a / 255, 0x17 / 255, 0.30) }
-            GradientStop { position: 1.0; color: Qt.rgba(0x0e / 255, 0x0a / 255, 0x17 / 255, 0.0) }
+            GradientStop { position: 0.0; color: Qt.rgba(0x0c / 255, 0x0d / 255, 0x0e / 255, 0.30) }
+            GradientStop { position: 1.0; color: Qt.rgba(0x0c / 255, 0x0d / 255, 0x0e / 255, 0.0) }
         }
     }
 

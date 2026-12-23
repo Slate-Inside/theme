@@ -28,7 +28,7 @@ FocusScope {
     // the dim also swallows clicks and the wheel
     Rectangle {
         anchors.fill: parent
-        color: SlatePalette.highContrast ? "#000000" : Qt.rgba(0.05, 0.04, 0.09, 0.72)
+        color: SlatePalette.highContrast ? "#000000" : Qt.rgba(0.05, 0.05, 0.055, 0.72)
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.AllButtons
